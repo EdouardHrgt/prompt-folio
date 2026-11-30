@@ -5,15 +5,20 @@
 import gestionProjet from './gestion-projet/index.js'
 import vente from './vente/index.js'
 import redaction from './redaction/index.js'
+import creatif from './creatif/index.js'
+import developpement from './developpement/index.js'
+import evenementiel from './evenementiel/index.js'
+import perso from './perso/index.js'
 
 export const DOMAINS = [
   gestionProjet,
   vente,
   redaction,
-  // Domaines prévus : affichés « bientôt » dans l'interface, sans templates.
-  { id: 'developpement', slug: { fr: 'developpement', en: 'development' }, icon: 'code', label: { fr: 'Développement', en: 'Development' }, comingSoon: true, roles: {}, templates: [] },
-  { id: 'evenementiel', slug: { fr: 'evenementiel', en: 'events' }, icon: 'calendar', label: { fr: 'Événementiel', en: 'Events' }, comingSoon: true, roles: {}, templates: [] },
-  { id: 'creatif', slug: { fr: 'creatif', en: 'creative' }, icon: 'sparkles', label: { fr: 'Créatif', en: 'Creative' }, comingSoon: true, roles: {}, templates: [] }
+  creatif,
+  developpement,
+  evenementiel,
+  perso
+  // Domaine à venir : { id, slug, icon, label, comingSoon: true, roles: {}, templates: [] } l'affiche « bientôt ».
 ]
 
 export function getDomain (id) {

@@ -28,6 +28,7 @@ scripts/snapshot-prompts.mjs  ← non-régression des prompts : `npm run test:sn
 - **Interpolation :** `{{CLÉ}}` dans un texte du prompt est remplacé par la valeur rendue du champ `CLÉ` (option traduite, date au format local, liste jointe par des virgules).
 - **Fragments conditionnels :** `{ fr, en, when: values => booléen }`. Un fragment sans `when` est toujours inclus.
 - **Visibilité des champs :** `showIf(values)` pour un champ, `showIf(item, values)` pour un sous-champ de répéteur. Un champ masqué n'est ni affiché ni validé.
+- **Obligatoire sous condition :** `required` accepte une fonction des valeurs, par exemple `required: formatIs('GANTT', 'TABLEAU_GANTT')` (GP-02 : la date de démarrage n'est exigée que pour un Gantt). L'astérisque et la validation suivent ce choix.
 
 ## Bibliothèque de champs (3 niveaux)
 
@@ -186,3 +187,7 @@ Ajouter un domaine : créer son dossier (`roles.js`, `fields.js`, templates, `in
 - `label`, `placeholder`, `help` et `promptLabel` acceptent un objet `{ fr, en }` **ou une fonction des valeurs** qui en renvoie un (`fieldText()` dans le moteur). Exemple VT-02 : le sous-champ « Prix » devient « Taux et mensualité » quand le type d'achat est « Crédit ».
 - Le `prompt` d'une option peut renvoyer vers un autre champ : `{ value: 'autre', prompt: { fr: '{{HORIZON_AUTRE}}' } }`, avec un champ `HORIZON_AUTRE` affiché par `showIf: is('HORIZON', 'autre')`.
 - Un champ masqué par `showIf` n'apparaît jamais dans le prompt, même s'il garde une valeur.
+
+## Types de livrables (filtre de l'accueil)
+
+Chaque template déclare `kinds: ['rediger']` (1 ou 2 types, le principal en premier), parmi ceux de `data/prompts/kinds.js` : rediger, analyser, organiser, imaginer, convaincre, coder. L'accueil filtre les tâches par type et par recherche libre (titre, résumé, domaine, sans tenir compte des accents) ; le filtre est gardé dans l'URL (`?type=rediger&q=email`). `npm run test:prompts` vérifie que chaque tâche a un type valide.

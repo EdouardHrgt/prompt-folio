@@ -168,6 +168,11 @@ function findCycle (rows, idKey, refKey) {
   return null
 }
 
+/** `required` peut dépendre des autres choix : required: v => formatIs('GANTT')(v). */
+export function isRequired (field, values) {
+  return typeof field.required === 'function' ? Boolean(field.required(values)) : Boolean(field.required)
+}
+
 /** Renvoie [{ key, index?, itemKey?, message }] ; tableau vide = formulaire valide. */
 export function validatePrompt (template, values, locale = 'fr') {
   const errors = []
@@ -175,13 +180,14 @@ export function validatePrompt (template, values, locale = 'fr') {
     if (!isFieldVisible(field, values)) continue
     const value = values[field.key]
 
-    if (field.required && isEmpty(value)) {
+    const required = isRequired(field, values)
+    if (required && isEmpty(value)) {
       errors.push({ key: field.key, message: msg('required', locale) })
       continue
     }
 
     if (['repeater', 'table'].includes(field.type) && Array.isArray(value)) {
-      if (field.min && value.length < field.min && (field.required || value.length > 0)) {
+      if (field.min && value.length < field.min && (required || value.length > 0)) {
         errors.push({ key: field.key, message: msg('min', locale, { n: field.min }) })
       }
       value.forEach((item, index) => {
@@ -286,9 +292,16 @@ function renderData (template, values, locale, render) {
         const text = item.render(raw, values, locale)
         if (text) lines.push(text)
       } else {
-        const text = render(item.key)
         const field = fields[item.key]
         const label = localize(fieldText(item.label ?? field?.promptLabel ?? field?.label, values), locale)
+        // Code : indentation conservée, entre ``` (ou ```` si le code en contient déjà).
+        if (field?.type === 'code') {
+          const code = String(raw).replace(/^(\s*\n)+/, '').trimEnd()
+          const fence = code.includes('```') ? '````' : '```'
+          lines.push(`${label}${sep.trimEnd()}\n${fence}\n${code}\n${fence}`)
+          continue
+        }
+        const text = render(item.key)
         lines.push(text.includes('\n') ? `${label}${sep.trimEnd()}\n${text}` : `${label}${sep}${text}`)
       }
     }

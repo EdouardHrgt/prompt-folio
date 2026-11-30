@@ -41,6 +41,7 @@ const TYPES_TEXTE = [
 export default {
   id: 'rd-01',
   domain: 'redaction',
+  kinds: ['rediger'],
   version: '1.0.0',
   slug: { fr: 'reecrire-un-texte', en: 'rewrite-a-text' },
   title: { fr: 'Réécrire ou améliorer un texte', en: 'Rewrite or improve a text' },

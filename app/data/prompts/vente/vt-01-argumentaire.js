@@ -24,6 +24,7 @@ const oral = isNot('CANAL', 'email', 'ao')
 export default {
   id: 'vt-01',
   domain: 'vente',
+  kinds: ['convaincre'],
   version: '1.0.0',
   slug: { fr: 'argumentaire-de-vente', en: 'sales-pitch' },
   title: { fr: 'Construire un argumentaire de vente', en: 'Build a sales pitch' },

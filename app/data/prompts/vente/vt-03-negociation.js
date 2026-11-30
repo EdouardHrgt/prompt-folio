@@ -25,6 +25,7 @@ const byPosition = map => v => map[v.POSITION] ?? map.vendeur
 export default {
   id: 'vt-03',
   domain: 'vente',
+  kinds: ['convaincre'],
   version: '1.0.0',
   slug: { fr: 'preparer-une-negociation', en: 'prepare-a-negotiation' },
   title: { fr: 'Préparer une négociation', en: 'Prepare a negotiation' },

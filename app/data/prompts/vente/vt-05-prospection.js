@@ -31,6 +31,7 @@ const email = is('CANAL_SEQ', 'email', 'mixte')
 export default {
   id: 'vt-05',
   domain: 'vente',
+  kinds: ['rediger', 'convaincre'],
   version: '1.0.0',
   slug: { fr: 'sequence-de-prospection', en: 'prospecting-sequence' },
   title: { fr: 'Écrire une séquence de prospection', en: 'Write a prospecting sequence' },

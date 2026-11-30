@@ -41,6 +41,7 @@ const byType = map => v => map[v.TYPE_ANNONCE] ?? map.default
 export default {
   id: 'vt-04',
   domain: 'vente',
+  kinds: ['rediger'],
   version: '1.0.0',
   slug: { fr: 'rediger-une-annonce', en: 'write-a-listing' },
   title: { fr: 'Rédiger une annonce ou une fiche produit', en: 'Write a listing or product page' },

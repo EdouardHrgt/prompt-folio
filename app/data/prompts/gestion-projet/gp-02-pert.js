@@ -8,10 +8,13 @@ import { F } from '../fields.js'
 import { all, filled, formatIs, formatIsNot, is, jsonFormat } from '../helpers.js'
 
 const estim3 = is('ESTIMATION', 'trois-points')
+const gantt = formatIs('GANTT', 'TABLEAU_GANTT')
+const withTable = formatIs('TABLEAU', 'TABLEAU_MERMAID', 'TABLEAU_GANTT')
 
 export default {
   id: 'gp-02',
   domain: 'gestion-projet',
+  kinds: ['organiser', 'analyser'],
   version: '1.0.0',
   slug: { fr: 'chemin-critique-pert', en: 'critical-path-pert' },
   title: { fr: 'Calculer le chemin critique (PERT)', en: 'Calculate the critical path (PERT)' },
@@ -27,7 +30,7 @@ export default {
   roles: ['planificateur', 'chef-projet-senior', 'pmo'],
   defaultRole: 'planificateur',
   modes: ['FACTUEL'],
-  formats: ['TABLEAU_MERMAID', 'TABLEAU', 'MERMAID', 'JSON'],
+  formats: ['TABLEAU_MERMAID', 'TABLEAU_GANTT', 'TABLEAU', 'MERMAID', 'GANTT', 'JSON'],
   defaults: { MODE: 'FACTUEL', FORMAT: 'TABLEAU_MERMAID', INFOS: 'ferme', PREVIEW: false, CITATIONS: false },
   response: { audace: false, public: false, longueur: false, tons: null },
 
@@ -43,7 +46,11 @@ export default {
       { value: 'heures', label: { fr: 'Heures', en: 'Hours' }, prompt: { fr: 'heures', en: 'hours' } }
     ]),
     F.date('DATE_DEBUT', { fr: 'Date de démarrage', en: 'Start date' }, {
-      help: { fr: 'Facultatif : pour obtenir des dates calendaires.', en: 'Optional: to get calendar dates.' }
+      // Un Gantt a besoin de vraies dates : obligatoire avec ces formats seulement.
+      required: v => gantt(v),
+      help: v => gantt(v)
+        ? { fr: 'Obligatoire pour le Gantt : les barres sont placées sur un calendrier.', en: 'Required for the Gantt chart: bars are placed on a calendar.' }
+        : { fr: 'Facultatif : pour obtenir des dates calendaires.', en: 'Optional: to get calendar dates.' }
     }),
     F.table('TACHES', { fr: 'Tâches', en: 'Tasks' }, [
       { key: 'id', type: 'text', required: true, auto: 'letter', label: { fr: 'ID', en: 'ID' } },
@@ -140,10 +147,10 @@ export default {
       {
         fr: 'Tableau Markdown :\n| ID | Tâche | Durée | Prédécesseurs | DTO | FTO | DTA | FTA | Marge totale | Marge libre | Critique |',
         en: 'Markdown table:\n| ID | Task | Duration | Predecessors | ES | EF | LS | LF | Total float | Free float | Critical |',
-        when: formatIs('TABLEAU', 'TABLEAU_MERMAID')
+        when: withTable
       },
-      { fr: 'Ajoute les colonnes te et σ.', en: 'Add the te and σ columns.', when: all(estim3, formatIs('TABLEAU', 'TABLEAU_MERMAID')) },
-      { fr: 'Ajoute les colonnes de dates calendaires.', en: 'Add the calendar date columns.', when: all(filled('DATE_DEBUT'), formatIs('TABLEAU', 'TABLEAU_MERMAID')) },
+      { fr: 'Ajoute les colonnes te et σ.', en: 'Add the te and σ columns.', when: all(estim3, withTable) },
+      { fr: 'Ajoute les colonnes de dates calendaires.', en: 'Add the calendar date columns.', when: all(filled('DATE_DEBUT'), withTable) },
       {
         fr: 'Puis : « Chemin critique : A → C → F → … » et « Durée totale : N {{UNITE}} ».',
         en: 'Then: "Critical path: A → C → F → …" and "Total duration: N {{UNITE}}".',
@@ -154,6 +161,21 @@ export default {
         fr: 'Diagramme : un bloc de code mermaid de type « flowchart LR », un nœud par tâche au format ID["ID · Intitulé<br/>durée · marge"], un nœud Début et un nœud Fin. Mets en valeur les tâches critiques avec :\nclassDef critique fill:#ffdddd,stroke:#c00,stroke-width:2px',
         en: 'Diagram: a mermaid code block of type "flowchart LR", one node per task formatted ID["ID · Title<br/>duration · float"], plus a Start node and an End node. Highlight critical tasks with:\nclassDef critical fill:#ffdddd,stroke:#c00,stroke-width:2px',
         when: formatIs('MERMAID', 'TABLEAU_MERMAID')
+      },
+      {
+        fr: 'Gantt : un bloc de code mermaid de type « gantt », avec « dateFormat YYYY-MM-DD », « axisFormat %d/%m » et un titre. Une section par phase si les tâches en ont, sinon une seule. Chaque tâche au format « Intitulé :id, date de début, durée » (durée en jours, par exemple 5d), placée à ses dates au plus tôt. Ajoute « crit » aux tâches critiques et « milestone » aux jalons de durée nulle.',
+        en: 'Gantt: a mermaid code block of type "gantt", with "dateFormat YYYY-MM-DD", "axisFormat %d/%m" and a title. One section per phase if tasks have phases, otherwise a single one. Each task formatted "Title :id, start date, duration" (duration in days, e.g. 5d), placed at its earliest start dates. Add "crit" to critical tasks and "milestone" to zero-duration milestones.',
+        when: gantt
+      },
+      {
+        fr: 'Ajoute la ligne « excludes weekends » : les durées sont en jours ouvrés.',
+        en: 'Add the line "excludes weekends": durations are in working days.',
+        when: all(gantt, is('UNITE', 'jours-ouvres'))
+      },
+      {
+        fr: 'Les durées sont en semaines ou en heures : convertis-les en jours pour le Gantt (1 semaine = 5 jours ouvrés, 1 jour = 7 heures) et indique la conversion.',
+        en: 'Durations are in weeks or hours: convert them to days for the Gantt chart (1 week = 5 working days, 1 day = 7 hours) and state the conversion.',
+        when: all(gantt, is('UNITE', 'semaines', 'heures'))
       },
       { fr: 'Termine par les 3 recommandations.', en: 'End with the 3 recommendations.', when: formatIsNot('JSON') },
       jsonFormat({
@@ -170,7 +192,8 @@ export default {
       { fr: '- [ ] Les tâches critiques ont une marge totale de 0 et forment une chaîne continue du début à la fin.', en: '- [ ] Critical tasks have zero total float and form a continuous chain from start to end.' },
       { fr: '- [ ] Aucune marge n\'est négative (sinon, recalcule).', en: '- [ ] No float is negative (otherwise, recalculate).' },
       { fr: '- [ ] Chaque explication est cohérente avec les valeurs du tableau, et le nombre de tâches critiques annoncé correspond au tableau.', en: '- [ ] Every explanation is consistent with the table values, and the stated number of critical tasks matches the table.' },
-      { fr: '- [ ] Le code Mermaid est valide (IDs sans espaces ni accents).', en: '- [ ] The Mermaid code is valid (IDs without spaces or accents).', when: formatIs('MERMAID', 'TABLEAU_MERMAID') }
+      { fr: '- [ ] Le code Mermaid est valide (IDs sans espaces ni accents).', en: '- [ ] The Mermaid code is valid (IDs without spaces or accents).', when: formatIs('MERMAID', 'TABLEAU_MERMAID', 'GANTT', 'TABLEAU_GANTT') },
+      { fr: '- [ ] Dans le Gantt, chaque barre commence à la date au plus tôt du tableau et les barres « crit » sont exactement les tâches critiques.', en: '- [ ] In the Gantt chart, each bar starts at the earliest start date from the table and the "crit" bars are exactly the critical tasks.', when: gantt }
     ]
   }
 }

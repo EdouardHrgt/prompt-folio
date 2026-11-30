@@ -138,7 +138,172 @@ const CASES = {
     ISSUE: 'Faire accepter le nouveau délai du 15 mars sans perdre le client.',
     A_PRESERVER_EMAIL: ['relation', 'credibilite'],
     ECHANGES: 'Pouvez-vous me confirmer la date de livraison ? Nous avons calé notre lancement dessus.'
-  }
+  },
+  'rd-03': {
+    TYPE_SYNTHESE: 'compte-rendu',
+    REUNION_OBJET: 'Comité de pilotage n° 3 du projet Atlas',
+    REUNION_DATE: '2026-11-20',
+    PARTICIPANTS: ['Léa Martin (DSI)', 'Marc Petit (DAF)', 'Sonia Roux (cheffe de projet)'],
+    MATIERE: 'budget ok 120k validé par Marc. retard lot 2 (fournisseur) ~2 sem, Sonia relance. go recette 15/12 ? à confirmer. Léa : former les key users avant janvier',
+    PUBLIC: 'Direction générale'
+  },
+  'rd-04': {
+    TYPE_PUBLI: 'post',
+    SUJET: 'Ce que 3 ans de télétravail ont changé dans nos réunions',
+    ANGLE: 'experience',
+    OBJECTIF_PUB: 'reactions',
+    MESSAGE_CLE: 'Une réunion sans ordre du jour ne devrait pas avoir lieu.',
+    MATIERE_PUB: 'Nous avons réduit nos réunions de 30 % en 2025 en imposant un ordre du jour envoyé la veille.',
+    PUBLIC: 'Managers'
+  },
+  'rd-05': {
+    TYPE_COMM: 'presse',
+    NATURE: 'positive',
+    ORGANISATION: 'Atelier Lumen, studio de design, 45 salariés',
+    ANNONCE: 'Ouverture d\'un second site à Lyon le 1er avril 2027, 15 recrutements prévus.',
+    PORTE_PAROLE: 'Claire Dubois, directrice générale',
+    IDEE_CITATION: 'Fierté de s\'ancrer dans la région, envie de travailler avec les entreprises locales.',
+    CONTACT_PRESSE: 'Paul Leroy, presse@lumen.fr'
+  },
+  'cr-01': {
+    OBJET_NOM: 'application',
+    DESCRIPTION_NOM: 'Application de covoiturage entre voisins, pour les zones rurales.',
+    IMPRESSIONS: ['entraide', 'simplicité'],
+    STYLES_NOM: ['evocateur', 'invente'],
+    LONGUEUR_NOM: 'court',
+    MARCHE: 'international',
+    A_EVITER_NOM: ['car', 'go'],
+    NB_NOMS: 20
+  },
+  'cr-02': {
+    QUESTION_IDEES: 'Comment pourrions-nous faire revenir nos clients en magasin le samedi ?',
+    CONTRAINTES_IDEES: 'Budget de 5 000 €, à lancer avant l\'été.',
+    DEJA_ESSAYE: 'Promotions de -20 %, carte de fidélité.',
+    METHODES: ['inversion', 'analogies'],
+    CRITERES_IDEES: ['impact', 'faisabilite', 'cout']
+  },
+  'cr-03': {
+    USAGE_SLOGAN: 'signature',
+    MARQUE_SLOGAN: 'Planif\'RH',
+    DESCRIPTION_SLOGAN: 'Plannings d\'équipe faits en 10 minutes au lieu d\'une journée.',
+    CIBLE_SLOGAN: 'Responsables RH',
+    BENEFICE: 'Retrouver du temps pour son équipe',
+    REGISTRES: ['emotion', 'benefice']
+  },
+  'cr-04': {
+    USAGE_IMAGE: 'reseaux',
+    SUJET_IMAGE: 'Une équipe qui prépare des colis dans un entrepôt lumineux, ambiance détendue.',
+    STYLE_IMAGE: 'photo',
+    AMBIANCE: ['lumière du matin', 'tons chauds'],
+    CADRAGE: 'plan-moyen',
+    FORMAT_IMAGE: '4:5',
+    A_EVITER_IMAGE: ['logos', 'texte'],
+    OUTIL_IMAGE: 'midjourney'
+  },
+  'cr-05': {
+    NOM_MARQUE: 'Atelier Lumen',
+    ACTIVITE: 'Studio de design d\'intérieur pour les restaurants.',
+    PERSONNALITE: ['chaleureuse', 'experte'],
+    STYLE_LOGO: 'artisanal',
+    COULEURS_EVITEES: ['rouge vif'],
+    OUTIL_IMAGE: 'ideogram'
+  },
+  'dv-01': {
+    CODE_REVUE: 'export async function getUser (id) {\n  const res = await fetch(`/api/users/${id}`)\n  return res.json()\n}',
+    STACK: 'JavaScript',
+    BUT_CODE: 'Récupère un utilisateur par son identifiant',
+    PRIORITES: ['bugs', 'securite'],
+    EXIGENCE: 'strict'
+  },
+  'dv-02': {
+    ERREUR: 'TypeError: Cannot read properties of undefined (reading \'map\')\n    at setup (TaskList.vue:12)',
+    CODE_BUG: 'const tasks = ref()\nconst titles = tasks.value.map(t => t.title)',
+    STACK: 'Vue / Nuxt',
+    ENVIRONNEMENT: 'Nuxt 4, Node 22, Chrome 131',
+    ATTENDU: 'La liste des tâches s\'affiche',
+    FREQUENCE: 'parfois'
+  },
+  'dv-03': {
+    FONCTIONNALITE: 'Un bouton « Copier » qui copie le prompt et affiche « Copié » pendant 2 secondes.',
+    STACK: 'Vue / Nuxt',
+    CONTRAINTES_DEV: ['sans-dependance', 'accessibilite'],
+    FRAMEWORK_TESTS: 'Vitest'
+  },
+  'dv-04': {
+    BESOIN_PRODUIT: 'Les clients veulent suivre leur commande sans appeler le service client.',
+    UTILISATEURS: ['client connecté', 'service client'],
+    ESTIMATION: true,
+    FORMAT: 'CSV'
+  },
+  'dv-05': {
+    TYPE_DOC: 'readme',
+    NOM_PROJET: 'Promptfolio',
+    DESCRIPTION_PROJET: 'Générateur de prompts professionnels, 100 % dans le navigateur.',
+    STACK: 'Vue / Nuxt',
+    STRUCTURE: 'app/\n  components/\n  data/prompts/\nscripts/',
+    COMMANDES: 'npm install\nnpm run dev\nnpm run generate'
+  },
+  'ev-01': {
+    TYPE_EVENT: 'seminaire',
+    DATE_EVENT: '2027-03-18',
+    PARTICIPANTS_NB: 120,
+    LIEU: 'Lyon, Cité internationale',
+    OBJECTIF_EVENT: 'Fédérer les équipes après la fusion',
+    BUDGET_EVENT: '25 000 € HT',
+    EQUIPE_ORGA: ['Julie (logistique)', 'Marc (communication)'],
+    POINTS_ATTENTION: ['pmr', 'alimentation']
+  },
+  'ev-02': {
+    TYPE_EVENT: 'seminaire',
+    DATE_EVENT: '2027-03-18',
+    PARTICIPANTS_NB: 120,
+    LIEU: 'Lyon, Cité internationale',
+    OBJECTIF_EVENT: 'Fédérer les équipes après la fusion',
+    BUDGET_EVENT: '25 000 € HT',
+    AMBIANCES: ['conviviale', 'inspirante']
+  },
+  'ev-03': {
+    TYPE_EVENT: 'seminaire',
+    DATE_EVENT: '2027-03-18',
+    PARTICIPANTS_NB: 120,
+    LIEU: 'Lyon, Cité internationale',
+    OBJECTIF_EVENT: 'Fédérer les équipes après la fusion',
+    HORAIRES: '8 h 30 – 17 h 30',
+    PROGRAMME: [
+      { heure: '08:30', sequence: 'Accueil café', intervenant: '', technique: '' },
+      { heure: '09:15', sequence: 'Ouverture', intervenant: 'Claire Dubois (DG)', technique: 'Micro, vidéoprojecteur' },
+      { heure: '09:30', sequence: 'Ateliers', intervenant: '', technique: '' }
+    ],
+    EQUIPE_SUR_PLACE: ['Karim (technique)', 'Julie (accueil)'],
+    FORMAT: 'CSV'
+  },
+  'ev-04': {
+    TYPE_EVENT: 'seminaire',
+    DATE_EVENT: '2027-03-18',
+    PARTICIPANTS_NB: 120,
+    LIEU: 'Lyon, Cité internationale',
+    OBJECTIF_EVENT: 'Fédérer les équipes après la fusion',
+    PUBLIC_EVENT: ['clients', 'partenaires'],
+    MESSAGES: ['save-the-date', 'invitation', 'rappel'],
+    CANAL_EVENT: 'email',
+    LIEN_INSCRIPTION: 'https://exemple.fr/inscription'
+  },
+  'ev-05': {
+    TYPE_EVENT: 'seminaire',
+    DATE_EVENT: '2027-03-18',
+    PARTICIPANTS_NB: 120,
+    LIEU: 'Lyon, Cité internationale',
+    OBJECTIF_EVENT: 'Fédérer les équipes après la fusion',
+    BILAN_MODE: 'analyse',
+    INDICATEURS_EVENT: [{ indicateur: 'Présents', prevu: '120', reel: '104' }, { indicateur: 'Budget (€)', prevu: '25000', reel: '27300' }],
+    VERBATIMS: 'Très bons ateliers. Trop de monde au déjeuner. Super ambiance.'
+  },
+  'pe-01': { OCCASION: 'anniversaire-enfant', POUR_QUI: 'Léa, 7 ans', ADULTES: 4, ENFANTS: 10, AGES_ENFANTS: '6 à 8 ans', GOUTS: ['dinosaures', 'dessin'], ALLERGIES: ['arachide'], BUDGET_PERSO: '150 €' },
+  'pe-02': { OCCASION_REPAS: 'noel', FORMULE: 'partage', ADULTES: 10, ENFANTS: 3, AGES_ENFANTS: '2, 6 et 11 ans', INVITES: ['Mamie Jo', 'Oncle Paul', 'Inès'], ALLERGIES: ['sans-gluten'] },
+  'pe-03': { DEPART: 'frigo', INGREDIENTS: ['3 courgettes', '4 œufs', 'un reste de riz', 'feta'], ADULTES: 2, ENFANTS: 2, ALLERGIES: ['fruits-coque'], TEMPS: '45', NIVEAU: 'debutant' },
+  'pe-04': { DATES: 'du 12 au 19 juillet', VILLE: 'Lyon', ADULTES: 2, ENFANTS: 2, AGES_ENFANTS: '3 et 7 ans', TRANSPORT: 'voiture', INTERETS: ['nature', 'plage', 'enfants'], BUDGET_PERSO: '1 800 €' },
+  'pe-05': { DESTINATAIRE_CADEAU: 'Mon père, 62 ans', OCCASION_CADEAU: 'Départ à la retraite', AIME: ['jardinage', 'histoire'], A_DEJA: ['sécateur électrique'], BUDGET_PERSO: '50 à 80 €' },
+  'pe-06': { DATE_DEMENAGEMENT: '2027-07-01', DEPART: 'T3 de 65 m², 4e étage sans ascenseur, Lille', ARRIVEE: 'Maison de 100 m², Nantes', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '8 ans', ANIMAUX: ['un chat'], FORMULE_DEMENAGEMENT: 'camion', STATUT: 'locataire' }
 }
 
 for (const domain of DOMAINS.filter(d => !d.comingSoon)) {
@@ -156,7 +321,9 @@ for (const domain of DOMAINS.filter(d => !d.comingSoon)) {
       check(errors.length === 0, `cas d'exemple valide [${locale}]${errors.length ? ' → ' + JSON.stringify(errors) : ''}`)
       const prompt = buildPrompt(template, values, { locale })
       check(!/\{\{\w+\}\}/.test(prompt), `aucune variable non résolue [${locale}]`)
-      check(!/\bundefined\b|\bnull\b|\[object/.test(prompt), `aucune valeur parasite [${locale}]`)
+      // Le code collé par l'utilisateur (entre ```) peut contenir « undefined » ou « null » légitimement.
+      const outsideCode = prompt.replace(/(`{3,})[\s\S]*?\1/g, '')
+      check(!/\bundefined\b|\bnull\b|\[object/.test(outsideCode), `aucune valeur parasite [${locale}]`)
       const s = promptStats(prompt)
       console.log(`    ${locale}: ${s.words} mots, ~${s.tokens} tokens`)
       writeFileSync(new URL(`${template.id}.${locale}.txt`, out), prompt)
@@ -252,6 +419,110 @@ const rd02 = redac('rd-02')
 const mail = buildPrompt(rd02, { ...getInitialValues(rd02, 'fr'), ...CASES['rd-02'] }, { locale: 'fr' })
 check(mail.includes('pour annoncer une mauvaise nouvelle') && mail.includes('Annonce la nouvelle dès le premier paragraphe') && !mail.includes('Dis non clairement'), 'email : une seule règle, celle de la situation')
 check(mail.includes('À préserver : la relation, ma crédibilité'), 'email : enjeux cochés dans les données')
+
+console.log('\n== RD-03 / RD-04 / RD-05')
+const rd03 = redac('rd-03')
+const crP = buildPrompt(rd03, { ...getInitialValues(rd03, 'fr'), ...CASES['rd-03'] }, { locale: 'fr' })
+check(crP.includes('<reunion>') && crP.includes('| Action | Responsable | Échéance |') && !crP.includes('propos central'), 'compte rendu : réunion, plan d\'actions, pas d\'étapes de synthèse')
+const synP = buildPrompt(rd03, { ...getInitialValues(rd03, 'fr'), ...CASES['rd-03'], TYPE_SYNTHESE: 'synthese', QUESTION: 'Faut-il renouveler ?' }, { locale: 'fr' })
+check(!synP.includes('<reunion>') && synP.includes('en répondant à la question : Faut-il renouveler ?') && !synP.includes('Responsable'), 'note de synthèse : champs de réunion masqués, question reprise')
+const rd04 = redac('rd-04')
+const postP = buildPrompt(rd04, { ...getInitialValues(rd04, 'fr'), ...CASES['rd-04'] }, { locale: 'fr' })
+check(postP.includes('1 300 caractères') && !postP.includes('méta-description'), 'post : longueur LinkedIn, pas de méta-description')
+const artP = buildPrompt(rd04, { ...getInitialValues(rd04, 'fr'), ...CASES['rd-04'], TYPE_PUBLI: 'article', MOTS_CLES: ['télétravail'] }, { locale: 'fr' })
+check(artP.includes('méta-description') && artP.includes('mots-clés indiqués') && !artP.includes('hashtags'), 'article : titres, méta-description, mots-clés')
+const rd05 = redac('rd-05')
+const pr = buildPrompt(rd05, { ...getInitialValues(rd05, 'fr'), ...CASES['rd-05'] }, { locale: 'fr' })
+check(pr.includes('pyramide inversée') && pr.includes('[CITATION À VALIDER]') && pr.includes('400 mots'), 'communiqué de presse : construction et citation à valider')
+const prEn = buildPrompt(rd05, { ...getInitialValues(rd05, 'en'), ...CASES['rd-05'] }, { locale: 'en' })
+check(prEn.includes('I need to write a press release announcing'), 'communiqué : article anglais correct')
+const inter = buildPrompt(rd05, { ...getInitialValues(rd05, 'fr'), ...CASES['rd-05'], TYPE_COMM: 'interne', NATURE: 'sensible', PORTE_PAROLE: '' }, { locale: 'fr' })
+check(inter.includes('[CITATION À OBTENIR]') && inter.includes('Sujet sensible') && !inter.includes('Contact presse'), 'communiqué interne sensible : citation à obtenir, contact presse masqué')
+
+console.log('\n== Créatif')
+const crea = id => DOMAINS.find(d => d.id === 'creatif').templates.find(t => t.id === id)
+const built = (id, extra = {}) => buildPrompt(crea(id), { ...getInitialValues(crea(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const noms = built('cr-01')
+check(noms.includes('répartis entre les styles demandés') && noms.includes('prononce facilement en anglais') && noms.includes('[À VÉRIFIER]'), 'noms : styles, international, disponibilité à vérifier')
+check(built('cr-02', { METHODES: [] }).includes('en choisissant 3 méthodes') && built('cr-02').includes('inversion (chercher comment aggraver'), 'idées : méthodes choisies ou laissées à l\'IA')
+check(built('cr-03', { USAGE_SLOGAN: 'email' }).includes('50 caractères') && !built('cr-03', { USAGE_SLOGAN: 'email' }).includes('6 mots au maximum'), 'slogans : objet d\'email sans limite en mots')
+const mj = built('cr-04')
+check(mj.includes('--ar') && !mj.includes('prompt négatif séparé') && !mj.includes('génère ensuite l\'image'), 'image Midjourney : syntaxe propre, pas de génération directe')
+check(built('cr-04', { OUTIL_IMAGE: 'chatgpt' }).includes('génère ensuite l\'image'), 'image ChatGPT : génération directe proposée')
+check(validatePrompt(crea('cr-04'), { ...getInitialValues(crea('cr-04'), 'fr'), ...CASES['cr-04'] }, 'fr').length === 0, 'image : formulaire valide')
+const logo = built('cr-05')
+check(logo.includes('nom de la marque écrit exactement entre guillemets') && logo.includes('codes hexadécimaux') && logo.includes('N\'imite ni une marque'), 'logo Ideogram : texte autorisé, palette, règle de propriété')
+
+console.log('\n== Développement')
+const dev = id => DOMAINS.find(d => d.id === 'developpement').templates.find(t => t.id === id)
+const devP = (id, extra = {}) => buildPrompt(dev(id), { ...getInitialValues(dev(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const rev = devP('dv-01')
+check(rev.includes('```\nexport async function getUser (id) {\n  const res') && rev.includes('Exigence maximale'), 'revue : code entre ```, indentation conservée, exigence stricte')
+check(devP('dv-01', { CODE_REVUE: 'const md = `\n```js\nx\n```\n`' }).includes('````\nconst md'), 'revue : code contenant ``` entouré de ````')
+const dbg = devP('dv-02')
+check(dbg.includes('n\'est pas systématique') && !dbg.includes('Écarte les pistes déjà tentées'), 'debug intermittent : piste temps / cache, pas d\'étape « déjà tenté »')
+const feat = devP('dv-03')
+check(feat.includes('Écris les tests avec Vitest') && feat.includes('Aucune nouvelle dépendance') && feat.includes('HTML sémantique') && !feat.includes('valide les entrées'), 'fonctionnalité : tests, contraintes cochées seulement')
+check(getInitialValues(dev('dv-03'), 'fr').PREVIEW === true, 'fonctionnalité : aperçu activé par défaut')
+const us = devP('dv-04')
+check(us.includes('ID;Titre;Description;Criteres;Points') && us.includes('(1, 2, 3, 5, 8, 13)') && us.includes('Gherkin'), 'user stories : CSV, points, Gherkin')
+const doc = devP('dv-05')
+check(doc.includes('````markdown') && doc.includes('licence') && !doc.includes('Options envisagées'), 'doc README : sections, bloc ````markdown, pas de champ ADR')
+check(devP('dv-05', { TYPE_DOC: 'adr', OPTIONS_ADR: 'SPA, SSG' }).includes('Options envisagées : SPA, SSG') && !devP('dv-05', { TYPE_DOC: 'adr' }).includes('Lecteurs :'), 'doc ADR : options, pas de lecteur')
+
+console.log('\n== Événementiel')
+const evt = id => DOMAINS.find(d => d.id === 'evenementiel').templates.find(t => t.id === id)
+const evP = (id, extra = {}) => buildPrompt(evt(id), { ...getInitialValues(evt(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const orga = evP('ev-01')
+check(orga.includes('Type d\'événement : séminaire') && orga.includes('date réelle de chaque jalon') && orga.includes('coût par participant') && orga.includes('mobilité réduite') && !orga.includes('bas carbone'), 'organisation : données, dates, budget fourni, points d\'attention cochés')
+check(evP('ev-01', { BUDGET_EVENT: '' }).includes('[ESTIMATION]'), 'organisation : budget estimé s\'il manque')
+check(evP('ev-03').includes('- 09:15 — Ouverture (Claire Dubois (DG) ; Micro, vidéoprojecteur)') && evP('ev-03').includes('Heure;Duree;Sequence'), 'conducteur : programme reformulé, CSV')
+check(evt('ev-03').fields.find(f => f.key === 'PROGRAMME').preset({}, 'fr').length === 8, 'conducteur : déroulé type')
+const comm = evP('ev-04')
+check(comm.includes('Save the date (J-60') && comm.includes('Rappel (J-1)') && !comm.includes('Remerciement (J+1') && comm.includes('ne plus recevoir de messages'), 'communication : règles des messages cochés, désinscription pour l\'externe')
+check(!evP('ev-04', { PUBLIC_EVENT: ['collaborateurs'] }).includes('ne plus recevoir'), 'communication interne : pas de ligne de désinscription')
+const bil = evP('ev-05')
+check(bil.includes('- Présents : prévu 120, réel 104') && bil.includes('Classe les commentaires par thème') && !bil.includes('Aspects à évaluer'), 'bilan : indicateurs, commentaires, aspects masqués')
+const quest = evP('ev-05', { BILAN_MODE: 'questionnaire' })
+check(quest.includes('recommandation (0 à 10) en premier') && !quest.includes('<resultats>'), 'questionnaire : questions, pas de résultats')
+check(validatePrompt(evt('ev-05'), { ...getInitialValues(evt('ev-05'), 'fr'), ...CASES['ev-05'], INDICATEURS_EVENT: [] }, 'fr').some(e => e.key === 'INDICATEURS_EVENT'), 'bilan : indicateurs obligatoires en mode analyse')
+
+console.log('\n== Vie perso')
+const perso = id => DOMAINS.find(d => d.id === 'perso').templates.find(t => t.id === id)
+const peP = (id, extra = {}) => buildPrompt(perso(id), { ...getInitialValues(perso(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const fete = peP('pe-01')
+check(fete.includes('Propose 3 thèmes') && fete.includes('petits objets avalables') && fete.includes('arachide') && fete.includes('Ton chaleureux et simple'), 'fête d\'enfant : thèmes proposés, sécurité, allergies, ton')
+check(!peP('pe-01', { OCCASION: 'cremaillere', ENFANTS: 0 }).includes('avalables'), 'crémaillère sans enfants : pas de règle enfants')
+check(peP('pe-02').includes('qui apporte quoi') && peP('pe-02').includes('plan de table'), 'repas partagé : répartition et plan de table')
+const frigo = peP('pe-03')
+check(frigo.includes('Propose 3 idées de plats') && frigo.includes('portions adaptées pour les enfants') && frigo.includes('cuisson à cœur') && !frigo.includes('ordre de préparation'), 'cuisine frigo : idées, portions enfants, sécurité')
+check(validatePrompt(perso('pe-03'), { ...getInitialValues(perso('pe-03'), 'fr'), DEPART: 'plat' }, 'fr').some(e => e.key === 'PLAT'), 'cuisine : plat obligatoire si « idée de plat »')
+const vac = peP('pe-04')
+check(vac.includes('Propose 3 destinations') && vac.includes('[À VÉRIFIER]') && vac.includes('siestes'), 'vacances : destinations, prix à vérifier, enfants')
+check(getInitialValues(perso('pe-04'), 'fr').INFOS === 'web', 'vacances : recherche web autorisée par défaut')
+check(peP('pe-05').includes('classées par type (objet') && peP('pe-05').includes('ce que la personne a déjà'), 'cadeau : types mélangés, pas de doublon')
+const dem = peP('pe-06')
+check(dem.includes('école, cantine') && dem.includes('carte grise') && dem.includes('dépôt de garantie') && dem.includes('animaux le jour J'), 'déménagement : enfants, changement de ville, locataire, animaux')
+
+console.log('\n== Gantt (GP-02) et réseaux sociaux (RD-04)')
+const gpG = DOMAINS[0].templates.find(t => t.id === 'gp-02')
+const ganttBase = { ...getInitialValues(gpG, 'fr'), ...CASES['gp-02'], FORMAT: 'TABLEAU_GANTT', UNITE: 'jours-ouvres' }
+check(validatePrompt(gpG, { ...ganttBase, DATE_DEBUT: '' }, 'fr').some(e => e.key === 'DATE_DEBUT'), 'Gantt : date de démarrage obligatoire')
+check(!validatePrompt(gpG, { ...ganttBase, FORMAT: 'TABLEAU', DATE_DEBUT: '' }, 'fr').some(e => e.key === 'DATE_DEBUT'), 'tableau seul : date toujours facultative')
+const ganttP = buildPrompt(gpG, { ...ganttBase, DATE_DEBUT: '2027-01-04' }, { locale: 'fr' })
+check(ganttP.includes('de type « gantt »') && ganttP.includes('excludes weekends') && ganttP.includes('| ID | Tâche') && !ganttP.includes('flowchart LR'), 'Tableau + Gantt : tableau, Gantt, week-ends exclus, pas de réseau PERT')
+check(buildPrompt(gpG, { ...ganttBase, DATE_DEBUT: '2027-01-04', UNITE: 'semaines' }, { locale: 'fr' }).includes('1 semaine = 5 jours ouvrés'), 'Gantt en semaines : conversion en jours')
+const rdP = DOMAINS.find(d => d.id === 'redaction').templates.find(t => t.id === 'rd-04')
+const pub = extra => buildPrompt(rdP, { ...getInitialValues(rdP, 'fr'), ...CASES['rd-04'], ...extra }, { locale: 'fr' })
+check(pub({ RESEAU: 'linkedin' }).includes('un post LinkedIn') && pub({ RESEAU: 'linkedin' }).includes('1 300 caractères'), 'post LinkedIn : longueur LinkedIn')
+check(pub({ RESEAU: 'x' }).includes('280 caractères') && !pub({ RESEAU: 'x' }).includes('1 300'), 'post X : 280 caractères, pas de règle LinkedIn')
+check(!pub({ TYPE_PUBLI: 'article' }).includes('Réseau social'), 'article : pas de réseau social')
+
+console.log('\n== Types de livrables (filtre de l\'accueil)')
+const { KIND_IDS } = await import('../app/data/prompts/kinds.js')
+const allTemplates = DOMAINS.flatMap(d => d.templates)
+check(allTemplates.every(tpl => Array.isArray(tpl.kinds) && tpl.kinds.length >= 1 && tpl.kinds.length <= 2 && tpl.kinds.every(k => KIND_IDS.includes(k))), 'chaque tâche a 1 ou 2 types valides')
+check(KIND_IDS.every(k => allTemplates.some(tpl => tpl.kinds.includes(k))), 'chaque type a au moins une tâche')
 
 console.log(failures ? `\n${failures} échec(s)` : '\nTous les tests passent.')
 process.exit(failures ? 1 : 0)

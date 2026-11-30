@@ -19,7 +19,9 @@ export const FIELD_GROUPS = {
   cible: { fr: 'Votre interlocuteur', en: 'Your prospect' },
   besoin: { fr: 'Votre besoin', en: 'Your need' },
   marges: { fr: 'Vos marges de manœuvre', en: 'Your room for manoeuvre' },
-  objet: { fr: 'Ce que vous vendez', en: 'What you are selling' }
+  objet: { fr: 'Ce que vous vendez', en: 'What you are selling' },
+  evenement: { fr: 'Votre événement', en: 'Your event' },
+  participants: { fr: 'Qui participe', en: 'Who is involved' }
 }
 
 // ─── Secteurs d'activité (spécialisent le rôle) ──────────────────────────────
@@ -232,11 +234,21 @@ export const FORMATS = {
     icon: 'table-diagram',
     label: { fr: 'Tableau + diagramme', en: 'Table + diagram' },
     hint: { fr: 'Le tableau de calcul puis le diagramme', en: 'The calculation table, then the diagram' }
+  },
+  GANTT: {
+    icon: 'gantt',
+    label: { fr: 'Gantt', en: 'Gantt' },
+    hint: { fr: 'Code Mermaid : les tâches en barres sur un calendrier', en: 'Mermaid code: tasks as bars on a calendar' }
+  },
+  TABLEAU_GANTT: {
+    icon: 'table-gantt',
+    label: { fr: 'Tableau + Gantt', en: 'Table + Gantt' },
+    hint: { fr: 'Le tableau de calcul puis le Gantt', en: 'The calculation table, then the Gantt chart' }
   }
 }
 
 /** Formats pour lesquels une consigne de longueur n'a pas de sens. */
-export const NO_LENGTH_FORMATS = ['SLIDES', 'JSON', 'CSV', 'MERMAID', 'TABLEAU_MERMAID']
+export const NO_LENGTH_FORMATS = ['SLIDES', 'JSON', 'CSV', 'MERMAID', 'TABLEAU_MERMAID', 'GANTT', 'TABLEAU_GANTT']
 
 export const LONGUEURS = [
   { value: 'COURT', label: { fr: 'Court', en: 'Short' }, prompt: { fr: 'courte (environ 150 mots)', en: 'short (about 150 words)' } },

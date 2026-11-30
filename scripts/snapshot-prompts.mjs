@@ -31,7 +31,31 @@ const SAMPLE = {
   'vt-04': { NOM_ARTICLE: 'Maison de ville', SURFACE: '95 m²', PIECES: '5 pièces', LOCALISATION: 'Nantes', DPE: 'C', ETAT: 'bon', DESCRIPTION: 'Séjour 35 m²', PRIX: '329 000 €', POINTS_FORTS: ['Jardin'], POINTS_FAIBLES: 'Pas de garage', CIBLE_ANNONCE: 'Famille avec enfants', SUPPORT: 'annonces' },
   'vt-05': { OBJECTIF_SEQ: 'rdv', NB_MESSAGES: 4, NOM_OFFRE: 'Planif', OFFRE: 'Planning RH', DIFFERENCIANTS: ['Hébergé en France'], INTERLOCUTEUR: 'DRH', TAILLE_CIBLE: 'eti', ENJEUX: 'Turnover', CONTEXTE_PROSPECT: 'Recrute 20 personnes', PREUVES: [{ type: 'chiffre', texte: '-30 %' }] },
   'rd-01': { TEXTE_SOURCE: 'Bonjour, suite a notre réunion je vous confirme le lancement.', LONGUEUR_CIBLE: '-50', TON_CIBLE: 'chaleureux', PUBLIC_CIBLE: 'Clients', A_PRESERVER: ['Planif'], TYPE_TEXTE: 'email', EXPLIQUER: true },
-  'rd-02': { RELATION_DEST: 'client', DESTINATAIRE: 'Claire', FAITS: 'Livraison en retard de 2 semaines', ISSUE: 'Garder le client', A_PRESERVER_EMAIL: ['relation', 'calendrier'], ECHANGES: 'Où en est ma commande ?' }
+  'rd-02': { RELATION_DEST: 'client', DESTINATAIRE: 'Claire', FAITS: 'Livraison en retard de 2 semaines', ISSUE: 'Garder le client', A_PRESERVER_EMAIL: ['relation', 'calendrier'], ECHANGES: 'Où en est ma commande ?' },
+  'rd-03': { REUNION_OBJET: 'Copil n° 3', REUNION_DATE: '2026-11-20', PARTICIPANTS: ['Léa (DSI)', 'Marc (DAF)'], QUESTION: 'Faut-il renouveler ?', MATIERE: 'Budget validé, Marc relance le fournisseur.', ACTIONS: true, PUBLIC: 'Direction' },
+  'rd-04': { SUJET: 'Réunions en télétravail', MESSAGE_CLE: 'Pas d\'ordre du jour, pas de réunion', MATIERE_PUB: '-30 % de réunions en 2025', APPEL_ACTION: 'Télécharger le guide', MOTS_CLES: ['télétravail'], PUBLIC: 'Managers' },
+  'rd-05': { ORGANISATION: 'Atelier Lumen', ANNONCE: 'Ouverture d\'un 2e site à Lyon le 1er avril', IMPACTS: 'Nouveaux horaires', PORTE_PAROLE: 'Claire Dubois, DG', IDEE_CITATION: 'Fierté', CONTACT_PRESSE: 'presse@lumen.fr', A_PROPOS: 'Studio fondé en 2010' },
+  'cr-01': { DESCRIPTION_NOM: 'Covoiturage entre voisins', IMPRESSIONS: ['entraide'], STYLES_NOM: ['evocateur', 'invente'], LONGUEUR_NOM: 'court', A_EVITER_NOM: ['car'], NB_NOMS: 15 },
+  'cr-02': { QUESTION_IDEES: 'Comment faire revenir nos clients le samedi ?', CONTRAINTES_IDEES: 'Budget 5 000 €', DEJA_ESSAYE: 'Promotions', METHODES: ['scamper', 'inversion'], NB_IDEES: 20, CRITERES_IDEES: ['impact', 'cout'] },
+  'cr-03': { MARQUE_SLOGAN: 'Planif', DESCRIPTION_SLOGAN: 'Plannings en 10 minutes', CIBLE_SLOGAN: 'Responsables RH', BENEFICE: 'Du temps', REGISTRES: ['emotion', 'humour'], LONGUEUR_SLOGAN: '6', A_EVITER_SLOGAN: ['solution'] },
+  'cr-04': { USAGE_IMAGE: 'reseaux', SUJET_IMAGE: 'Équipe dans un entrepôt lumineux', STYLE_IMAGE: 'photo', AMBIANCE: ['matin'], CADRAGE: 'plan-large', FORMAT_IMAGE: '4:5', TEXTE_IMAGE: 'Rejoignez-nous', A_EVITER_IMAGE: ['logos'] },
+  'cr-05': { NOM_MARQUE: 'Atelier Lumen', ACTIVITE: 'Design d\'intérieur', CIBLE_LOGO: 'Professionnels', PERSONNALITE: ['chaleureuse'], CONCURRENTS_LOGO: ['Studio X'], TYPE_LOGO: ['symbole'], STYLE_LOGO: 'artisanal', COULEURS_AIMEES: ['terracotta'], COULEURS_EVITEES: ['rouge'], SUPPORTS_LOGO: ['site', 'enseigne'] },
+  'dv-01': { CODE_REVUE: 'function total (items) {\n  return items.reduce((s, i) => s + i.price, 0)\n}', STACK: 'JavaScript', BUT_CODE: 'Total du panier', PRIORITES: ['bugs', 'securite'], CONVENTIONS: 'ESLint standard' },
+  'dv-02': { ERREUR: 'TypeError: Cannot read properties of undefined', CODE_BUG: 'items.map(i => i.id)', STACK: 'Vue / Nuxt', ENVIRONNEMENT: 'Node 22', ATTENDU: 'La liste s\'affiche', DEJA_TENTE: 'Vider le cache' },
+  'dv-03': { FONCTIONNALITE: 'Bouton Copier avec confirmation', STACK: 'Vue / Nuxt', CODE_EXISTANT: '<template><button /></template>', CONTRAINTES_DEV: ['sans-dependance', 'accessibilite'], TESTS: true, FRAMEWORK_TESTS: 'Vitest', CONVENTIONS: 'Composition API' },
+  'dv-04': { BESOIN_PRODUIT: 'Suivre sa commande', UTILISATEURS: ['client connecté'], CONTEXTE_PRODUIT: 'Espace client existant', CONTRAINTES_PRODUIT: 'RGPD', ESTIMATION: true },
+  'dv-05': { NOM_PROJET: 'Promptfolio', DESCRIPTION_PROJET: 'Générateur de prompts', OPTIONS_ADR: 'SPA, SSR, SSG', STACK: 'Vue / Nuxt', STRUCTURE: 'app/\n  pages/', COMMANDES: 'npm install\nnpm run dev', LECTEUR: 'debutants' },
+  'ev-01': { TYPE_EVENT: 'seminaire', FORMAT_EVENT: 'presentiel', DATE_EVENT: '2027-03-18', PARTICIPANTS_NB: 120, LIEU: 'Lyon', PUBLIC_EVENT: ['collaborateurs', 'clients'], OBJECTIF_EVENT: 'Fédérer', BUDGET_EVENT: '25 000 €', EQUIPE_ORGA: ['Julie (logistique)'], PRESTATAIRES: ['Traiteur'], POINTS_ATTENTION: ['pmr', 'eco'] },
+  'ev-02': { TYPE_EVENT: 'seminaire', FORMAT_EVENT: 'presentiel', DATE_EVENT: '2027-03-18', PARTICIPANTS_NB: 120, LIEU: 'Lyon', PUBLIC_EVENT: ['collaborateurs', 'clients'], OBJECTIF_EVENT: 'Fédérer', BUDGET_EVENT: '25 000 €', MESSAGE_EVENT: 'Ensemble', VALEURS: ['audace'], AMBIANCES: ['festive'], CONTRAINTES_EVENT: 'Fin à 22 h' },
+  'ev-03': { TYPE_EVENT: 'seminaire', FORMAT_EVENT: 'presentiel', DATE_EVENT: '2027-03-18', PARTICIPANTS_NB: 120, LIEU: 'Lyon', PUBLIC_EVENT: ['collaborateurs', 'clients'], OBJECTIF_EVENT: 'Fédérer', BUDGET_EVENT: '25 000 €', HORAIRES: '8 h 30 – 17 h 30', SALLES: ['Plénière'], PROGRAMME: [{ heure: '09:00', sequence: 'Accueil', intervenant: '', technique: '' }, { heure: '09:30', sequence: 'Ouverture', intervenant: 'DG', technique: 'Micro' }], EQUIPE_SUR_PLACE: ['Karim (technique)'] },
+  'ev-04': { TYPE_EVENT: 'seminaire', FORMAT_EVENT: 'presentiel', DATE_EVENT: '2027-03-18', PARTICIPANTS_NB: 120, LIEU: 'Lyon', PUBLIC_EVENT: ['collaborateurs', 'clients'], OBJECTIF_EVENT: 'Fédérer', BUDGET_EVENT: '25 000 €', MESSAGES: ['invitation', 'rappel', 'remerciement'], INFOS_PRATIQUES: 'Métro Bellecour', LIEN_INSCRIPTION: 'https://exemple.fr', DATE_LIMITE: '2027-03-01', SIGNATAIRE: 'Claire' },
+  'ev-05': { TYPE_EVENT: 'seminaire', FORMAT_EVENT: 'presentiel', DATE_EVENT: '2027-03-18', PARTICIPANTS_NB: 120, LIEU: 'Lyon', PUBLIC_EVENT: ['collaborateurs', 'clients'], OBJECTIF_EVENT: 'Fédérer', BUDGET_EVENT: '25 000 €', ASPECTS: ['contenu', 'lieu'], NB_QUESTIONS: '5', INDICATEURS_EVENT: [{ indicateur: 'Présents', prevu: '120', reel: '104' }], VERBATIMS: 'Super journée' },
+  'pe-01': { POUR_QUI: 'Léa, 7 ans', DATE_FETE: '2027-05-15', ADULTES: 6, ENFANTS: 10, AGES_ENFANTS: '6 à 8 ans', GOUTS: ['dinosaures'], THEME: 'Jurassique', ALLERGIES: ['arachide'], BUDGET_PERSO: '150 €' },
+  'pe-02': { ADULTES: 10, ENFANTS: 2, AGES_ENFANTS: '4 et 9 ans', INVITES: ['Mamie Jo', 'Paul'], CONTRAINTES_REPAS: 'Un seul four', ALLERGIES: ['sans-gluten'], BUDGET_PERSO: '120 €' },
+  'pe-03': { PLAT: 'Lasagnes aux légumes', INGREDIENTS: ['courgettes', 'œufs'], OCCASION_MENU: 'Dîner d\'automne', ADULTES: 4, ENFANTS: 2, ALLERGIES: ['sans-lactose'], A_EVITER_CUISINE: ['coriandre'] },
+  'pe-04': { DESTINATION: 'Bretagne sud', DATES: 'du 12 au 19 juillet', VILLE: 'Lyon', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '5 ans', INTERETS: ['nature', 'plage'], HEBERGEMENT: 'location', BUDGET_PERSO: '1 500 €' },
+  'pe-05': { DESTINATAIRE_CADEAU: 'Mon père, 62 ans', OCCASION_CADEAU: 'Retraite', AIME: ['jardinage'], A_DEJA: ['sécateur'], BUDGET_PERSO: '50 à 80 €', TYPE_CADEAU: ['experience'] },
+  'pe-06': { DATE_DEMENAGEMENT: '2027-07-01', DEPART: 'T3 Lille', ARRIVEE: 'Maison Nantes', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '8 ans', ANIMAUX: ['un chat'], STATUT: 'locataire', CHANGEMENT_VILLE: true }
 }
 const VARIANTS = {
   'gp-01': ['GRANULARITE', ['macro', 'standard', 'fine']],
@@ -41,7 +65,27 @@ const VARIANTS = {
   'vt-04': ['TYPE_ANNONCE', ['immobilier', 'produit', 'service', 'occasion']],
   'vt-05': ['CANAL_SEQ', ['email', 'linkedin', 'mixte']],
   'rd-01': ['OBJECTIFS_REECRITURE', [['corriger'], ['raccourcir', 'ton'], ['clarifier', 'public', 'traduire']]],
-  'rd-02': ['SITUATION', ['refuser', 'relancer', 'mauvaise-nouvelle', 'desaccord', 'recadrer', 'excuser', 'reclamer', 'faveur']]
+  'rd-02': ['SITUATION', ['refuser', 'relancer', 'mauvaise-nouvelle', 'desaccord', 'recadrer', 'excuser', 'reclamer', 'faveur']],
+  'rd-03': ['TYPE_SYNTHESE', ['compte-rendu', 'synthese']],
+  // Une variante peut aussi être un objet de plusieurs valeurs (ici le type de publication et le réseau).
+  'rd-04': ['TYPE_PUBLI', [...['linkedin', 'instagram', 'facebook', 'x', 'threads'].map(RESEAU => ({ TYPE_PUBLI: 'post', RESEAU })), 'article', 'newsletter']],
+  'rd-05': ['TYPE_COMM', ['interne', 'presse']],
+  'cr-01': ['MARCHE', ['france', 'international']],
+  'cr-03': ['USAGE_SLOGAN', ['signature', 'email', 'accueil']],
+  'cr-04': ['OUTIL_IMAGE', ['inconnu', 'midjourney', 'chatgpt', 'gemini', 'firefly', 'ideogram', 'stable-diffusion']],
+  'cr-05': ['OUTIL_IMAGE', ['midjourney', 'ideogram', 'chatgpt']],
+  'dv-01': ['EXIGENCE', ['bienveillant', 'standard', 'strict']],
+  'dv-02': ['FREQUENCE', ['toujours', 'parfois']],
+  'dv-03': ['EXPLICATION', ['commente', 'code-seul', 'pas-a-pas']],
+  'dv-04': ['FORMAT_CRITERES', ['gherkin', 'liste']],
+  'dv-05': ['TYPE_DOC', ['readme', 'api', 'installation', 'architecture', 'adr']],
+  'ev-01': ['FORMAT_EVENT', ['presentiel', 'hybride']],
+  'ev-04': ['CANAL_EVENT', ['email', 'reseaux']],
+  'ev-05': ['BILAN_MODE', ['questionnaire', 'analyse']],
+  'pe-01': ['OCCASION', ['anniversaire-enfant', 'cremaillere']],
+  'pe-02': ['FORMULE', ['tout', 'partage']],
+  'pe-03': ['DEPART', ['plat', 'frigo', 'menu']],
+  'pe-06': ['FORMULE_DEMENAGEMENT', ['demenageurs', 'amis']]
 }
 const SOURCES = [
   { type: 'lien', titre: 'Note', url: 'https://exemple.com', usage: 'contexte', note: 'v2' },
@@ -73,7 +117,7 @@ for (const template of DOMAINS.flatMap(d => d.templates)) {
                     SECTEUR: withSources ? 'industrie' : '',
                     POSTURE: withSources ? 'challenger' : 'expert',
                     LANGUE: withSources ? (locale === 'fr' ? 'en' : 'fr') : locale, // langue de réponse croisée
-                    ...(variant && { [variantKey]: variant }),
+                    ...(variant && (typeof variant === 'object' && !Array.isArray(variant) ? variant : { [variantKey]: variant })),
                     // Champs facultatifs vidés une fois sur deux (VT) pour couvrir les étapes conditionnelles.
                     ...(!withSources && template.id === 'vt-01' && { OBJECTIONS: [] }),
                     ...(withSources && template.id === 'vt-01' && { TYPE_CLIENT: 'b2c', PROFIL_CLIENT: 'Jeune couple' }), // particulier : profil au lieu de fonction et taille
@@ -83,9 +127,33 @@ for (const template of DOMAINS.flatMap(d => d.templates)) {
                     ...(!withSources && template.id === 'vt-04' && { POINTS_FAIBLES: '', SUPPORT: 'vitrine' }),
                     ...(withSources && template.id === 'vt-05' && { TYPE_CLIENT: 'b2c', PROFIL_CLIENT: 'Famille avec enfants' }),
                     ...(!withSources && template.id === 'rd-01' && { EXPLIQUER: false, A_PRESERVER: [], TYPE_TEXTE: '' }),
-                    ...(!withSources && template.id === 'rd-02' && { ECHANGES: '', RELATION_DEST: 'superieur' })
+                    ...(!withSources && template.id === 'rd-02' && { ECHANGES: '', RELATION_DEST: 'superieur' }),
+                    ...(!withSources && template.id === 'rd-03' && { ACTIONS: false, QUESTION: '' }),
+                    ...(!withSources && template.id === 'rd-04' && { MOTS_CLES: [], APPEL_ACTION: '' }),
+                    ...(!withSources && template.id === 'rd-05' && { PORTE_PAROLE: '', NATURE: 'sensible' }),
+                    ...(!withSources && template.id === 'cr-01' && { STYLES_NOM: [], A_EVITER_NOM: [], LONGUEUR_NOM: 'libre' }),
+                    ...(!withSources && template.id === 'cr-02' && { METHODES: [], DEJA_ESSAYE: '' }),
+                    ...(!withSources && template.id === 'cr-03' && { REGISTRES: [], LONGUEUR_SLOGAN: 'libre' }),
+                    ...(!withSources && template.id === 'cr-04' && { TEXTE_IMAGE: '', A_EVITER_IMAGE: [] }),
+                    ...(!withSources && template.id === 'cr-05' && { SUPPORTS_LOGO: [], COULEURS_EVITEES: [], CONCURRENTS_LOGO: [] }),
+                    ...(!withSources && template.id === 'dv-01' && { CONVENTIONS: '' }),
+                    ...(!withSources && template.id === 'dv-02' && { DEJA_TENTE: '', CODE_BUG: '' }),
+                    ...(!withSources && template.id === 'dv-03' && { TESTS: false, CODE_EXISTANT: '', CONTRAINTES_DEV: [] }),
+                    ...(!withSources && template.id === 'dv-04' && { ESTIMATION: false, DECOUPAGE: 'stories' }),
+                    ...(!withSources && template.id === 'dv-05' && { LECTEUR: 'contributeurs', COMMANDES: '' }),
+                    ...(!withSources && template.id === 'ev-01' && { BUDGET_EVENT: '', DATE_EVENT: '', POINTS_ATTENTION: [] }),
+                    ...(!withSources && template.id === 'ev-02' && { CONTRAINTES_EVENT: '', AMBIANCES: [] }),
+                    ...(!withSources && template.id === 'ev-03' && { EQUIPE_SUR_PLACE: [] }),
+                    ...(!withSources && template.id === 'ev-04' && { DATE_EVENT: '', SIGNATAIRE: '', PUBLIC_EVENT: ['clients'] }),
+                    ...(!withSources && template.id === 'ev-05' && { VERBATIMS: '' }),
+                    ...(!withSources && template.id === 'pe-01' && { THEME: '', ENFANTS: 0, ALLERGIES: [] }),
+                    ...(!withSources && template.id === 'pe-02' && { INVITES: [], ALLERGIES: [] }),
+                    ...(!withSources && template.id === 'pe-03' && { ENFANTS: 0, TEMPS: 'libre' }),
+                    ...(!withSources && template.id === 'pe-04' && { DESTINATION: '', ENFANTS: 0 }),
+                    ...(!withSources && template.id === 'pe-05' && { TYPE_CADEAU: [], A_DEJA: [] }),
+                    ...(!withSources && template.id === 'pe-06' && { ANIMAUX: [], ENFANTS: 0, CHANGEMENT_VILLE: false, STATUT: 'proprietaire' })
                   }
-                  const key = [template.id, locale, FORMAT, MODE, INFOS, PREVIEW ? 'preview' : '-', withSources ? 'sources' : '-', variant].filter(Boolean).join('|')
+                  const key = [template.id, locale, FORMAT, MODE, INFOS, PREVIEW ? 'preview' : '-', withSources ? 'sources' : '-', variant && typeof variant === 'object' && !Array.isArray(variant) ? Object.values(variant).join('+') : variant].filter(Boolean).join('|')
                   const prompt = buildPrompt(template, values, { locale })
                   current[key] = sha(prompt)
                   prompts[key] = prompt

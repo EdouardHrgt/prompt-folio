@@ -9,6 +9,7 @@ import { all, csvFormat, filled, formatIs, formatIsNot, is, isNot, jsonFormat, m
 export default {
   id: 'gp-01',
   domain: 'gestion-projet',
+  kinds: ['organiser'],
   version: '1.0.0',
   slug: { fr: 'decoupage-projet-taches', en: 'project-breakdown-tasks' },
   title: { fr: 'Découper un projet en tâches', en: 'Break a project down into tasks' },

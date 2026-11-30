@@ -9,6 +9,7 @@ import { formatIs, modeIs } from '../helpers.js'
 export default {
   id: 'gp-04',
   domain: 'gestion-projet',
+  kinds: ['convaincre'],
   version: '1.0.0',
   slug: { fr: 'presentation-projet', en: 'project-presentation' },
   title: { fr: 'Présenter un projet', en: 'Present a project' },

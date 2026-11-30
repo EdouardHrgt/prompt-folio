@@ -24,6 +24,11 @@
   --logo-swoosh: var(--accent);
   --logo-dots: var(--muted);
 
+  /* Bloc de l'aperçu du prompt : toujours sombre, quel que soit le thème */
+  --code-bg: #121417;
+  --code-text: #e8eaed;
+  --code-accent: #7c9cf5;
+
   --radius: 8px;
   --gap: 1rem;
   --maxw: 1280px;
@@ -50,6 +55,13 @@
 }
 html {
   color-scheme: light dark;
+}
+/* Thème forcé : les éléments natifs (zones de texte, barres de défilement…) suivent le thème choisi, pas celui du système. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
 }
 body {
   margin: 0;
@@ -388,6 +400,69 @@ label.toggle,
 .domain {
   margin-bottom: 2rem;
 }
+
+/* ─── Filtre de l'accueil : recherche + types de livrables ── */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.filter-search {
+  max-width: 26rem;
+}
+.filter-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.filter-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.filter-chip.is-selected {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.filter-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.filter-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.filter-count {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+.link-btn {
+  padding: 0;
+  margin-left: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.empty-state {
+  padding: 2rem 0;
+}
 .domain-head {
   display: flex;
   align-items: baseline;
@@ -598,6 +673,7 @@ label.toggle,
 }
 
 input[type='text'],
+input[type='search'],
 input[type='number'],
 input[type='date'],
 input:not([type]),
@@ -614,6 +690,15 @@ select {
 textarea {
   min-height: 4.5rem;
   resize: vertical;
+}
+/* Zone de code : chasse fixe, défilement horizontal plutôt que retour à la ligne. */
+.field-code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
 }
 input[type='range'] {
   width: 100%;
@@ -850,7 +935,9 @@ input[type='range'] {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.45;
-  background: var(--bg);
+  background: var(--code-bg);
+  color: var(--code-text);
+  color-scheme: dark; /* barre de défilement sombre, assortie au bloc */
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.75rem;
@@ -864,7 +951,7 @@ input[type='range'] {
 }
 @keyframes preview-flash {
   from {
-    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    background: color-mix(in srgb, var(--code-accent) 35%, transparent);
   }
   to {
     background: transparent;

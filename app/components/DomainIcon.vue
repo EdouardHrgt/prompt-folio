@@ -46,6 +46,12 @@ defineProps({ name: { type: String, required: true } })
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M3 10h18M8 3v4M16 3v4" />
     </template>
+    <!-- Vie perso : maison -->
+    <template v-else-if="name === 'home'">
+      <path d="M3 11l9-7 9 7" />
+      <path d="M5 10v10h14V10" />
+      <path d="M10 20v-5h4v5" />
+    </template>
     <!-- Créatif : étincelles -->
     <template v-else-if="name === 'sparkles'">
       <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" />

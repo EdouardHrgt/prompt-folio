@@ -26,6 +26,14 @@ const ownError = computed(() => props.showErrors ? props.errors.find(e => e.inde
 const text = key => l(fieldText(props.field[key], props.values))
 
 const update = value => emit('update:modelValue', value)
+
+// Tab dans une zone de code : insère 2 espaces au lieu de quitter le champ (Maj+Tab et Échap restent libres).
+function indent (el) {
+  const { selectionStart: start, selectionEnd: end, value } = el
+  el.value = `${value.slice(0, start)}  ${value.slice(end)}`
+  el.selectionStart = el.selectionEnd = start + 2
+  update(el.value)
+}
 const toNumber = raw => (raw === '' ? null : Number(raw))
 
 const sliderLabel = computed(() => {
@@ -49,7 +57,7 @@ const sliderLabel = computed(() => {
         class="field-label"
         :for="isGroupControl ? undefined : inputId"
       >
-        {{ text('label') }}<span v-if="field.required" class="req" :title="t('form.required')">*</span>
+        {{ text('label') }}<span v-if="isRequired(field, values)" class="req" :title="t('form.required')">*</span>
       </component>
       <p v-if="text('help')" :id="`${id}-help`" class="field-help">{{ text('help') }}</p>
 
@@ -68,6 +76,21 @@ const sliderLabel = computed(() => {
         :placeholder="text('placeholder')"
         rows="3"
         @input="update($event.target.value)"
+      />
+      <!-- Zone de code : chasse fixe, pas de retour à la ligne, Tab insère 2 espaces. -->
+      <textarea
+        v-else-if="type === 'code'"
+        :id="inputId"
+        class="field-code"
+        :value="modelValue"
+        :placeholder="text('placeholder')"
+        rows="8"
+        wrap="off"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+        @input="update($event.target.value)"
+        @keydown.tab.exact.prevent="indent($event.target)"
       />
       <input
         v-else-if="type === 'number'"

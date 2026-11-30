@@ -33,6 +33,9 @@ export const F = {
   combobox: field('combobox', ''),
   tags: field('tags', []),
 
+  /** Zone de code (chasse fixe) ; rendue entre ``` dans le prompt. */
+  code: field('code', ''),
+
   /** Choix multiple en pastilles (valeur = liste). */
   multichoice: (key, label, options, extra = {}) => ({
     key,

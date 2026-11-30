@@ -28,6 +28,7 @@ const labelOf = (list, value, locale) => list.find(o => o.value === value)?.labe
 export default {
   id: 'gp-03',
   domain: 'gestion-projet',
+  kinds: ['analyser'],
   version: '1.0.0',
   slug: { fr: 'bilan-fin-de-projet', en: 'project-closure-report' },
   title: { fr: 'Faire le bilan chiffré d\'un projet', en: 'Write a project closure report' },

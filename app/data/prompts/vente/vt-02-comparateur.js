@@ -95,6 +95,7 @@ const line = (label, value) => (value?.trim() ? `\n  ${label}${value.trim().repl
 export default {
   id: 'vt-02',
   domain: 'vente',
+  kinds: ['analyser'],
   version: '1.0.0',
   slug: { fr: 'comparer-des-offres', en: 'compare-offers' },
   title: { fr: 'Comparer des offres', en: 'Compare offers' },
