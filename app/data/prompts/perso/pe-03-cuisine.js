@@ -38,6 +38,7 @@ export default {
   id: 'pe-03',
   domain: 'perso',
   kinds: ['organiser'],
+  icon: 'chef-hat',
   version: '1.0.0',
   slug: { fr: 'recette-ou-menu', en: 'recipe-or-menu' },
   title: { fr: 'Cuisiner : une recette ou un menu', en: 'Cook: a recipe or a menu' },

@@ -50,6 +50,7 @@ export default {
   id: 'dv-05',
   domain: 'developpement',
   kinds: ['rediger'],
+  icon: 'book-open',
   version: '1.0.0',
   slug: { fr: 'documentation-technique', en: 'technical-documentation' },
   title: { fr: 'Rédiger une documentation technique', en: 'Write technical documentation' },

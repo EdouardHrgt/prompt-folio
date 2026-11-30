@@ -25,6 +25,7 @@ export default {
   id: 'pe-02',
   domain: 'perso',
   kinds: ['organiser'],
+  icon: 'utensils',
   version: '1.0.0',
   slug: { fr: 'organiser-un-repas', en: 'plan-a-meal' },
   title: { fr: 'Organiser un repas de famille ou entre amis', en: 'Plan a family meal or dinner with friends' },

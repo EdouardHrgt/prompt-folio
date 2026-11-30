@@ -40,6 +40,7 @@ export default {
   id: 'pe-04',
   domain: 'perso',
   kinds: ['organiser'],
+  icon: 'luggage',
   version: '1.0.0',
   slug: { fr: 'preparer-des-vacances', en: 'plan-a-holiday' },
   title: { fr: 'Préparer des vacances ou un week-end', en: 'Plan a holiday or a weekend away' },

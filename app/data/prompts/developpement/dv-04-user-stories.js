@@ -21,6 +21,7 @@ export default {
   id: 'dv-04',
   domain: 'developpement',
   kinds: ['organiser', 'rediger'],
+  icon: 'user-round-pen',
   version: '1.0.0',
   slug: { fr: 'user-stories', en: 'user-stories' },
   title: { fr: 'Rédiger des user stories', en: 'Write user stories' },

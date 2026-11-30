@@ -45,6 +45,7 @@ export default {
   id: 'cr-04',
   domain: 'creatif',
   kinds: ['imaginer'],
+  icon: 'image',
   version: '1.0.0',
   slug: { fr: 'prompt-image', en: 'image-prompt' },
   title: { fr: 'Créer un prompt d\'image', en: 'Create an image prompt' },

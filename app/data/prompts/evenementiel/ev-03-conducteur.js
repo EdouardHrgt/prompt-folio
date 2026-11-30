@@ -23,6 +23,7 @@ export default {
   id: 'ev-03',
   domain: 'evenementiel',
   kinds: ['organiser'],
+  icon: 'timer',
   version: '1.0.0',
   slug: { fr: 'conducteur-jour-j', en: 'run-of-show' },
   title: { fr: 'Écrire le conducteur du jour J', en: 'Write the run of show' },

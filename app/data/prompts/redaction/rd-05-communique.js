@@ -23,6 +23,7 @@ export default {
   id: 'rd-05',
   domain: 'redaction',
   kinds: ['rediger'],
+  icon: 'newspaper',
   version: '1.0.0',
   slug: { fr: 'communique', en: 'announcement' },
   title: { fr: 'Rédiger un communiqué', en: 'Write an announcement' },

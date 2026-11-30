@@ -38,6 +38,7 @@ export default {
   id: 'ev-05',
   domain: 'evenementiel',
   kinds: ['analyser'],
+  icon: 'star',
   version: '1.0.0',
   slug: { fr: 'satisfaction-et-bilan', en: 'feedback-and-review' },
   title: { fr: 'Mesurer la satisfaction et faire le bilan', en: 'Measure satisfaction and review the event' },

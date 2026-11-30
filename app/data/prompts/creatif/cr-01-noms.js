@@ -38,6 +38,7 @@ export default {
   id: 'cr-01',
   domain: 'creatif',
   kinds: ['imaginer'],
+  icon: 'signature',
   version: '1.0.0',
   slug: { fr: 'creer-des-noms', en: 'create-names' },
   title: { fr: 'Créer des noms', en: 'Create names' },

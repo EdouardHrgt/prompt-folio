@@ -20,6 +20,7 @@ export default {
   id: 'ev-02',
   domain: 'evenementiel',
   kinds: ['imaginer'],
+  icon: 'wand-sparkles',
   version: '1.0.0',
   slug: { fr: 'concept-evenement', en: 'event-concept' },
   title: { fr: 'Trouver un concept d\'événement', en: 'Find an event concept' },

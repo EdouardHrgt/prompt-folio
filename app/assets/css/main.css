@@ -7,6 +7,7 @@
 :root {
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --bg: #ffffff;
   --surface: #f6f7f9;
@@ -24,10 +25,28 @@
   --logo-swoosh: var(--accent);
   --logo-dots: var(--muted);
 
-  /* Bloc de l'aperçu du prompt : toujours sombre, quel que soit le thème */
-  --code-bg: #121417;
-  --code-text: #e8eaed;
-  --code-accent: #7c9cf5;
+  /* Bloc de l'aperçu du prompt (et exemple de l'accueil) : gris clair en thème clair, sombre en thème sombre */
+  --code-bg: #e9ecf1;
+  --code-text: #1b1d21;
+  --code-accent: #2f5bd3;
+  --code-scheme: light;
+
+  /* Signature du pied de page : dégradé bleu → violet */
+  --signature-from: #2f5bd3;
+  --signature-to: #7c3aed;
+
+  /* Bandeau du haut de l'accueil : un fond un peu plus sombre que la page, et une couleur pour les mots mis en avant */
+  --band-bg: #eef1f6;
+  --highlight: #7c3aed;
+
+  /* Une couleur par domaine : icônes, pastilles et bandeau de navigation */
+  --dom-gestion-projet: #2f5bd3;
+  --dom-vente: #15803d;
+  --dom-redaction: #c2410c;
+  --dom-creatif: #be185d;
+  --dom-developpement: #7c3aed;
+  --dom-evenementiel: #0f766e;
+  --dom-perso: #a16207;
 
   --radius: 8px;
   --gap: 1rem;
@@ -45,6 +64,31 @@
   --danger: #f97066;
   --success: #4ec98a;
   --warning: #f0b44c;
+  --signature-from: #7c9cf5;
+  --signature-to: #c084fc;
+  --band-bg: #0c0e11;
+  --code-bg: #121417;
+  --code-text: #e8eaed;
+  --code-accent: #7c9cf5;
+  --code-scheme: dark;
+  --highlight: #c084fc;
+  --dom-gestion-projet: #7c9cf5;
+  --dom-vente: #4ade80;
+  --dom-redaction: #fb923c;
+  --dom-creatif: #f472b6;
+  --dom-developpement: #a78bfa;
+  --dom-evenementiel: #2dd4bf;
+  --dom-perso: #facc15;
+}
+
+/* ─── Polices ─────────────────────────────────────────────── */
+/* Space Grotesk (licence OFL, auto-hébergée) : titres et signature du pied de page. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* ─── Base ────────────────────────────────────────────────── */
@@ -73,8 +117,11 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
 }
 p {
   margin: 0 0 0.75rem;
@@ -270,6 +317,48 @@ label.toggle,
 .footer-legal {
   color: inherit;
 }
+/* Signature « Dev Ed » : police à part, dégradé, sans soulignement */
+.author {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.15rem;
+  font-family: 'Space Grotesk', var(--font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--signature-from), var(--signature-to), var(--signature-from));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.4s ease;
+}
+.author::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.8em;
+  color: var(--signature-to);
+  transition: transform 0.2s ease;
+}
+.author:hover {
+  background-position: 100% 0;
+}
+.author:hover::after {
+  transform: translate(2px, -2px);
+}
+.author:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .author,
+  .author::after {
+    transition: none;
+  }
+}
 
 /* Page mentions légales */
 /* Largeur de lecture confortable, alignée à gauche comme le reste du site */
@@ -384,21 +473,357 @@ label.toggle,
 }
 
 /* ─── Accueil ─────────────────────────────────────────────── */
+/* Bandeau pleine largeur : il remonte sous l'en-tête (annule le padding de .app-main). */
+.hero-band {
+  margin-top: -1.5rem;
+  margin-bottom: 3.5rem;
+  padding: 3.5rem 0 3.5rem;
+  background: var(--band-bg);
+}
+/* Ligne 1 : le titre en grand à gauche, la description à droite */
 .hero {
-  padding: 1rem 0 2rem;
-  max-width: 46rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  align-items: end;
+}
+.hero-eyebrow {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+/* Mot mis en avant : la couleur de la signature, en dégradé */
+.hl {
+  background: linear-gradient(90deg, var(--signature-from), var(--signature-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-intro {
+  padding-bottom: 0.4rem;
+}
+.accent-bar {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1.25rem;
+  border-radius: 2px;
+  background: var(--highlight);
+}
+.hero-subtitle {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: var(--text);
+  /* Les retours à la ligne de la traduction (\n) sont respectés */
+  white-space: pre-line;
+}
+/* Ligne 2 : les 3 étapes côte à côte, en cartes à bordure dégradée */
+.hero-steps {
+  list-style: none;
+  /* Marge plus grande : les icônes dépassent de moitié au-dessus des cartes */
+  margin: 5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.hero-step {
+  position: relative;
+  padding: 2.25rem 1.5rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  /* Bordure en dégradé : le fond de la carte à l'intérieur, le dégradé du titre en dessous */
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(120deg, var(--signature-from), var(--signature-to)) border-box;
+}
+.hero-step-num {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(120deg, var(--signature-from), var(--signature-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.4;
+}
+/* Icône à cheval sur la bordure du haut : à moitié dans la carte, à moitié au-dessus */
+.hero-step .task-icon {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  transform: translateY(-50%);
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  color: var(--accent);
+  /* Fond plein (pour masquer la bordure de la carte) et anneau en dégradé */
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 12%, var(--bg)), color-mix(in srgb, var(--accent) 12%, var(--bg))) padding-box,
+    linear-gradient(120deg, var(--signature-from), var(--signature-to)) border-box;
+}
+.hero-step .task-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.hero-step-title {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--highlight);
+}
+.hero-step-text {
+  margin: 0;
+  color: var(--muted);
+}
+.hero-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.hero-cta {
+  padding: 0.75rem 1.6rem;
+  font-size: 1.05rem;
+}
+/* Bouton en dégradé, assorti au mot mis en avant du titre */
+.btn-gradient {
+  border: 0;
+  color: #ffffff;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--signature-from), var(--signature-to));
+  background-size: 150% 100%;
+  transition: background-position 0.3s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-gradient:hover:not(:disabled) {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--signature-to) 35%, transparent);
+}
+/* Thème sombre : dégradé clair, texte foncé pour rester lisible */
+[data-theme='dark'] .btn-gradient {
+  color: var(--accent-text);
+}
+
+/* Ligne 3 : l'exemple à l'horizontale, demande vague → prompt généré */
+.hero-example {
+  margin: 3.5rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2.2fr);
+  gap: 1.25rem;
+  /* Les deux intitulés (« Ce qu'on tape… » / « Ce que Promptfolio prépare ») sur la même ligne */
+  align-items: start;
+}
+.example-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.example-before {
+  align-self: start;
+}
+.example-request {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px 12px 12px 2px;
+  background: var(--bg);
+  color: var(--muted);
+  font-style: italic;
+}
+.example-arrow {
+  /* Au niveau de la bulle de la demande, sous l'intitulé */
+  margin-top: 2.2rem;
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.example-after {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.example-prompt {
+  position: relative;
+  margin: 0;
+  max-height: 16rem;
+  overflow: hidden;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+/* Le texte s'efface vers le bas, dans la couleur du bloc (pas dans celle de la page) : on comprend qu'il continue. */
+.example-prompt::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  background: linear-gradient(to bottom, transparent, var(--code-bg) 85%);
+  pointer-events: none;
+}
+/* En thème sombre, le bandeau est plus foncé que le bloc de code : pas d'ombre, la bordure suffit. */
+[data-theme='dark'] .example-prompt {
+  box-shadow: none;
+}
+.example-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.example-link {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.example-link:hover {
+  text-decoration: underline;
+}
+/* Tablette et mobile : tout s'empile en une colonne. */
+@media (max-width: 900px) {
+  .hero-band {
+    padding: 2.5rem 0;
+  }
+  .hero,
+  .hero-steps,
+  .hero-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-example {
+    margin-top: 2.5rem;
+    gap: 0.5rem;
+  }
+  .example-arrow {
+    margin-top: 0;
+    justify-self: center;
+    transform: rotate(90deg);
+    font-size: 1.3rem;
+  }
+  .hero-steps {
+    margin-top: 3.5rem;
+    gap: 2.5rem;
+  }
 }
 /* Liens vers les IA : sans soulignement, qui réapparaît au survol et au focus clavier. */
 .llm-link {
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  /* Même dégradé que le mot mis en avant du titre */
+  background: linear-gradient(90deg, var(--signature-from), var(--signature-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .llm-link:hover,
 .llm-link:focus-visible {
   text-decoration: underline;
+  text-decoration-color: var(--signature-to);
 }
 .domain {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  /* Le titre ne se cache pas sous le haut de l'écran (ou sous le bandeau mobile) après un clic dans le bandeau. */
+  scroll-margin-top: 1.5rem;
+}
+.domain-summary {
+  margin-bottom: 0;
+}
+
+/* ─── Couleur de domaine : la classe dom-<id> pose --dom ───── */
+.dom-gestion-projet { --dom: var(--dom-gestion-projet); }
+.dom-vente { --dom: var(--dom-vente); }
+.dom-redaction { --dom: var(--dom-redaction); }
+.dom-creatif { --dom: var(--dom-creatif); }
+.dom-developpement { --dom: var(--dom-developpement); }
+.dom-evenementiel { --dom: var(--dom-evenementiel); }
+.dom-perso { --dom: var(--dom-perso); }
+
+/* ─── Accueil : bandeau des domaines à gauche, tâches à droite ─ */
+.home-layout {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.domain-nav {
+  position: sticky;
+  top: 1.5rem;
+}
+.domain-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.domain-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius);
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.domain-nav-link .domain-icon {
+  color: var(--dom);
+  font-size: 1.1rem;
+}
+.domain-nav-label {
+  flex: 1;
+}
+.domain-nav-count {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.domain-nav-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+/* Domaine en cours de lecture : fond teinté, barre et texte de la couleur du domaine */
+.domain-nav-link.is-active {
+  color: var(--text);
+  font-weight: 600;
+  border-left-color: var(--dom);
+  background: color-mix(in srgb, var(--dom) 12%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* ─── Filtre de l'accueil : recherche + types de livrables ── */
@@ -476,7 +901,7 @@ label.toggle,
 }
 .domain-icon {
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--dom, var(--accent));
 }
 .badge-icon {
   display: inline-flex;
@@ -489,8 +914,8 @@ label.toggle,
   padding: 0;
   margin: 1rem 0 0;
   display: grid;
-  gap: var(--gap);
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 .card {
   display: flex;
@@ -510,13 +935,108 @@ label.toggle,
   border-color: var(--accent);
 }
 
+/* Carte de tâche : pastille d'icône à gauche, titre et résumé (2 lignes) à droite */
+.task-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.85rem 0.9rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.task-card:hover {
+  border-color: var(--dom, var(--accent));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+}
+.task-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.task-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.task-card-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.task-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  color: var(--dom, var(--accent));
+  background: color-mix(in srgb, var(--dom, var(--accent)) 14%, transparent);
+}
+.task-icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-card,
+  .domain-nav-link {
+    transition: none;
+  }
+  .task-card:hover {
+    transform: none;
+  }
+}
+
+/* Tablette et mobile : le bandeau passe en haut, en rangée qui défile et reste collée en haut de l'écran. */
+@media (max-width: 900px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .domain-nav {
+    top: 0;
+    z-index: 5;
+    margin-inline: calc(-1 * var(--gap));
+    padding: 0.5rem var(--gap);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .domain-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .domain-nav ul {
+    flex-direction: row;
+    gap: 0.4rem;
+  }
+  .domain-nav-link {
+    white-space: nowrap;
+    border-left: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+  }
+  .domain-nav-link.is-active {
+    border-color: var(--dom);
+  }
+  .domain-nav-count {
+    display: none;
+  }
+  .domain {
+    scroll-margin-top: 4rem;
+  }
+}
+
 /* ─── Générateur : grille formulaire + aperçu ─────────────── */
 .breadcrumb {
   font-size: 0.875rem;
   margin-bottom: 0.75rem;
 }
 .page-head {
-  margin-bottom: 1.25rem;
+  margin-bottom: 2rem;
   max-width: 52rem;
 }
 .generator {
@@ -937,7 +1457,7 @@ input[type='range'] {
   line-height: 1.45;
   background: var(--code-bg);
   color: var(--code-text);
-  color-scheme: dark; /* barre de défilement sombre, assortie au bloc */
+  color-scheme: var(--code-scheme); /* barre de défilement assortie au bloc */
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.75rem;

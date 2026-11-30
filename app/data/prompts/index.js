@@ -11,9 +11,9 @@ import evenementiel from './evenementiel/index.js'
 import perso from './perso/index.js'
 
 export const DOMAINS = [
+  redaction,
   gestionProjet,
   vente,
-  redaction,
   creatif,
   developpement,
   evenementiel,
@@ -34,7 +34,7 @@ export function getTemplate (id) {
   return null
 }
 
-/** Retrouve un template par slug localisé (pour les routes /fr/gestion-de-projet/chemin-critique-pert). */
+/** Retrouve un template par slug localisé (pour les routes /fr/gestion-de-projet/planning-pert-gantt). */
 export function getTemplateBySlug (domainSlug, templateSlug, locale = 'fr') {
   const domain = DOMAINS.find(d => d.slug[locale] === domainSlug)
   const template = domain?.templates.find(t => t.slug[locale] === templateSlug)

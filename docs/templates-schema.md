@@ -28,6 +28,7 @@ scripts/snapshot-prompts.mjs  ← non-régression des prompts : `npm run test:sn
 - **Interpolation :** `{{CLÉ}}` dans un texte du prompt est remplacé par la valeur rendue du champ `CLÉ` (option traduite, date au format local, liste jointe par des virgules).
 - **Fragments conditionnels :** `{ fr, en, when: values => booléen }`. Un fragment sans `when` est toujours inclus.
 - **Visibilité des champs :** `showIf(values)` pour un champ, `showIf(item, values)` pour un sous-champ de répéteur. Un champ masqué n'est ni affiché ni validé.
+- **Icône de la carte :** `icon: 'chart-gantt'`, un nom de `data/prompts/icons.js` (icônes Lucide, licence ISC). Elle prend la couleur du domaine (`--dom-<id>` dans main.css).
 - **Obligatoire sous condition :** `required` accepte une fonction des valeurs, par exemple `required: formatIs('GANTT', 'TABLEAU_GANTT')` (GP-02 : la date de démarrage n'est exigée que pour un Gantt). L'astérisque et la validation suivent ce choix.
 
 ## Bibliothèque de champs (3 niveaux)

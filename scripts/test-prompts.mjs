@@ -14,7 +14,7 @@ const check = (cond, label) => {
   if (!cond) { failures++; console.log('  ✗', label) } else console.log('  ✓', label)
 }
 
-const tpl = id => DOMAINS[0].templates.find(t => t.id === id)
+const tpl = id => DOMAINS.find(d => d.id === 'gestion-projet').templates.find(t => t.id === id)
 
 const CASES = {
   'gp-01': {
@@ -234,6 +234,13 @@ const CASES = {
     UTILISATEURS: ['client connecté', 'service client'],
     ESTIMATION: true,
     FORMAT: 'CSV'
+  },
+  'dv-06': {
+    PRODUIT: 'Application de prise de rendez-vous pour kinésithérapeutes',
+    UTILISATEURS_UI: 'Patients de 25 à 70 ans, peu à l\'aise avec le numérique',
+    ECRAN: 'La page de choix du créneau',
+    LIVRABLE_UI: 'framework',
+    FRAMEWORK_UI: 'Vue + Tailwind'
   },
   'dv-05': {
     TYPE_DOC: 'readme',
@@ -470,6 +477,15 @@ const doc = devP('dv-05')
 check(doc.includes('````markdown') && doc.includes('licence') && !doc.includes('Options envisagées'), 'doc README : sections, bloc ````markdown, pas de champ ADR')
 check(devP('dv-05', { TYPE_DOC: 'adr', OPTIONS_ADR: 'SPA, SSG' }).includes('Options envisagées : SPA, SSG') && !devP('dv-05', { TYPE_DOC: 'adr' }).includes('Lecteurs :'), 'doc ADR : options, pas de lecteur')
 
+const ui = devP('dv-06')
+check(ui.includes('Écris le code complet avec Vue + Tailwind') && ui.includes('vise le niveau AA') && ui.includes('Conçois d\'abord pour mobile') && !ui.includes('<interface>'), 'interface (créer) : framework, AA, mobile d\'abord, pas de bloc audit')
+const audit = devP('dv-06', { DEMARCHE_UI: 'auditer', INTERFACE: 'Page de paiement', GRILLE: ['wcag'] })
+check(audit.includes('Bloquant') && audit.includes('1.4.3 Contraste') && audit.includes('référence pour l\'audit : WCAG AA') && !audit.includes('vise le niveau') && !audit.includes('Vue + Tailwind') && !audit.includes('N\'invente aucune fonction'), 'interface (auditer) : gravité, WCAG, niveau de référence, pas de code')
+check(devP('dv-06', { DEMARCHE_UI: 'auditer', INTERFACE: 'x' }).includes('principes d\'ergonomie de Nielsen et les bases'), 'interface (auditer) sans grille : Nielsen par défaut')
+const jr = devP('dv-06', { DEMARCHE_UI: 'parcours', OBJECTIF_USER: 'Premier rendez-vous' })
+check(jr.includes('cas limites') && jr.includes('N° | Écran') && !jr.includes('<ecran>'), 'interface (parcours) : cas limites, tableau des étapes')
+check(validatePrompt(dev('dv-06'), { ...getInitialValues(dev('dv-06'), 'fr'), ...CASES['dv-06'], DEMARCHE_UI: 'parcours' }, 'fr').some(e => e.key === 'OBJECTIF_USER') && !validatePrompt(dev('dv-06'), { ...getInitialValues(dev('dv-06'), 'fr'), ...CASES['dv-06'] }, 'fr').length, 'interface : champs obligatoires selon la démarche')
+
 console.log('\n== Événementiel')
 const evt = id => DOMAINS.find(d => d.id === 'evenementiel').templates.find(t => t.id === id)
 const evP = (id, extra = {}) => buildPrompt(evt(id), { ...getInitialValues(evt(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
@@ -505,7 +521,7 @@ const dem = peP('pe-06')
 check(dem.includes('école, cantine') && dem.includes('carte grise') && dem.includes('dépôt de garantie') && dem.includes('animaux le jour J'), 'déménagement : enfants, changement de ville, locataire, animaux')
 
 console.log('\n== Gantt (GP-02) et réseaux sociaux (RD-04)')
-const gpG = DOMAINS[0].templates.find(t => t.id === 'gp-02')
+const gpG = tpl('gp-02')
 const ganttBase = { ...getInitialValues(gpG, 'fr'), ...CASES['gp-02'], FORMAT: 'TABLEAU_GANTT', UNITE: 'jours-ouvres' }
 check(validatePrompt(gpG, { ...ganttBase, DATE_DEBUT: '' }, 'fr').some(e => e.key === 'DATE_DEBUT'), 'Gantt : date de démarrage obligatoire')
 check(!validatePrompt(gpG, { ...ganttBase, FORMAT: 'TABLEAU', DATE_DEBUT: '' }, 'fr').some(e => e.key === 'DATE_DEBUT'), 'tableau seul : date toujours facultative')

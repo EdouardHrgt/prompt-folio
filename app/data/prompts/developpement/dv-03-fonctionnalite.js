@@ -44,6 +44,7 @@ export default {
   id: 'dv-03',
   domain: 'developpement',
   kinds: ['coder'],
+  icon: 'code-xml',
   version: '1.0.0',
   slug: { fr: 'developper-une-fonctionnalite', en: 'build-a-feature' },
   title: { fr: 'Développer une fonctionnalité', en: 'Build a feature' },

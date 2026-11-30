@@ -37,6 +37,7 @@ export default {
   id: 'ev-01',
   domain: 'evenementiel',
   kinds: ['organiser'],
+  icon: 'calendar-check',
   version: '1.0.0',
   slug: { fr: 'organiser-un-evenement', en: 'plan-an-event' },
   title: { fr: 'Organiser un événement', en: 'Plan an event' },

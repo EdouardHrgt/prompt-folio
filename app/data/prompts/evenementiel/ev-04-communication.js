@@ -64,6 +64,7 @@ export default {
   id: 'ev-04',
   domain: 'evenementiel',
   kinds: ['rediger'],
+  icon: 'megaphone',
   version: '1.0.0',
   slug: { fr: 'communication-evenement', en: 'event-communications' },
   title: { fr: 'Préparer la communication de l\'événement', en: 'Prepare event communications' },

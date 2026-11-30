@@ -42,6 +42,7 @@ export default {
   id: 'vt-04',
   domain: 'vente',
   kinds: ['rediger'],
+  icon: 'tag',
   version: '1.0.0',
   slug: { fr: 'rediger-une-annonce', en: 'write-a-listing' },
   title: { fr: 'Rédiger une annonce ou une fiche produit', en: 'Write a listing or product page' },

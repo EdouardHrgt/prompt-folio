@@ -19,6 +19,7 @@ export default {
   id: 'rd-03',
   domain: 'redaction',
   kinds: ['rediger', 'analyser'],
+  icon: 'notebook-pen',
   version: '1.0.0',
   slug: { fr: 'compte-rendu-et-synthese', en: 'minutes-and-briefing-note' },
   title: { fr: 'Rédiger un compte rendu ou une note de synthèse', en: 'Write minutes or a briefing note' },

@@ -96,6 +96,7 @@ export default {
   id: 'vt-02',
   domain: 'vente',
   kinds: ['analyser'],
+  icon: 'scale',
   version: '1.0.0',
   slug: { fr: 'comparer-des-offres', en: 'compare-offers' },
   title: { fr: 'Comparer des offres', en: 'Compare offers' },

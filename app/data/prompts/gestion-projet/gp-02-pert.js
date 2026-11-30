@@ -15,12 +15,13 @@ export default {
   id: 'gp-02',
   domain: 'gestion-projet',
   kinds: ['organiser', 'analyser'],
+  icon: 'chart-gantt',
   version: '1.0.0',
-  slug: { fr: 'chemin-critique-pert', en: 'critical-path-pert' },
-  title: { fr: 'Calculer le chemin critique (PERT)', en: 'Calculate the critical path (PERT)' },
+  slug: { fr: 'planning-pert-gantt', en: 'schedule-pert-gantt' },
+  title: { fr: 'Planifier un projet', en: 'Schedule a project' },
   summary: {
-    fr: 'Dates au plus tôt et au plus tard, marges, chemin critique et diagramme PERT à partir de vos tâches.',
-    en: 'Early and late dates, float, critical path and PERT diagram from your tasks.'
+    fr: 'À partir de vos tâches : chemin critique, dates au plus tôt et au plus tard, marges, puis diagramme PERT ou planning Gantt.',
+    en: 'From your tasks: critical path, early and late dates, float, then a PERT diagram or a Gantt schedule.'
   },
   warning: {
     fr: 'Les IA peuvent se tromper dans les calculs sur les gros réseaux (plus de 30 tâches) : vérifiez les résultats critiques dans un tableur.',

@@ -26,6 +26,7 @@ export default {
   id: 'dv-01',
   domain: 'developpement',
   kinds: ['coder', 'analyser'],
+  icon: 'file-search',
   version: '1.0.0',
   slug: { fr: 'revue-de-code', en: 'code-review' },
   title: { fr: 'Faire relire du code', en: 'Get code reviewed' },

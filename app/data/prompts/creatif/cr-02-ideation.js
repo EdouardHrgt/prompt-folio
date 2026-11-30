@@ -25,6 +25,7 @@ export default {
   id: 'cr-02',
   domain: 'creatif',
   kinds: ['imaginer'],
+  icon: 'lightbulb',
   version: '1.0.0',
   slug: { fr: 'trouver-des-idees', en: 'generate-ideas' },
   title: { fr: 'Trouver des idées (brainstorming)', en: 'Generate ideas (brainstorming)' },

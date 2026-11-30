@@ -36,6 +36,7 @@ export default {
   id: 'cr-05',
   domain: 'creatif',
   kinds: ['imaginer'],
+  icon: 'palette',
   version: '1.0.0',
   slug: { fr: 'logo-et-identite-visuelle', en: 'logo-and-visual-identity' },
   title: { fr: 'Logo et identité visuelle', en: 'Logo and visual identity' },

@@ -33,6 +33,7 @@ export default {
   id: 'pe-01',
   domain: 'perso',
   kinds: ['organiser', 'imaginer'],
+  icon: 'party-popper',
   version: '1.0.0',
   slug: { fr: 'organiser-une-fete', en: 'plan-a-party' },
   title: { fr: 'Organiser une fête', en: 'Plan a party' },

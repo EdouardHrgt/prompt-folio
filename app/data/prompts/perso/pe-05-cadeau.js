@@ -17,6 +17,7 @@ export default {
   id: 'pe-05',
   domain: 'perso',
   kinds: ['imaginer'],
+  icon: 'gift',
   version: '1.0.0',
   slug: { fr: 'idee-cadeau', en: 'gift-idea' },
   title: { fr: 'Trouver une idée de cadeau', en: 'Find a gift idea' },

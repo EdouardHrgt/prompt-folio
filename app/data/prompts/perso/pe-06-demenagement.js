@@ -20,6 +20,7 @@ export default {
   id: 'pe-06',
   domain: 'perso',
   kinds: ['organiser'],
+  icon: 'truck',
   version: '1.0.0',
   slug: { fr: 'organiser-un-demenagement', en: 'plan-a-move' },
   title: { fr: 'Organiser un déménagement', en: 'Plan a move' },

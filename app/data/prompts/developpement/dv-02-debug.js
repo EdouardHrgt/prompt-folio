@@ -16,6 +16,7 @@ export default {
   id: 'dv-02',
   domain: 'developpement',
   kinds: ['coder'],
+  icon: 'bug',
   version: '1.0.0',
   slug: { fr: 'deboguer-une-erreur', en: 'debug-an-error' },
   title: { fr: 'Déboguer une erreur', en: 'Debug an error' },

@@ -101,6 +101,7 @@ export default {
   id: 'rd-02',
   domain: 'redaction',
   kinds: ['rediger'],
+  icon: 'mail',
   version: '1.0.0',
   slug: { fr: 'email-delicat', en: 'difficult-email' },
   title: { fr: 'Écrire un email délicat', en: 'Write a difficult email' },

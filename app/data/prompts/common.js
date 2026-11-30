@@ -227,13 +227,13 @@ export const FORMATS = {
   },
   MERMAID: {
     icon: 'diagram',
-    label: { fr: 'Diagramme', en: 'Diagram' },
-    hint: { fr: 'Code Mermaid, affichable en diagramme', en: 'Mermaid code, renders as a diagram' }
+    label: { fr: 'Diagramme PERT', en: 'PERT diagram' },
+    hint: { fr: 'Code Mermaid : le réseau des tâches et leurs dépendances', en: 'Mermaid code: the task network and its dependencies' }
   },
   TABLEAU_MERMAID: {
     icon: 'table-diagram',
-    label: { fr: 'Tableau + diagramme', en: 'Table + diagram' },
-    hint: { fr: 'Le tableau de calcul puis le diagramme', en: 'The calculation table, then the diagram' }
+    label: { fr: 'Tableau + PERT', en: 'Table + PERT' },
+    hint: { fr: 'Le tableau de calcul puis le diagramme PERT', en: 'The calculation table, then the PERT diagram' }
   },
   GANTT: {
     icon: 'gantt',

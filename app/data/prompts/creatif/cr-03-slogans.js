@@ -35,6 +35,7 @@ export default {
   id: 'cr-03',
   domain: 'creatif',
   kinds: ['imaginer', 'rediger'],
+  icon: 'quote',
   version: '1.0.0',
   slug: { fr: 'slogans-et-accroches', en: 'slogans-and-headlines' },
   title: { fr: 'Écrire des slogans et des accroches', en: 'Write slogans and headlines' },

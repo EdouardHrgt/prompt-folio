@@ -90,6 +90,7 @@ export default {
   id: 'rd-04',
   domain: 'redaction',
   kinds: ['rediger'],
+  icon: 'share-2',
   version: '1.0.0',
   slug: { fr: 'post-ou-article', en: 'post-or-article' },
   title: { fr: 'Écrire un post ou un article', en: 'Write a post or an article' },
