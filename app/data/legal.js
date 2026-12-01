@@ -1,7 +1,7 @@
 /**
  * Mentions légales et politique de confidentialité (FR / EN).
  *
- * ⚠️ À COMPLÉTER avant la mise en ligne : l'hébergeur (valeur entre crochets).
+ * Hébergeur : adresse tirée des contrats publiés par Netlify (Enterprise Master Subscription Agreement).
  * Pour un particulier, la loi (LCEN, art. 6 III) impose d'indiquer l'éditeur et l'hébergeur.
  * Ce texte décrit le fonctionnement actuel du site : à mettre à jour si tu ajoutes
  * des statistiques de visite, une API, un formulaire de contact, etc.
@@ -9,8 +9,8 @@
 export const LEGAL_INFO = {
   editor: 'Edouard Herrengt',
   website: 'https://edouard-herrengt.com/',
-  host: '[À compléter : nom de l\'hébergeur, adresse, téléphone — ex. Netlify, Vercel, OVHcloud…]',
-  updated: '2026-11-23'
+  host: 'Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, USA (www.netlify.com)',
+  updated: '2026-12-01'
 }
 
 /** Sections de la page. `items` = liste à puces, `text` = paragraphes. `{clé}` = valeur de LEGAL_INFO. */
