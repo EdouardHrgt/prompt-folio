@@ -13,7 +13,7 @@
  */
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { DOMAINS } from '../app/data/prompts/index.js'
+import { CUSTOM_TEMPLATE, DOMAINS } from '../app/data/prompts/index.js'
 import { buildPrompt, getInitialValues } from '../app/utils/prompt-builder.js'
 
 const FILE = new URL('./snapshots/prompts.json', import.meta.url)
@@ -56,6 +56,33 @@ const SAMPLE = {
   'pe-03': { PLAT: 'Lasagnes aux légumes', INGREDIENTS: ['courgettes', 'œufs'], OCCASION_MENU: 'Dîner d\'automne', ADULTES: 4, ENFANTS: 2, ALLERGIES: ['sans-lactose'], A_EVITER_CUISINE: ['coriandre'] },
   'pe-04': { DESTINATION: 'Bretagne sud', DATES: 'du 12 au 19 juillet', VILLE: 'Lyon', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '5 ans', INTERETS: ['nature', 'plage'], HEBERGEMENT: 'location', BUDGET_PERSO: '1 500 €' },
   'pe-05': { DESTINATAIRE_CADEAU: 'Mon père, 62 ans', OCCASION_CADEAU: 'Retraite', AIME: ['jardinage'], A_DEJA: ['sécateur'], BUDGET_PERSO: '50 à 80 €', TYPE_CADEAU: ['experience'] },
+  'ca-01': { POSTE_VISE: 'Cheffe de projet', CV_ACTUEL: 'Chargée de projet web (2021-2025)', OFFRE_EMPLOI: 'Cheffe de projet digital', SECTEUR_CA: 'E-commerce', NIVEAU_CA: 'confirme' },
+  'ca-02': { POSTE_VISE: 'Cheffe de projet', ENTREPRISE_CA: 'Atelier Lumen', POURQUOI: 'Leur projet éducatif', REALISATIONS: [{ texte: '+25 % de conversion' }], PARCOURS: '5 ans en agence', OFFRE_EMPLOI: 'Cheffe de projet digital' },
+  'ca-03': { POSTE_VISE: 'Cheffe de projet', ENTREPRISE_CA: 'Atelier Lumen', PARCOURS: '5 ans en agence', OFFRE_EMPLOI: 'Cheffe de projet digital', INQUIETUDES: 'Trou de 8 mois' },
+  'ca-04': { POSTE_VISE: 'Cheffe de projet', LIEU_SAL: 'Lyon', SALAIRE_ACTUEL: 42000, SALAIRE_PROPOSE: 45000, OBJECTIF_SAL: 52000, MINIMUM_SAL: 48000, ARGUMENTS_SAL: [{ texte: 'Offre concurrente' }], AVANTAGES: ['teletravail'], CONTEXTE_SAL: 'Bons résultats' },
+  'ca-05': { POSTE_VISE: 'Consultante UX', SECTEUR_CA: 'PME', PROFIL_ACTUEL: 'Titre : UX designer', MOTS_CLES_LI: ['UX design'] },
+  'dt-01': { BESOIN_FORMULE: 'Total des ventes de mars', CIBLE_FORMULE: 'F2', STRUCTURE: [{ colonne: 'A', nom: 'Date', type: 'date', exemple: '15/03/2026' }], EXTRAIT: 'Date;Montant\n15/03/2026;1250', FORMULE_ACTUELLE: '=SOMME.SI(A:A;"mars";C:C)', ERREUR_FORMULE: '#VALEUR!' },
+  'dt-02': { AUTOMATISATION: 'Archiver les lignes payées', STRUCTURE: [{ colonne: 'A', nom: 'Statut', type: 'texte', exemple: 'payé' }], EXTRAIT: 'Statut\npayé' },
+  'dt-03': { QUESTIONS_DONNEES: 'Quelle région progresse ?', STRUCTURE: [{ colonne: 'A', nom: 'Région', type: 'texte', exemple: 'Nord' }], EXTRAIT: 'Région;Montant\nNord;1250' },
+  'dt-04': { OBJECTIF_CLASSEUR: 'Suivre les ventes', INDICATEURS: ['CA'], SOURCES_DONNEES: 'Export CSV', STRUCTURE: [{ colonne: 'A', nom: 'Date', type: 'date', exemple: '' }] },
+  'dt-05': { MOTEUR_SQL: 'PostgreSQL', SCHEMA_SQL: 'CREATE TABLE t (id INT);', BESOIN_SQL: 'CA par client', REQUETE_ACTUELLE: 'SELECT * FROM t;', VOLUME_SQL: 'gros' },
+  'dt-06': { PROBLEMES_DONNEES: ['doublons', 'dates'], PROBLEMES_AUTRES: 'Colonne B', STRUCTURE: [{ colonne: 'B', nom: 'Date', type: 'date', exemple: '' }], EXTRAIT: 'Date\n15/03/2026' },
+  'ap-01': { SUJET_APP: 'La variance', BLOCAGE: 'n−1', ACQUIS: 'La moyenne', APPROCHES: ['analogie', 'metier'], METIER: 'boulangère', CONTEXTE_APP: 'superieur', CLASSE: 'Licence 1' },
+  'ap-02': { OBJECTIF_REVISION: 'Partiel', DATE_EXAMEN: '2027-01-20', TEMPS_DISPO: '1 h par jour', DATE_DEBUT_REV: '2026-12-01', PROGRAMME: 'Chapitres 1 à 6', POINTS_FAIBLES: 'Chapitre 4' },
+  'ap-03': { SUJET_APP: 'Chapitre 3', COURS: 'La photosynthèse…' },
+  'ap-04': { SUJET_APP: 'Les fractions', CONTEXTE_APP: 'scolaire', CLASSE: '5e', COURS: 'Fractions simples' },
+  'ap-05': { SUJET_FORMATION: 'Entretien de découverte', PUBLIC_FORMATION: '12 commerciaux', DUREE_FORMATION: '1 journée', OBJECTIFS_PEDA: [{ texte: 'Poser des questions ouvertes' }], CONTRAINTES_FORMATION: 'Une salle' },
+  'mr-01': { POSTE_MR: 'Développeur', MISSIONS: 'API', COMPETENCES_REQUISES: ['Node.js'], COMPETENCES_SOUHAITEES: ['Docker'], CONDITIONS: 'CDI, 45 k€', ATTRAITS: 'Équipe soudée', PROCESSUS: '2 entretiens', TAILLE_ENTREPRISE: 'pme' },
+  'mr-02': { POSTE_MR: 'Technicien', OBJECTIFS_ANNEE: [{ objectif: 'Délai 4 h', resultat: '5 h', commentaire: 'Pic en mars' }], POINTS_FORTS: 'Fiable', POINTS_AMELIORER: 'Documentation', SOUHAITS: 'Formation réseau', SUJETS_SENSIBLES: 'Augmentation' },
+  'mr-03': { SITUATION_MR: 'Retards', OBJECTIF_RETOUR: 'Rendu le vendredi', ANTECEDENTS: 'Oui' },
+  'mr-04': { POSTE_MR: 'Chargée de clientèle', DATE_ARRIVEE: '2027-01-04', EQUIPE_OUTILS: 'CRM, 5 collègues' },
+  'mr-05': { SUJET_REUNION: 'Choisir le prestataire', PARTICIPANTS_REUNION: '6 personnes', DUREE_REUNION: '45 min', POINTS_REUNION: '3 devis' },
+  'mr-06': { POSTE_MR: 'Chargé de clientèle', COMPETENCES_CLES: ['Écoute'], CANDIDATS: [{ nom: 'A', notes: 'Bien' }, { nom: 'B', notes: 'Moyen' }] },
+  'vt-06': { CLIENT_CONTEXTE: 'PME', SOLUTION: 'Logiciel', LIGNES_PRIX: [{ prestation: 'Licence', quantite: '10', prix: '1 200 €', option: false }], PREUVES: [{ type: 'chiffre', texte: '+20 % de devis signés' }], CAHIER_CHARGES: 'Exigence 1', ECHEANCE_REPONSE: '2027-02-01', VALIDITE_OFFRE: '60 jours' },
+  'gp-05': { NOM_PROJET: 'Refonte', OBJECTIF: 'Nouveau site', PERIMETRE: 'Site et back-office', ECHEANCE: '2027-06-30', BUDGET: '80 k€', EQUIPE: '4 personnes', CONTRAINTES_RISQUES: 'Prestataire unique', RISQUES_CONNUS: [{ risque: 'Retard', cause: 'Équipe', consequence: 'Décalage' }] },
+  'cr-06': { SUJET_VIDEO: 'Vélo électrique', PUBLIC_VIDEO: 'Citadins', DUREE_VIDEO: '45 s', MOYENS_VIDEO: ['voix-off'], CTA_VIDEO: 'Essai' },
+  'pe-07': { DESTINATAIRE_COURRIER: 'Opérateur', SITUATION_COURRIER: 'Double facturation', DEMANDE_COURRIER: 'Remboursement', PIECES_JOINTES: ['Facture'] },
+  'sur-mesure': { OBJECTIF_SM: 'Un plan pour réduire les retours clients', CONTEXTE_SM: 'Boutique en ligne', MATIERE: [{ titre: 'Motifs', contenu: 'Taille 45 %' }], ETAPES: [{ texte: 'identifier les causes' }], CRITERES: ['chiffré'], A_EVITER: ['jargon'], PROMPT_EXISTANT: 'Écris un post LinkedIn.', PROBLEMES_PROMPT: 'Trop générique' },
   'pe-06': { DATE_DEMENAGEMENT: '2027-07-01', DEPART: 'T3 Lille', ARRIVEE: 'Maison Nantes', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '8 ans', ANIMAUX: ['un chat'], STATUT: 'locataire', CHANGEMENT_VILLE: true }
 }
 const VARIANTS = {
@@ -87,7 +114,41 @@ const VARIANTS = {
   'pe-01': ['OCCASION', ['anniversaire-enfant', 'cremaillere']],
   'pe-02': ['FORMULE', ['tout', 'partage']],
   'pe-03': ['DEPART', ['plat', 'frigo', 'menu']],
-  'pe-06': ['FORMULE_DEMENAGEMENT', ['demenageurs', 'amis']]
+  'ca-01': ['OBJECTIF_CV', ['adapter', 'ameliorer']],
+  'ca-02': ['TYPE_LETTRE', ['offre', 'spontanee', 'mail']],
+  'ca-03': ['MODE_PREP', ['fiche', 'simulation']],
+  'ca-04': ['SITUATION_SAL', ['nouveau', 'augmentation', 'promotion']],
+  'ca-05': ['OBJECTIF_LI', ['emploi', 'chasse', 'freelance', 'visibilite']],
+  'dt-01': ['OUTIL', [...['recent', 'ancien'].map(VERSION_EXCEL => ({ OUTIL: 'excel', VERSION_EXCEL })), 'sheets', 'calc']],
+  'dt-02': ['LANGAGE_MACRO', ['vba', 'apps-script', 'office-scripts', 'python']],
+  'dt-03': ['APPROCHE', ['analyser', 'guider']],
+  'dt-04': ['TYPE_CLASSEUR', ['dashboard', 'modele']],
+  'dt-05': ['VOLUME_SQL', ['petit', 'moyen', 'gros']],
+  'dt-06': ['METHODE_NETTOYAGE', ['formules', 'outils', 'script']],
+  'ap-01': ['NIVEAU_APP', ['decouverte', 'avance']],
+  'ap-02': ['NIVEAU_APP', ['debutant', 'avance']],
+  'ap-03': ['TYPE_REVISION', ['quiz', 'flashcards', 'fiche']],
+  'ap-04': ['MODE_TUTEUR', ['questions', 'socratique', 'exercices']],
+  'ap-05': ['FORMAT_FORMATION', ['presentiel', 'elearning']],
+  'mr-01': ['LIVRABLE_MR', ['fiche', 'annonce', 'les-deux']],
+  'mr-02': ['TYPE_ENTRETIEN_MR', [...['manager', 'collaborateur'].flatMap(COTE => ['annuel', 'professionnel'].map(TYPE_ENTRETIEN_MR => ({ TYPE_ENTRETIEN_MR, COTE })))]],
+  'mr-03': ['RELATION_MR', ['collaborateur', 'pair', 'manager']],
+  'mr-04': ['MODE_TRAVAIL', ['site', 'distance']],
+  'mr-05': ['OBJECTIF_REUNION', ['decider', 'informer', 'idees']],
+  'mr-06': ['MODE_EVAL', ['grille', 'comparer']],
+  'vt-06': ['TYPE_PROPOSITION', ['proposition', 'appel-offres']],
+  'gp-05': ['MODE', ['FACTUEL', 'MIXTE']],
+  'cr-06': ['FORMAT_VIDEO', ['short', 'youtube', 'tutoriel']],
+  'pe-07': ['TYPE_COURRIER', [...['recommande', 'mail'].map(ENVOI => ({ TYPE_COURRIER: 'reclamation', ENVOI })), 'resiliation', 'contestation', 'demande']],
+  'pe-06': ['FORMULE_DEMENAGEMENT', ['demenageurs', 'amis']],
+  // Sur mesure : chaque type de résultat, rôle libre / de la liste / vide, étapes ou non, puis le mode « améliorer ».
+  'sur-mesure': ['TYPE_RESULTAT', [
+    ...['', 'rediger', 'analyser', 'organiser', 'imaginer', 'convaincre', 'coder'].map(TYPE_RESULTAT => ({ DEMARCHE: 'zero', TYPE_RESULTAT, ROLE: 'nutritionniste du sport' })),
+    { DEMARCHE: 'zero', TYPE_RESULTAT: '', ROLE: 'manager', ETAPES: [], QUESTIONS_DABORD: true },
+    { DEMARCHE: 'zero', TYPE_RESULTAT: '', ROLE: '', MATIERE: [], CRITERES: [], A_EVITER: [] },
+    { DEMARCHE: 'ameliorer', IA_CIBLE: 'toutes', ROLE: 'manager' },
+    { DEMARCHE: 'ameliorer', IA_CIBLE: 'claude', PROBLEMES_PROMPT: '', QUESTIONS_DABORD: true }
+  ]]
 }
 const SOURCES = [
   { type: 'lien', titre: 'Note', url: 'https://exemple.com', usage: 'contexte', note: 'v2' },
@@ -99,7 +160,7 @@ const sha = s => createHash('sha1').update(s).digest('hex')
 const current = {}
 const prompts = {} // textes complets (option --dump)
 
-for (const template of DOMAINS.flatMap(d => d.templates)) {
+for (const template of [...DOMAINS.flatMap(d => d.templates), CUSTOM_TEMPLATE]) {
   // Choix qui changent la structure du prompt : une valeur testée par combinaison.
   const [variantKey, variantValues] = VARIANTS[template.id] ?? [null, [null]]
   for (const locale of ['fr', 'en']) {
@@ -155,7 +216,7 @@ for (const template of DOMAINS.flatMap(d => d.templates)) {
                     ...(!withSources && template.id === 'pe-05' && { TYPE_CADEAU: [], A_DEJA: [] }),
                     ...(!withSources && template.id === 'pe-06' && { ANIMAUX: [], ENFANTS: 0, CHANGEMENT_VILLE: false, STATUT: 'proprietaire' })
                   }
-                  const key = [template.id, locale, FORMAT, MODE, INFOS, PREVIEW ? 'preview' : '-', withSources ? 'sources' : '-', variant && typeof variant === 'object' && !Array.isArray(variant) ? Object.values(variant).join('+') : variant].filter(Boolean).join('|')
+                  const key = [template.id, locale, FORMAT, MODE, INFOS, PREVIEW ? 'preview' : '-', withSources ? 'sources' : '-', variant && typeof variant === 'object' && !Array.isArray(variant) ? Object.values(variant).map(v => (Array.isArray(v) ? v.length : v)).join('+') : variant].filter(Boolean).join('|')
                   const prompt = buildPrompt(template, values, { locale })
                   current[key] = sha(prompt)
                   prompts[key] = prompt

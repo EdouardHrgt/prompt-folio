@@ -1,5 +1,5 @@
 <script setup>
-import { DOMAINS } from '~/data/prompts/index.js'
+import { CUSTOM_TEMPLATE, DOMAINS } from '~/data/prompts/index.js'
 import { KINDS } from '~/data/prompts/kinds.js'
 import { LLM_LINKS } from '~/locales/ui.js'
 import { buildPrompt, getInitialValues } from '~/utils/prompt-builder.js'
@@ -124,6 +124,10 @@ const sectionId = id => `domaine-${id}`
 // Pendant le défilement lancé par un clic dans le bandeau, le domaine cliqué reste actif
 // (sinon les domaines traversés s'allumeraient tour à tour).
 let lockedUntil = 0
+// Domaine cliqué : reste actif en bas de page (sinon le dernier domaine prend toujours la main),
+// jusqu'à ce que l'utilisateur fasse défiler lui-même.
+let clickedId = ''
+const forgetClick = () => { clickedId = '' }
 
 function updateActive () {
   if (Date.now() < lockedUntil) return
@@ -135,7 +139,7 @@ function updateActive () {
     const el = document.getElementById(sectionId(id))
     if (el && el.getBoundingClientRect().top <= 140) current = id
   }
-  activeId.value = atBottom ? ids.at(-1) : current
+  activeId.value = atBottom ? (clickedId && ids.includes(clickedId) ? clickedId : ids.at(-1)) : current
 }
 
 let frame = 0
@@ -146,11 +150,13 @@ const onScroll = () => {
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
+  for (const type of ['wheel', 'touchmove', 'keydown']) window.addEventListener(type, forgetClick, { passive: true })
   updateActive()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
+  for (const type of ['wheel', 'touchmove', 'keydown']) window.removeEventListener(type, forgetClick)
   cancelAnimationFrame(frame)
 })
 watch(visibleDomains, () => nextTick(updateActive))
@@ -166,11 +172,18 @@ watch(activeId, id => {
 
 function goTo (id) {
   activeId.value = id
+  clickedId = id
   lockedUntil = Date.now() + 1500
   // Fin du défilement : on rend la main au suivi normal (scrollend n'existe pas partout, d'où le délai ci-dessus).
   window.addEventListener('scrollend', () => { lockedUntil = 0 }, { once: true })
   document.getElementById(sectionId(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+// Prompt sur mesure : la recherche en cours devient l'objectif de départ.
+const customLink = computed(() => {
+  const q = query.value.trim()
+  return { path: `/prompt/${CUSTOM_TEMPLATE.id}`, query: q ? { objectif: q } : {} }
+})
 
 function resetFilters () {
   kind.value = ''
@@ -292,6 +305,15 @@ useSeo(({ abs }) => ({
                 <span class="domain-nav-count">{{ domain.templates.length }}</span>
               </a>
             </li>
+            <!-- Prompt sur mesure : ouvre directement le formulaire (avec la recherche en cours) -->
+            <li class="domain-nav-sep" aria-hidden="true" />
+            <li>
+              <NuxtLink :to="customLink" class="domain-nav-link domain-nav-custom dom-sur-mesure">
+                <DomainIcon name="wand" />
+                <span class="domain-nav-label">{{ t('home.customNav') }}</span>
+                <span class="domain-nav-count" aria-hidden="true">→</span>
+              </NuxtLink>
+            </li>
           </ul>
         </nav>
 
@@ -353,6 +375,18 @@ useSeo(({ abs }) => ({
             {{ t('home.noResult') }}
             <button type="button" class="link-btn" @click="resetFilters">{{ t('home.reset') }}</button>
           </p>
+
+          <!-- Pour tout ce que les tâches ne couvrent pas (et après une recherche sans résultat) -->
+          <aside id="sur-mesure" class="custom-card dom-sur-mesure">
+            <TaskIcon :name="CUSTOM_TEMPLATE.icon" />
+            <div class="custom-card-text">
+              <h3 class="custom-card-title">{{ t('home.customTitle') }}</h3>
+              <p class="muted">
+                {{ query.trim() && !visibleCount ? t('home.customTextQuery', { q: query.trim() }) : t('home.customText') }}
+              </p>
+            </div>
+            <NuxtLink :to="customLink" class="btn btn-gradient custom-card-cta">{{ t('home.customCta') }} →</NuxtLink>
+          </aside>
         </div>
       </div>
 

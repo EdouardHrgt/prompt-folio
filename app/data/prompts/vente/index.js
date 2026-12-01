@@ -4,6 +4,7 @@ import vt02 from './vt-02-comparateur.js'
 import vt03 from './vt-03-negociation.js'
 import vt04 from './vt-04-annonce.js'
 import vt05 from './vt-05-prospection.js'
+import vt06 from './vt-06-proposition.js'
 
 export default {
   id: 'vente',
@@ -15,5 +16,5 @@ export default {
     en: 'Win over a client, compare offers.'
   },
   roles,
-  templates: [vt01, vt02, vt03, vt04, vt05]
+  templates: [vt01, vt02, vt03, vt04, vt05, vt06]
 }

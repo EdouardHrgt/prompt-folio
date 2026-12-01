@@ -1,5 +1,5 @@
 /**
- * PE-03 — Cuisiner : une recette ou un menu.
+ * PE-03 — Trouver une recette ou composer un menu.
  * Trois points de départ (idée de plat, ingrédients du frigo, menu complet), règles d'allergies et de cuisson.
  */
 import { F } from '../fields.js'
@@ -41,7 +41,7 @@ export default {
   icon: 'chef-hat',
   version: '1.0.0',
   slug: { fr: 'recette-ou-menu', en: 'recipe-or-menu' },
-  title: { fr: 'Cuisiner : une recette ou un menu', en: 'Cook: a recipe or a menu' },
+  title: { fr: 'Trouver une recette ou composer un menu', en: 'Find a recipe or plan a menu' },
   summary: {
     fr: 'Une idée de plat, les restes du frigo ou un menu complet : quantités, étapes, substitutions et liste de courses.',
     en: 'A dish idea, fridge leftovers or a full menu: quantities, steps, substitutions and shopping list.'

@@ -58,7 +58,7 @@ export function getFormSteps (template) {
   //   { count: KEY }  → le nombre d'éléments du répéteur KEY
   // `required` : section à remplir (statut « Complet ») ; `optional` : section facultative.
   return [
-    { id: 'contexte', label: { fr: 'Votre contexte', en: 'Your context' }, required: true, summary: 'filled', fields: template.fields },
+    { id: 'contexte', label: template.contextLabel ?? { fr: 'Votre contexte', en: 'Your context' }, required: true, summary: 'filled', fields: template.fields },
     { id: 'role', label: { fr: 'Qui doit vous répondre ?', en: 'Who should answer you?' }, summary: 'choices', fields: common.role },
     { id: 'reponse', label: { fr: 'Votre réponse', en: 'Your answer' }, summary: 'choices', fields: common.reponse },
     { id: 'sources', label: { fr: 'Vos sources', en: 'Your sources' }, optional: true, summary: { count: 'SOURCES' }, fields: common.sources }
@@ -259,10 +259,23 @@ function interpolate (text, render) {
   return text.replace(/\{\{(\w+)\}\}/g, (_, key) => render(key) || '[…]')
 }
 
+/**
+ * Fragments de texte retenus pour les choix faits.
+ * `each: 'CLÉ'` répète le fragment pour chaque élément de la liste CLÉ ({{ITEM}} = l'élément) ;
+ * `itemKey` choisit le sous-champ d'un répéteur ; `capitalize` met une majuscule à l'élément.
+ */
 function fragments (list, values, locale, render) {
   return (list || [])
     .filter(f => when(f, values))
-    .map(f => interpolate(localize(f, locale), render))
+    .flatMap(f => {
+      const text = localize(f, locale)
+      if (!f.each) return [interpolate(text, render)]
+      return (values[f.each] || [])
+        .map(item => String((f.itemKey ? item?.[f.itemKey] : item) ?? '').trim())
+        .filter(Boolean)
+        .map(item => (f.capitalize ? item[0].toUpperCase() + item.slice(1) : item))
+        .map(item => interpolate(text, key => (key === 'ITEM' ? item : render(key))))
+    })
 }
 
 function section (headingKey, body, locale, suffix = '') {
@@ -345,6 +358,8 @@ function renderSources (sources, locale) {
 export function buildPrompt (template, input, { locale = 'fr' } = {}) {
   const domain = getDomain(template.domain)
   const values = { ...getInitialValues(template, locale), ...input }
+  // Valeurs imposées par un autre choix (ex. format fixe quand on améliore un prompt existant).
+  if (typeof template.adjust === 'function') Object.assign(values, template.adjust(values))
   if (!template.modes.includes(values.MODE)) values.MODE = template.defaults.MODE
   if (!template.formats.includes(values.FORMAT)) values.FORMAT = template.defaults.FORMAT
 
@@ -359,9 +374,11 @@ export function buildPrompt (template, input, { locale = 'fr' } = {}) {
   const out = []
 
   // Rôle
+  // Rôle libre (prompt sur mesure) : un rôle de la bibliothèque, sinon le texte saisi, géré par roleFocus.
+  const rolePrompt = domain.roles[values.ROLE]?.prompt ?? (template.freeRole ? null : domain.roles[template.defaultRole].prompt)
   out.push(section('role', [
-    L(domain.roles[values.ROLE]?.prompt ?? domain.roles[template.defaultRole].prompt),
-    L(p.roleFocus),
+    rolePrompt ? L(rolePrompt) : '',
+    ...(Array.isArray(p.roleFocus) ? fragments(p.roleFocus, values, locale, render) : [L(p.roleFocus)]),
     values.SECTEUR ? L(BLOCKS.sector) : '',
     values.ROLE_PRECISION ? L(BLOCKS.rolePrecision) : '',
     posture ? localize(posture.prompt, locale) : ''

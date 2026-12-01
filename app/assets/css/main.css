@@ -47,6 +47,10 @@
   --dom-developpement: #7c3aed;
   --dom-evenementiel: #0f766e;
   --dom-perso: #a16207;
+  --dom-carriere: #b42318;
+  --dom-donnees: #4d7c0f;
+  --dom-apprendre: #0e7490;
+  --dom-management: #475569;
 
   --radius: 8px;
   --gap: 1rem;
@@ -79,6 +83,10 @@
   --dom-developpement: #a78bfa;
   --dom-evenementiel: #2dd4bf;
   --dom-perso: #facc15;
+  --dom-carriere: #f87171;
+  --dom-donnees: #a3e635;
+  --dom-apprendre: #22d3ee;
+  --dom-management: #94a3b8;
 }
 
 /* ─── Polices ─────────────────────────────────────────────── */
@@ -854,6 +862,12 @@ label.toggle,
 .dom-developpement { --dom: var(--dom-developpement); }
 .dom-evenementiel { --dom: var(--dom-evenementiel); }
 .dom-perso { --dom: var(--dom-perso); }
+.dom-carriere { --dom: var(--dom-carriere); }
+.dom-donnees { --dom: var(--dom-donnees); }
+.dom-apprendre { --dom: var(--dom-apprendre); }
+.dom-management { --dom: var(--dom-management); }
+/* Prompt sur mesure : couleur de la signature (dégradé du titre) */
+.dom-sur-mesure { --dom: var(--signature-from); }
 
 /* ─── Accueil : titre de la section des tâches ─────────────── */
 .tasks-head {
@@ -915,6 +929,12 @@ label.toggle,
 .domain-nav-link:hover {
   color: var(--text);
   background: var(--surface);
+}
+/* Prompt sur mesure : séparé des domaines par un trait */
+.domain-nav-sep {
+  height: 1px;
+  margin: 0.5rem 0.7rem;
+  background: var(--border);
 }
 /* Domaine en cours de lecture : fond teinté, barre et texte de la couleur du domaine */
 .domain-nav-link.is-active {
@@ -1084,6 +1104,48 @@ label.toggle,
   width: 1.3rem;
   height: 1.3rem;
 }
+/* Carte « Prompt sur mesure » en fin de liste, bordure en dégradé comme les étapes de l'accroche */
+.custom-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(120deg, var(--signature-from), var(--signature-to)) border-box;
+  scroll-margin-top: 5rem;
+}
+.custom-card-text {
+  flex: 1;
+  min-width: 0;
+}
+.custom-card-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+.custom-card-text p {
+  margin: 0;
+}
+.custom-card-cta {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+@media (max-width: 700px) {
+  .custom-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.error-custom {
+  margin: 1rem 0 0;
+}
+.error-custom a {
+  font-weight: 600;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .task-card,
   .domain-nav-link {
@@ -1129,6 +1191,11 @@ label.toggle,
   }
   .domain-nav-count {
     display: none;
+  }
+  .domain-nav-sep {
+    width: 1px;
+    height: auto;
+    margin: 0.3rem 0.2rem;
   }
   .domain {
     scroll-margin-top: 4rem;

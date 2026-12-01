@@ -5,6 +5,7 @@ import pe03 from './pe-03-cuisine.js'
 import pe04 from './pe-04-vacances.js'
 import pe05 from './pe-05-cadeau.js'
 import pe06 from './pe-06-demenagement.js'
+import pe07 from './pe-07-courrier.js'
 
 export default {
   id: 'perso',
@@ -16,5 +17,5 @@ export default {
     en: 'Parties, meals, holidays, gifts: get organised, stress-free.'
   },
   roles,
-  templates: [pe01, pe02, pe03, pe04, pe05, pe06]
+  templates: [pe01, pe02, pe03, pe04, pe05, pe06, pe07]
 }

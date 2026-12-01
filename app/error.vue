@@ -3,7 +3,7 @@
  * Page d'erreur : 404 (page ou tâche introuvable) et erreurs inattendues.
  * Pour une 404 : une recherche (renvoie vers l'accueil filtré) et les domaines pour repartir.
  */
-import { DOMAINS } from '~/data/prompts/index.js'
+import { CUSTOM_TEMPLATE, DOMAINS } from '~/data/prompts/index.js'
 
 const props = defineProps({ error: { type: Object, default: null } })
 const { t, l } = useLocale()
@@ -37,6 +37,11 @@ useHead(() => ({
           <input id="error-search-input" v-model="query" type="search" :placeholder="t('home.search')">
           <button type="submit" class="btn btn-gradient">{{ t('error.search') }}</button>
         </form>
+
+        <p class="error-custom">
+          {{ t('error.custom') }}
+          <a :href="`/prompt/${CUSTOM_TEMPLATE.id}`" @click.prevent="go(`/prompt/${CUSTOM_TEMPLATE.id}`)">{{ t('home.customCta') }} →</a>
+        </p>
 
         <h2 class="error-subtitle">{{ t('error.browse') }}</h2>
         <ul class="error-domains">

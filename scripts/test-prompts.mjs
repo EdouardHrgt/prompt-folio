@@ -310,6 +310,32 @@ const CASES = {
   'pe-03': { DEPART: 'frigo', INGREDIENTS: ['3 courgettes', '4 œufs', 'un reste de riz', 'feta'], ADULTES: 2, ENFANTS: 2, ALLERGIES: ['fruits-coque'], TEMPS: '45', NIVEAU: 'debutant' },
   'pe-04': { DATES: 'du 12 au 19 juillet', VILLE: 'Lyon', ADULTES: 2, ENFANTS: 2, AGES_ENFANTS: '3 et 7 ans', TRANSPORT: 'voiture', INTERETS: ['nature', 'plage', 'enfants'], BUDGET_PERSO: '1 800 €' },
   'pe-05': { DESTINATAIRE_CADEAU: 'Mon père, 62 ans', OCCASION_CADEAU: 'Départ à la retraite', AIME: ['jardinage', 'histoire'], A_DEJA: ['sécateur électrique'], BUDGET_PERSO: '50 à 80 €' },
+  'ca-01': { POSTE_VISE: 'Cheffe de projet digital', CV_ACTUEL: 'Chargée de projet web chez Lumen (2021-2025) : refonte du site, +25 % de conversion.', OFFRE_EMPLOI: 'Cheffe de projet digital, 5 ans d\'expérience, agilité, pilotage de prestataires.' },
+  'ca-02': { POSTE_VISE: 'Cheffe de projet digital', ENTREPRISE_CA: 'Atelier Lumen, studio de design de 40 personnes', REALISATIONS: [{ texte: 'Refonte du site e-commerce, +25 % de conversion' }], OFFRE_EMPLOI: 'Cheffe de projet digital' },
+  'ca-03': { POSTE_VISE: 'Cheffe de projet digital', PARCOURS: '5 ans en agence web, pilotage de 3 refontes', INQUIETUDES: 'Un trou de 8 mois dans mon CV' },
+  'ca-04': { POSTE_VISE: 'Cheffe de projet digital', SALAIRE_PROPOSE: 45000, OBJECTIF_SAL: 52000, MINIMUM_SAL: 48000, ARGUMENTS_SAL: [{ texte: 'Offre concurrente à 50 000 €' }], AVANTAGES: ['teletravail'] },
+  'ca-05': { POSTE_VISE: 'Consultante UX freelance', PROFIL_ACTUEL: 'Titre : UX designer. Infos : 6 ans d\'expérience…', MOTS_CLES_LI: ['UX design', 'Figma'] },
+  'dt-01': { BESOIN_FORMULE: 'Total des ventes de mars pour la région Nord', STRUCTURE: [{ colonne: 'A', nom: 'Date', type: 'date', exemple: '15/03/2026' }, { colonne: 'B', nom: 'Région', type: 'texte', exemple: 'Nord' }, { colonne: 'C', nom: 'Montant', type: 'montant', exemple: '1250' }] },
+  'dt-02': { AUTOMATISATION: 'Copier les lignes « payé » de Ventes vers Archives puis les effacer' },
+  'dt-03': { QUESTIONS_DONNEES: 'Quelle région progresse ?', EXTRAIT: 'Date;Région;Montant\n15/03/2026;Nord;1250\n16/03/2026;Sud;980' },
+  'dt-04': { OBJECTIF_CLASSEUR: 'Suivre les ventes mensuelles, lu par la direction', INDICATEURS: ['Chiffre d\'affaires', 'Marge'] },
+  'dt-05': { MOTEUR_SQL: 'PostgreSQL', SCHEMA_SQL: 'CREATE TABLE commandes (id SERIAL, client_id INT, montant NUMERIC, cree_le DATE);', BESOIN_SQL: 'Chiffre d\'affaires par client sur 12 mois', VOLUME_SQL: 'gros' },
+  'dt-06': { PROBLEMES_DONNEES: ['doublons', 'dates'] },
+  'ap-01': { SUJET_APP: 'La variance', BLOCAGE: 'Pourquoi diviser par n−1 ?', APPROCHES: ['analogie', 'metier'], METIER: 'boulangère' },
+  'ap-02': { OBJECTIF_REVISION: 'Partiel de statistiques', DATE_EXAMEN: '2027-01-20', TEMPS_DISPO: '1 h par jour', PROGRAMME: 'Chapitres 1 à 6' },
+  'ap-03': { COURS: 'La photosynthèse transforme la lumière en énergie chimique.' },
+  'ap-04': { SUJET_APP: 'Les fractions', CONTEXTE_APP: 'scolaire', CLASSE: '5e' },
+  'ap-05': { SUJET_FORMATION: 'Mener un entretien de découverte', PUBLIC_FORMATION: '12 commerciaux débutants', DUREE_FORMATION: '1 journée', OBJECTIFS_PEDA: [{ texte: 'Poser des questions ouvertes' }] },
+  'mr-01': { POSTE_MR: 'Développeur·se back-end', MISSIONS: 'Concevoir les API, maintenir la base', COMPETENCES_REQUISES: ['Node.js', 'SQL'], CONDITIONS: 'CDI, Lyon, 2 jours de télétravail' },
+  'mr-02': { POSTE_MR: 'Technicien support', OBJECTIFS_ANNEE: [{ objectif: 'Réduire le délai de réponse à 4 h', resultat: '5 h', commentaire: '' }], SUJETS_SENSIBLES: 'Demande d\'augmentation' },
+  'mr-03': { SITUATION_MR: 'Rapports rendus en retard 3 fois ce mois-ci', OBJECTIF_RETOUR: 'Rapports rendus le vendredi', ANTECEDENTS: 'Oui, à l\'oral il y a un mois' },
+  'mr-04': { POSTE_MR: 'Chargée de clientèle', DATE_ARRIVEE: '2027-01-04', MODE_TRAVAIL: 'distance' },
+  'mr-05': { SUJET_REUNION: 'Choisir le prestataire du nouveau site', DUREE_REUNION: '45 min' },
+  'mr-06': { POSTE_MR: 'Chargé·e de clientèle', COMPETENCES_CLES: ['Écoute', 'Organisation'], CANDIDATS: [{ nom: 'Candidat A', notes: 'Bon exemple de gestion de conflit' }, { nom: 'Candidat B', notes: 'Peu d\'exemples concrets' }] },
+  'vt-06': { CLIENT_CONTEXTE: 'PME de 40 personnes, veut digitaliser ses devis', SOLUTION: 'Logiciel de devis en ligne et formation', LIGNES_PRIX: [{ prestation: 'Licence annuelle', quantite: '10', prix: '1 200 €', option: false }, { prestation: 'Formation', quantite: '1', prix: '800 €', option: true }] },
+  'gp-05': { NOM_PROJET: 'Refonte du site', OBJECTIF: 'Nouveau site e-commerce en juin', RISQUES_CONNUS: [{ risque: 'Retard du prestataire', cause: 'Équipe réduite', consequence: 'Lancement décalé' }] },
+  'cr-06': { SUJET_VIDEO: '3 erreurs à éviter avec un vélo électrique', DUREE_VIDEO: '45 secondes', MOYENS_VIDEO: ['voix-off', 'illustrations'], CTA_VIDEO: 'Réserver un essai' },
+  'pe-07': { DESTINATAIRE_COURRIER: 'Service client de l\'opérateur', SITUATION_COURRIER: 'Facturé 89 € deux fois en octobre', DEMANDE_COURRIER: 'Remboursement de 89 € sous 15 jours', PIECES_JOINTES: ['Facture d\'octobre'] },
   'pe-06': { DATE_DEMENAGEMENT: '2027-07-01', DEPART: 'T3 de 65 m², 4e étage sans ascenseur, Lille', ARRIVEE: 'Maison de 100 m², Nantes', ADULTES: 2, ENFANTS: 1, AGES_ENFANTS: '8 ans', ANIMAUX: ['un chat'], FORMULE_DEMENAGEMENT: 'camion', STATUT: 'locataire' }
 }
 
@@ -520,6 +546,66 @@ check(peP('pe-05').includes('classées par type (objet') && peP('pe-05').include
 const dem = peP('pe-06')
 check(dem.includes('école, cantine') && dem.includes('carte grise') && dem.includes('dépôt de garantie') && dem.includes('animaux le jour J'), 'déménagement : enfants, changement de ville, locataire, animaux')
 
+console.log('\n== Carrière & emploi')
+const car = id => DOMAINS.find(d => d.id === 'carriere').templates.find(t => t.id === id)
+const caP = (id, extra = {}) => buildPrompt(car(id), { ...getInitialValues(car(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const cv = caP('ca-01')
+check(cv.includes('mots-clés de l\'offre absents') && cv.includes('Format compatible ATS') && cv.includes('[À COMPLÉTER') && cv.includes('âge, à la photo'), 'CV adapté : mots-clés, ATS, rien d\'inventé, non-discrimination')
+check(!caP('ca-01', { OBJECTIF_CV: 'ameliorer' }).includes('<offre>') && validatePrompt(car('ca-01'), { ...getInitialValues(car('ca-01'), 'fr'), ...CASES['ca-01'], OFFRE_EMPLOI: '' }, 'fr').some(e => e.key === 'OFFRE_EMPLOI'), 'CV : offre obligatoire seulement pour « adapter »')
+check(caP('ca-01', { NIVEAU_CA: 'reconversion' }).includes('compétences transférables'), 'CV reconversion : compétences transférables d\'abord')
+check(caP('ca-02').includes('3 temps') && caP('ca-02', { TYPE_LETTRE: 'mail' }).includes('120 mots') && caP('ca-02', { TYPE_LETTRE: 'spontanee' }).includes('besoin probable'), 'lettre : 3 temps, mail court, spontanée')
+const sim = caP('ca-03', { MODE_PREP: 'simulation' })
+check(caP('ca-03').includes('méthode STAR') && caP('ca-03').includes('inquiétudes') && sim.includes('une seule question à la fois') && !sim.includes('STAR'), 'entretien : fiche STAR ou simulation')
+const sal = caP('ca-04')
+check(sal.includes('Mon minimum acceptable, confidentiel') && sal.includes('ne le révèle pas') && sal.includes('[À VÉRIFIER') && sal.includes('qui annonce un chiffre'), 'salaire : minimum confidentiel, chiffres à vérifier, stratégie nouveau poste')
+check(caP('ca-04', { SITUATION_SAL: 'augmentation' }).includes('le bon moment pour demander') && !caP('ca-04', { SITUATION_SAL: 'augmentation' }).includes('Salaire proposé'), 'augmentation : stratégie interne, pas de salaire proposé')
+check(caP('ca-05').includes('220 caractères') && caP('ca-05', { OBJECTIF_LI: 'freelance' }).includes('problèmes de mes clients'), 'LinkedIn : titres, cas indépendant')
+
+console.log('\n== Données & tableurs')
+const dat = id => DOMAINS.find(d => d.id === 'donnees').templates.find(t => t.id === id)
+const dtP = (id, extra = {}) => buildPrompt(dat(id), { ...getInitialValues(dat(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+const fx = dtP('dt-01')
+check(fx.includes('séparateur « ; »') && fx.includes('- A · Date (date), ex. : 15/03/2026') && !fx.includes('2019 ou antérieur'), 'formule : langue de l\'outil, structure rendue, Excel récent')
+check(dtP('dt-01', { VERSION_EXCEL: 'ancien' }).includes('pas de fonctions matricielles dynamiques') && !dtP('dt-01', { OUTIL: 'sheets' }).includes('Version d\'Excel'), 'formule : règle vieil Excel, pas de version pour Sheets')
+check(dtP('dt-02').includes('demande de confirmation') && dtP('dt-02').includes('.xlsm') && !dtP('dt-02', { LANGAGE_MACRO: 'python' }).includes('.xlsm'), 'macro : garde-fou, .xlsm pour VBA seulement')
+check(dtP('dt-03').includes('outil d\'exécution de code') && dtP('dt-03').includes('formule qui permet de le revérifier'), 'analyse : calculs montrés et vérifiables')
+check(validatePrompt(dat('dt-03'), { ...getInitialValues(dat('dt-03'), 'fr'), QUESTIONS_DONNEES: 'x', APPROCHE: 'guider' }, 'fr').length === 0 && dtP('dt-03', { APPROCHE: 'guider', EXTRAIT: '' }).includes('n\'avance aucun chiffre'), 'analyse guidée : données facultatives, aucun chiffre')
+check(dtP('dt-04').includes('6 indicateurs au maximum') && dtP('dt-04').includes('Sépare toujours les données brutes'), 'tableau de bord : 6 indicateurs, données séparées')
+check(dtP('dt-05').includes('index utiles') && dtP('dt-05').includes('Jamais de DELETE') && !dtP('dt-05', { VOLUME_SQL: 'petit' }).includes('index utiles'), 'SQL : index si gros volume, garde-fous')
+check(dtP('dt-06').includes('travailler sur une copie') && dtP('dt-06').includes('lequel garder'), 'nettoyage : copie, doublons')
+
+console.log('\n== Apprendre & former')
+const app = id => DOMAINS.find(d => d.id === 'apprendre').templates.find(t => t.id === id)
+const apP = (id, extra = {}) => buildPrompt(app(id), { ...getInitialValues(app(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+check(apP('ap-01').includes('en une phrase, puis simplement') && apP('ap-01').includes('Mon métier : boulangère') && apP('ap-01').includes('« Réponses »'), 'notion : 3 niveaux, métier, réponses à la fin')
+check(apP('ap-02').includes('intervalles croissants') && apP('ap-02').includes('test de rappel') && apP('ap-02', { DATE_EXAMEN: '' }).includes('pose-moi la question'), 'révisions : répétition espacée, rappel, date manquante')
+check(apP('ap-03').includes('un tiers de QCM') && apP('ap-03', { TYPE_REVISION: 'flashcards', FORMAT: 'CSV' }).includes('Question;Réponse') && !apP('ap-03', { TYPE_REVISION: 'fiche' }).includes('10 questions'), 'quiz : répartition, CSV Anki, fiche sans nombre de questions')
+const tut = apP('ap-04')
+check(tut.includes('Niveau scolaire : 5e') && tut.includes('ne rédige pas un devoir') && tut.includes('Jamais plus d\'une question par message'), 'tuteur : scolaire, pas de devoir fait, une question à la fois')
+check(apP('ap-04', { MODE_TUTEUR: 'socratique' }).includes('après 3 essais'), 'tuteur socratique : réponse après 3 essais')
+check(apP('ap-05').includes('verbes observables') && apP('ap-05').includes('20 minutes d\'exposé'), 'formation : objectifs observables, 20 min max d\'exposé')
+
+console.log('\n== Management & RH')
+const mg = id => DOMAINS.find(d => d.id === 'management').templates.find(t => t.id === id)
+const mrP = (id, extra = {}) => buildPrompt(mg(id), { ...getInitialValues(mg(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+check(mrP('mr-01').includes('« H/F »') && mrP('mr-01').includes('5 compétences indispensables au maximum') && mrP('mr-01', { LIVRABLE_MR: 'annonce' }).includes('une fourchette augmente'), 'fiche de poste : inclusive, prérequis limités, rappel salaire')
+check(!mrP('mr-01', { LIVRABLE_MR: 'annonce', CONDITIONS: 'CDI, 45 k€' }).includes('une fourchette augmente'), 'annonce avec salaire : pas de rappel')
+check(mrP('mr-02').includes('objectifs SMART') && mrP('mr-02').includes('Réduire le délai de réponse à 4 h (résultat : 5 h)') && mrP('mr-02', { COTE: 'collaborateur' }).includes('auto-évaluation'), 'entretien annuel : bilan, SMART, côté collaborateur')
+check(mrP('mr-02', { TYPE_ENTRETIEN_MR: 'professionnel' }).includes('ne porte pas sur l\'évaluation'), 'entretien professionnel : pas d\'évaluation')
+check(mrP('mr-03').includes('méthode DESC') && mrP('mr-03').includes('étape plus formelle') && mrP('mr-03').includes('conseil juridique'), 'retour difficile : DESC, antécédents, cadre légal')
+check(mrP('mr-04').includes('30-60-90') && mrP('mr-04').includes('visio quotidiens'), 'intégration : 30-60-90, à distance')
+check(mrP('mr-05', { OBJECTIF_REUNION: 'informer' }).includes('un mail suffirait') && !mrP('mr-05').includes('un mail suffirait'), 'réunion : mail proposé pour informer seulement')
+check(mrP('mr-06', { MODE_EVAL: 'comparer' }).includes('## Candidat A') && mrP('mr-06', { MODE_EVAL: 'comparer' }).includes('Ne désigne pas de « gagnant »') && mrP('mr-06').includes('questions comportementales'), 'évaluer : grille ou comparaison équitable')
+
+console.log('\n== Tâches isolées (VT-06, GP-05, CR-06, PE-07)')
+const any = id => DOMAINS.flatMap(d => d.templates).find(t => t.id === id)
+const anyP = (id, extra = {}) => buildPrompt(any(id), { ...getInitialValues(any(id), 'fr'), ...CASES[id], ...extra }, { locale: 'fr' })
+check(anyP('vt-06').includes('Formation × 1 : 800 € (option)') && anyP('vt-06').includes('au moins 2 options') && !anyP('vt-06').includes('tableau de conformité'), 'proposition : lignes de prix, options, pas de conformité hors appel d\'offres')
+check(anyP('vt-06', { TYPE_PROPOSITION: 'appel-offres', CAHIER_CHARGES: 'Exigence 1' }).includes('tableau de conformité'), 'appel d\'offres : tableau de conformité')
+check(anyP('gp-05').includes('Retard du prestataire (cause : Équipe réduite ; conséquence : Lancement décalé)') && anyP('gp-05').includes('matrice probabilité × impact') && anyP('gp-05', { FORMAT: 'CSV' }).includes('ID;Catégorie;Risque'), 'risques : registre, matrice, CSV')
+check(anyP('cr-06').includes('150 mots par minute') && anyP('cr-06').includes('Pas de visage à l\'écran') && anyP('cr-06').includes('changement de plan toutes les 2 à 4 secondes'), 'script vidéo : durée, moyens, rythme Short')
+check(anyP('pe-07').includes('[N° de client]') && anyP('pe-07').includes('[À VÉRIFIER') && anyP('pe-07').includes('blocs expéditeur et destinataire') && !anyP('pe-07', { ENVOI: 'mail' }).includes('blocs expéditeur'), 'courrier : cases à compléter, pas de loi de mémoire, recommandé')
+
 console.log('\n== Gantt (GP-02) et réseaux sociaux (RD-04)')
 const gpG = tpl('gp-02')
 const ganttBase = { ...getInitialValues(gpG, 'fr'), ...CASES['gp-02'], FORMAT: 'TABLEAU_GANTT', UNITE: 'jours-ouvres' }
@@ -533,6 +619,28 @@ const pub = extra => buildPrompt(rdP, { ...getInitialValues(rdP, 'fr'), ...CASES
 check(pub({ RESEAU: 'linkedin' }).includes('un post LinkedIn') && pub({ RESEAU: 'linkedin' }).includes('1 300 caractères'), 'post LinkedIn : longueur LinkedIn')
 check(pub({ RESEAU: 'x' }).includes('280 caractères') && !pub({ RESEAU: 'x' }).includes('1 300'), 'post X : 280 caractères, pas de règle LinkedIn')
 check(!pub({ TYPE_PUBLI: 'article' }).includes('Réseau social'), 'article : pas de réseau social')
+
+console.log('\n== Prompt sur mesure')
+const { CUSTOM_TEMPLATE: sm, getTemplate } = await import('../app/data/prompts/index.js')
+const smBase = getInitialValues(sm, 'fr')
+const smP = (extra, locale = 'fr') => buildPrompt(sm, { ...getInitialValues(sm, locale), OBJECTIF_SM: 'Réduire les retours clients', ...extra }, { locale })
+check(getTemplate('sur-mesure')?.template === sm && !DOMAINS.some(d => d.templates.includes(sm)), 'trouvé par son id, absent des domaines de l\'accueil')
+check(validatePrompt(sm, smBase, 'fr').some(e => e.key === 'OBJECTIF_SM'), 'partir de zéro : objectif obligatoire')
+const smAm = validatePrompt(sm, { ...smBase, DEMARCHE: 'ameliorer' }, 'fr').map(e => e.key)
+check(smAm.includes('PROMPT_EXISTANT') && !smAm.includes('OBJECTIF_SM'), 'améliorer : prompt existant obligatoire, objectif non')
+check(smP({ ROLE: 'nutritionniste du sport' }).includes('Ton rôle : nutritionniste du sport') && smP({ ROLE: '' }).includes('choisis la spécialité la plus pertinente'), 'rôle libre ou choisi par l\'IA')
+check(smP({ ROLE: 'manager' }).includes('Tu es un manager expérimenté') && !smP({ ROLE: 'manager' }).includes('Ton rôle :'), 'rôle de la bibliothèque : son texte complet')
+const smSteps = smP({ ETAPES: [{ texte: 'identifier les causes' }, { texte: 'chiffrer' }], QUESTIONS_DABORD: true })
+check(/1\. Si un point flou[\s\S]*2\. Reformule[\s\S]*3\. Identifier les causes\n4\. Chiffrer/.test(smSteps) && !smSteps.includes('Choisis la démarche'), 'étapes de l\'utilisateur numérotées dans la tâche')
+check(smP({ CRITERES: ['chiffré'], A_EVITER: ['jargon'] }).includes('- [ ] Chiffré') && smP({ A_EVITER: ['jargon'] }).includes('- À éviter : jargon.'), 'critères en contrôle qualité, points à éviter en contraintes')
+check(smP({ TYPE_RESULTAT: 'analyser' }).includes('faits constatés de tes interprétations') && smP({ TYPE_RESULTAT: 'coder' }).includes('API qui existent') && !smP({}).includes('### CONTEXTE'), 'consignes propres au type de résultat')
+check(smP({ MATIERE: [{ titre: 'Notes', contenu: 'Taille 45 %' }] }).includes('<element_1>\nTitre : Notes\nTaille 45 %\n</element_1>'), 'matière : un bloc balisé par élément')
+const amel = smP({ DEMARCHE: 'ameliorer', PROMPT_EXISTANT: 'Écris un post.', FORMAT: 'TABLEAU', TON: 'formel', INFOS: 'ferme', ROLE: 'manager', CRITERES: ['chiffré'] })
+check(amel.includes('expert en conception de prompts') && amel.includes('<prompt_actuel>\nÉcris un post.\n</prompt_actuel>') && amel.includes('FORMAT DE SORTIE : Texte rédigé') && !amel.includes('Ton : formel') && !amel.includes('Circuit fermé') && !amel.includes('manager expérimenté') && !amel.includes('Réduire les retours'), 'améliorer : rôle, format fixes, champs du mode zéro ignorés')
+check(amel.includes('Ce que j\'attends des réponses : chiffré') && !amel.includes('- [ ] Chiffré'), 'améliorer : critères transmis comme attentes du futur prompt')
+check(smP({ DEMARCHE: 'ameliorer', PROMPT_EXISTANT: 'Write a post.' }, 'en').includes('Do not answer the prompt'), 'améliorer : prompt anglais')
+const smForm = getFormSteps(sm)
+check(smForm[0].label.fr === 'Votre besoin' && smForm[1].fields.find(f => f.key === 'ROLE').type === 'combobox' && smForm[1].fields.find(f => f.key === 'ROLE').options.length >= 50, 'formulaire : « Votre besoin », rôle libre avec tous les rôles en suggestions')
 
 console.log('\n== Types de livrables (filtre de l\'accueil)')
 const { KIND_IDS } = await import('../app/data/prompts/kinds.js')

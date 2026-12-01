@@ -1,5 +1,5 @@
 /**
- * CR-05 — Logo et identité visuelle.
+ * CR-05 — Créer un logo et une identité visuelle.
  * Trois pistes créatives, un brief pour graphiste et des prompts d'exploration pour un générateur d'images.
  */
 import { F } from '../fields.js'
@@ -39,7 +39,7 @@ export default {
   icon: 'palette',
   version: '1.0.0',
   slug: { fr: 'logo-et-identite-visuelle', en: 'logo-and-visual-identity' },
-  title: { fr: 'Logo et identité visuelle', en: 'Logo and visual identity' },
+  title: { fr: 'Créer un logo et une identité visuelle', en: 'Create a logo and visual identity' },
   summary: {
     fr: 'Trois pistes créatives (symbole, typographie, palette), un brief pour graphiste et des prompts pour explorer en images.',
     en: 'Three creative routes (symbol, typeface, palette), a designer brief and prompts to explore visually.'

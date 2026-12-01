@@ -21,7 +21,8 @@ export const FIELD_GROUPS = {
   marges: { fr: 'Vos marges de manœuvre', en: 'Your room for manoeuvre' },
   objet: { fr: 'Ce que vous vendez', en: 'What you are selling' },
   evenement: { fr: 'Votre événement', en: 'Your event' },
-  participants: { fr: 'Qui participe', en: 'Who is involved' }
+  participants: { fr: 'Qui participe', en: 'Who is involved' },
+  remuneration: { fr: 'Rémunération', en: 'Pay' }
 }
 
 // ─── Secteurs d'activité (spécialisent le rôle) ──────────────────────────────
@@ -302,8 +303,25 @@ export const PUBLIC_SUGGESTIONS = [
 export function buildCommonFields (template, roles) {
   const o = template.response || {}
 
+  // Rôle libre (prompt sur mesure) : saisie libre, avec tous les rôles du site en suggestions.
+  const roleField = template.freeRole
+    ? {
+        key: 'ROLE',
+        type: 'combobox',
+        required: false,
+        default: '',
+        label: { fr: 'Rôle', en: 'Role' },
+        help: {
+          fr: "Choisissez dans la liste ou décrivez le vôtre. Laissé vide, l'IA choisit elle-même l'expert le plus adapté.",
+          en: 'Pick from the list or describe your own. Left empty, the AI picks the most suitable expert itself.'
+        },
+        placeholder: { fr: 'Ex. : nutritionniste du sport', en: 'E.g. sports nutritionist' },
+        options: Object.entries(roles).map(([id, r]) => ({ value: id, label: r.label }))
+      }
+    : null
+
   const role = [
-    {
+    roleField ?? {
       key: 'ROLE',
       type: 'chips',
       required: true,
@@ -486,6 +504,14 @@ export function buildCommonFields (template, roles) {
       }
     }
   )
+
+  // `hideCommon: { CLÉ: condition }` : masque un champ commun selon les choix du template.
+  for (const field of [...role, ...sources, ...reponse]) {
+    const hide = template.hideCommon?.[field.key]
+    if (!hide) continue
+    const showIf = field.showIf
+    field.showIf = v => !hide(v) && (showIf ? showIf(v) : true)
+  }
 
   return { role, sources, reponse }
 }

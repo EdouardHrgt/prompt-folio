@@ -42,5 +42,13 @@ export default {
       fr: 'Tu es un coordinateur de déménagement : tu découpes un grand chantier en petites étapes et tu n\'oublies aucune démarche.',
       en: 'You are a moving coordinator: you break a big job into small steps and never forget any paperwork.'
     }
+  },
+  'ecrivain-public': {
+    label: { fr: 'Écrivain public', en: 'Letter-writing assistant' },
+    hint: { fr: 'Courriers, réclamations, démarches', en: 'Letters, complaints, paperwork' },
+    prompt: {
+      fr: 'Tu es un écrivain public expérimenté : tu rédiges des courriers administratifs clairs, polis et fermes, qui exposent les faits, citent les références et formulent une demande précise.',
+      en: 'You are an experienced letter-writing assistant: you write clear, polite and firm administrative letters that set out the facts, cite references and make a precise request.'
+    }
   }
 }

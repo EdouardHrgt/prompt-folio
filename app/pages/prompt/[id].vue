@@ -11,6 +11,12 @@ const form = usePromptForm(template)
 
 // Seule la section « contexte » est ouverte au départ.
 const open = reactive(Object.fromEntries(form.steps.map(s => [s.id, s.id === 'contexte'])))
+
+// Prompt sur mesure : la recherche sans résultat de l'accueil arrive avec ?objectif=… (lu au montage, site statique).
+onMounted(() => {
+  const text = String(route.query.objectif || '').trim().slice(0, 500)
+  if (template.prefill && text) form.values[template.prefill] = text
+})
 const mobileTab = ref('form')
 
 /** Amène l'utilisateur sur un champ à compléter (depuis l'aperçu). */
@@ -34,7 +40,7 @@ useSeo(({ abs }) => ({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t('nav.home'), item: abs('/') },
-      { '@type': 'ListItem', position: 2, name: l(domain.label), item: abs(`/#domaine-${domain.id}`) },
+      { '@type': 'ListItem', position: 2, name: l(domain.label), item: abs(domain.href ?? `/#domaine-${domain.id}`) },
       { '@type': 'ListItem', position: 3, name: l(template.title) }
     ]
   }

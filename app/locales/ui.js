@@ -26,14 +26,14 @@ export const UI = {
     'home.tasksTitle': 'Toutes les tâches',
     'home.tasksIntro': '{tasks} modèles classés par domaine : cherchez ou filtrez par type de résultat.',
     'home.metaTitle': 'Promptailor — Générateur de prompts professionnels',
-    'home.metaDescription': '{tasks} modèles de prompts gratuits pour ChatGPT, Claude, Gemini et Le Chat : gestion de projet, vente, rédaction, code, événements. Remplissez, copiez, c\'est prêt.',
+    'home.metaDescription': '{tasks} modèles de prompts gratuits pour ChatGPT, Claude, Gemini et Le Chat : rédaction, projet, vente, management, code, données, carrière, formation. Remplissez, copiez, c\'est prêt.',
     'prompt.metaTitle': '{title} : prompt IA prêt à l\'emploi | Promptailor',
     'meta.ogImageAlt': 'Promptailor : des prompts professionnels, en quelques clics',
     'home.eyebrow': '{tasks} tâches · {domains} domaines · gratuit, sans inscription',
     'home.step1': 'Choisissez une tâche',
     'home.step2': 'Décrivez votre situation',
     'home.step3': 'Copiez le prompt dans votre IA',
-    'home.step1Text': '{tasks} modèles pour des situations réelles : projet, vente, rédaction, code, événements, vie perso.',
+    'home.step1Text': '{tasks} modèles pour des situations réelles, du travail à la vie perso : rédaction, projet, vente, code, carrière…',
     'home.step2Text': 'Un formulaire guidé : vos données, vos contraintes, le ton voulu. Le prompt se construit sous vos yeux.',
     'home.step3Text': 'Rôle, contexte, consignes, format et vérifications : votre IA sait exactement quoi faire.',
     'home.cta': 'Choisir une tâche',
@@ -58,6 +58,11 @@ export const UI = {
     'home.all': 'Tout',
     'home.reset': 'Tout afficher',
     'home.noResult': 'Aucune tâche ne correspond.',
+    'home.customTitle': 'Vous ne trouvez pas votre tâche ?',
+    'home.customText': 'Décrivez votre besoin, ou collez un prompt à améliorer : vous obtenez un prompt complet, construit avec la même méthode et les mêmes garde-fous.',
+    'home.customTextQuery': 'Décrivez « {q} » en quelques lignes : vous obtenez un prompt complet, construit avec la même méthode et les mêmes garde-fous.',
+    'home.customCta': 'Créer un prompt sur mesure',
+    'home.customNav': 'Sur mesure',
 
     'form.required': 'obligatoire',
     'form.recommended': 'recommandé',
@@ -108,7 +113,8 @@ export const UI = {
     'error.browse': 'Parcourir les domaines',
     'error.title': 'Une erreur est survenue',
     'error.text': 'Quelque chose s\'est mal passé de notre côté. Rechargez la page ou revenez à l\'accueil.',
-    'error.reload': 'Recharger la page'
+    'error.reload': 'Recharger la page',
+    'error.custom': 'Ce que vous cherchez n\'existe pas ?'
   },
 
   en: {
@@ -125,14 +131,14 @@ export const UI = {
     'home.tasksTitle': 'All tasks',
     'home.tasksIntro': '{tasks} templates sorted by domain: search or filter by type of result.',
     'home.metaTitle': 'Promptailor — Professional prompt generator',
-    'home.metaDescription': '{tasks} free prompt templates for ChatGPT, Claude, Gemini and Le Chat: project management, sales, writing, code, events. Fill in, copy, done.',
+    'home.metaDescription': '{tasks} free prompt templates for ChatGPT, Claude, Gemini and Le Chat: writing, projects, sales, management, code, data, careers, learning. Fill in, copy, done.',
     'prompt.metaTitle': '{title}: ready-to-use AI prompt | Promptailor',
     'meta.ogImageAlt': 'Promptailor: professional prompts in a few clicks',
     'home.eyebrow': '{tasks} tasks · {domains} domains · free, no sign-up',
     'home.step1': 'Pick a task',
     'home.step2': 'Describe your situation',
     'home.step3': 'Paste the prompt into your AI',
-    'home.step1Text': '{tasks} templates for real situations: projects, sales, writing, code, events, personal life.',
+    'home.step1Text': '{tasks} templates for real situations, from work to personal life: writing, projects, sales, code, careers…',
     'home.step2Text': 'A guided form: your data, your constraints, the tone you want. The prompt builds as you type.',
     'home.step3Text': 'Role, context, instructions, format and checks: your AI knows exactly what to do.',
     'home.cta': 'Choose a task',
@@ -157,6 +163,11 @@ export const UI = {
     'home.all': 'All',
     'home.reset': 'Show all',
     'home.noResult': 'No task matches.',
+    'home.customTitle': 'Can\'t find your task?',
+    'home.customText': 'Describe what you need, or paste a prompt to improve: you get a complete prompt, built with the same method and the same safeguards.',
+    'home.customTextQuery': 'Describe "{q}" in a few lines: you get a complete prompt, built with the same method and the same safeguards.',
+    'home.customCta': 'Create a custom prompt',
+    'home.customNav': 'Custom prompt',
 
     'form.required': 'required',
     'form.recommended': 'recommended',
@@ -207,6 +218,7 @@ export const UI = {
     'error.browse': 'Browse domains',
     'error.title': 'Something went wrong',
     'error.text': 'Something went wrong on our side. Reload the page or go back home.',
-    'error.reload': 'Reload the page'
+    'error.reload': 'Reload the page',
+    'error.custom': 'Can\'t find what you need?'
   }
 }

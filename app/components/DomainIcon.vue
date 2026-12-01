@@ -46,6 +46,30 @@ defineProps({ name: { type: String, required: true } })
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M3 10h18M8 3v4M16 3v4" />
     </template>
+    <!-- Données & tableurs : grille de tableur -->
+    <template v-else-if="name === 'sheet'">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M3 15h18M9 3v18" />
+    </template>
+    <!-- Apprendre & former : toque de diplômé -->
+    <template v-else-if="name === 'graduation'">
+      <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+      <path d="M6 12v5c3 2 9 2 12 0v-5" />
+      <path d="M22 10v6" />
+    </template>
+    <!-- Management & RH : groupe de personnes -->
+    <template v-else-if="name === 'users'">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <circle cx="9" cy="7" r="4" />
+    </template>
+    <!-- Carrière & emploi : mallette -->
+    <template v-else-if="name === 'briefcase'">
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path d="M3 13h18" />
+    </template>
     <!-- Vie perso : maison -->
     <template v-else-if="name === 'home'">
       <path d="M3 11l9-7 9 7" />
@@ -56,6 +80,17 @@ defineProps({ name: { type: String, required: true } })
     <template v-else-if="name === 'sparkles'">
       <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" />
       <path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
+    </template>
+    <!-- Prompt sur mesure : baguette magique (Lucide wand-sparkles) -->
+    <template v-else-if="name === 'wand'">
+      <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+      <path d="m14 7 3 3" />
+      <path d="M5 6v4" />
+      <path d="M19 14v4" />
+      <path d="M10 2v2" />
+      <path d="M7 8H3" />
+      <path d="M21 16h-4" />
+      <path d="M11 3H9" />
     </template>
     <!-- Par défaut : un cercle -->
     <circle v-else cx="12" cy="12" r="8" />

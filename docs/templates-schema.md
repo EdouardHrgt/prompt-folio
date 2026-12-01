@@ -170,7 +170,7 @@ Le prompt est **compilé** : seul ce qui sert aux choix de l'utilisateur est inc
 
 ## Non-régression des prompts
 
-`npm run test:snapshot` génère environ 1 400 prompts (toutes les combinaisons de langue, format, mode, périmètre, aperçu, sources…) et compare leur empreinte à `scripts/snapshots/prompts.json`. Après une modification du moteur ou des données :
+`npm run test:snapshot` génère environ 19 400 prompts (toutes les combinaisons de langue, format, mode, périmètre, aperçu, sources…) et compare leur empreinte à `scripts/snapshots/prompts.json`. Après une modification du moteur ou des données :
 - si le test passe, aucun prompt n'a changé ;
 - s'il échoue alors que le changement est voulu, relire quelques prompts concernés puis enregistrer : `npm run test:snapshot -- --update`.
 
@@ -178,10 +178,37 @@ Le prompt est **compilé** : seul ce qui sert aux choix de l'utilisateur est inc
 
 | Domaine | Dossier | Champs partagés | Templates |
 |---|---|---|---|
-| Gestion de projet | `gestion-projet/` | `PM` (objectif, budget, équipe, risques…) | GP-01 à GP-04 |
-| Vente & achats | `vente/` | `SALES` (offre, interlocuteur, preuves, concurrents) | VT-01 argumentaire, VT-02 comparateur |
+| Rédaction & communication | `redaction/` | — | RD-01 à RD-05 |
+| Gestion de projet | `gestion-projet/` | `PM` (objectif, périmètre, échéance, budget, équipe…) | GP-01 à GP-05 |
+| Vente & achats | `vente/` | `SALES` (offre, interlocuteur, preuves, concurrents) | VT-01 à VT-06 |
+| Management & RH | `management/` | `MGMT` (poste, taille d'entreprise) ; règles respect, non-discrimination, cadre légal | MR-01 à MR-06 |
+| Créatif | `creatif/` | `CREA` (outil d'image) ; `ipRule` | CR-01 à CR-06 |
+| Développement | `developpement/` | `DEV` (stack, code, conventions) ; `noInventedApi` | DV-01 à DV-06 |
+| Données & tableurs | `donnees/` | `DATA` (outil, version, langue de l'outil, structure, extrait) ; `sheetData` | DT-01 à DT-06 |
+| Événementiel | `evenementiel/` | `eventFields()` | EV-01 à EV-05 |
+| Carrière & emploi | `carriere/` | `CAREER` (poste visé, secteur, niveau, parcours, offre) ; rien d'inventé, non-discrimination | CA-01 à CA-05 |
+| Apprendre & former | `apprendre/` | `LEARN` (sujet, niveau, contexte, classe) ; exactitude, devoirs | AP-01 à AP-05 |
+| Vie perso | `perso/` | `PERSO`, `peopleFields()` ; allergies, ton | PE-01 à PE-07 |
+
+Chaque domaine a aussi une couleur (`--dom-<id>` dans `main.css`, clair et sombre) et une icône (`DomainIcon.vue`) ; chaque tâche a une icône (`icon`, voir `icons.js`).
 
 Ajouter un domaine : créer son dossier (`roles.js`, `fields.js`, templates, `index.js`), l'importer dans `data/prompts/index.js`, puis ajouter ses valeurs d'exemple dans `scripts/snapshot-prompts.mjs` et `scripts/test-prompts.mjs`.
+
+## Prompt sur mesure
+
+Le dossier `sur-mesure/` porte un pseudo-domaine hors de `DOMAINS` : il n'a ni section ni filtre à l'accueil, mais `getDomain` et `getTemplate` le trouvent (`CUSTOM_DOMAIN`, `CUSTOM_TEMPLATE`). On y accède par la carte en fin de liste, par le message « aucun résultat » (la recherche est transmise en `?objectif=…`) et par la page 404. Ses rôles sont ceux de tous les domaines (`sur-mesure/roles.js`).
+
+Clés de template qu'il utilise, disponibles pour tout template :
+
+| Clé | Effet |
+|---|---|
+| `contextLabel` | Titre de la première étape du formulaire (par défaut « Votre contexte »). |
+| `prefill: 'CLÉ'` | Le paramètre d'URL `?objectif=…` préremplit ce champ. |
+| `freeRole: true` | Le rôle devient une saisie libre avec tous les rôles en suggestions. Un rôle de la liste garde son texte ; un rôle saisi ou vide est géré par `roleFocus`, qui peut alors être une liste de fragments. |
+| `hideCommon: { CLÉ: condition }` | Masque un champ commun (format, longueur, ton, périmètre…) selon les choix du template. |
+| `adjust: values => ({ … })` | Valeurs imposées avant l'assemblage (ex. format texte en mode « améliorer »). |
+
+Fragments répétés : `{ fr, en, each: 'CLÉ', itemKey?, capitalize? }` produit une ligne par élément de la liste `CLÉ` (`{{ITEM}}` = l'élément, `itemKey` = sous-champ d'un répéteur, `capitalize` = majuscule initiale). Ainsi, chaque étape saisie devient une étape numérotée de la tâche et chaque critère une case du contrôle qualité.
 
 ## Textes dynamiques et options « Autre »
 
