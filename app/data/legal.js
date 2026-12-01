@@ -9,7 +9,6 @@
 export const LEGAL_INFO = {
   editor: 'Edouard Herrengt',
   website: 'https://edouard-herrengt.com/',
-  contact: 'https://edouard-herrengt.com/contact',
   host: '[À compléter : nom de l\'hébergeur, adresse, téléphone — ex. Netlify, Vercel, OVHcloud…]',
   updated: '2026-11-23'
 }
@@ -20,14 +19,14 @@ export const LEGAL_SECTIONS = {
     {
       title: 'En résumé',
       text: [
-        'Promptfolio fonctionne entièrement dans votre navigateur. Les informations que vous saisissez ne sont envoyées à aucun serveur, ne sont ni collectées ni partagées, et ne sont utilisées par aucun service tiers.',
+        'Promptailor fonctionne entièrement dans votre navigateur. Les informations que vous saisissez ne sont envoyées à aucun serveur, ne sont ni collectées ni partagées, et ne sont utilisées par aucun service tiers.',
         'Le site n\'utilise ni compte utilisateur, ni base de données, ni API, ni cookie publicitaire ou de mesure d\'audience.'
       ]
     },
     {
       title: 'Vos saisies',
       text: [
-        'Le prompt est assemblé directement sur votre appareil, à partir de ce que vous saisissez dans le formulaire. Rien n\'est transmis à Promptfolio ni à un tiers.',
+        'Le prompt est assemblé directement sur votre appareil, à partir de ce que vous saisissez dans le formulaire. Rien n\'est transmis à Promptailor ni à un tiers.',
         'Lorsque vous copiez le prompt et le collez dans un service d\'intelligence artificielle (ChatGPT, Claude, Gemini, Le Chat…), c\'est ce service qui traite alors vos données, selon sa propre politique de confidentialité. Évitez d\'y coller des informations confidentielles ou personnelles sans vérifier ses conditions d\'utilisation.'
       ]
     },
@@ -47,7 +46,7 @@ export const LEGAL_SECTIONS = {
       title: 'Hébergement',
       text: [
         'Le site est hébergé par : {host}.',
-        'Comme pour tout site web, l\'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) à des fins de sécurité et de bon fonctionnement. Promptfolio n\'y a pas accès pour vous identifier et ne les exploite pas.'
+        'Comme pour tout site web, l\'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) à des fins de sécurité et de bon fonctionnement. Promptailor n\'y a pas accès pour vous identifier et ne les exploite pas.'
       ]
     },
     {
@@ -63,7 +62,7 @@ export const LEGAL_SECTIONS = {
     },
     {
       title: 'Vos droits',
-      text: ['Promptfolio ne collectant aucune donnée personnelle, aucun traitement n\'est effectué à votre sujet. Pour toute question, vous pouvez me contacter via {contact}']
+      text: ['Promptailor ne collectant aucune donnée personnelle, aucun traitement n\'est effectué à votre sujet. Pour toute question, vous pouvez me contacter via {website}']
     }
   ],
 
@@ -71,14 +70,14 @@ export const LEGAL_SECTIONS = {
     {
       title: 'In short',
       text: [
-        'Promptfolio runs entirely in your browser. The information you enter is not sent to any server, is neither collected nor shared, and is not used by any third-party service.',
+        'Promptailor runs entirely in your browser. The information you enter is not sent to any server, is neither collected nor shared, and is not used by any third-party service.',
         'The site uses no user account, no database, no API, and no advertising or analytics cookies.'
       ]
     },
     {
       title: 'What you enter',
       text: [
-        'The prompt is assembled directly on your device from what you type into the form. Nothing is sent to Promptfolio or to any third party.',
+        'The prompt is assembled directly on your device from what you type into the form. Nothing is sent to Promptailor or to any third party.',
         'When you copy the prompt and paste it into an AI service (ChatGPT, Claude, Gemini, Le Chat…), that service then processes your data under its own privacy policy. Avoid pasting confidential or personal information there without checking its terms of use.'
       ]
     },
@@ -98,7 +97,7 @@ export const LEGAL_SECTIONS = {
       title: 'Hosting',
       text: [
         'The site is hosted by: {host}.',
-        'As with any website, the host may record technical connection data (IP address, date, page requested) for security and operational purposes. Promptfolio has no access to it to identify you and does not use it.'
+        'As with any website, the host may record technical connection data (IP address, date, page requested) for security and operational purposes. Promptailor has no access to it to identify you and does not use it.'
       ]
     },
     {
@@ -114,7 +113,7 @@ export const LEGAL_SECTIONS = {
     },
     {
       title: 'Your rights',
-      text: ['As Promptfolio collects no personal data, no processing is carried out about you. For any question, you can reach me via {contact}']
+      text: ['As Promptailor collects no personal data, no processing is carried out about you. For any question, you can reach me via {website}']
     }
   ]
 }

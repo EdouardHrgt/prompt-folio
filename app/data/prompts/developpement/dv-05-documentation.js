@@ -68,7 +68,7 @@ export default {
 
   fields: [
     F.choice('chips', 'TYPE_DOC', { fr: 'Type de document', en: 'Document type' }, TYPES),
-    F.text('NOM_PROJET', { fr: 'Nom du projet', en: 'Project name' }, { required: true, placeholder: { fr: 'Ex. : Promptfolio', en: 'E.g. Promptfolio' } }),
+    F.text('NOM_PROJET', { fr: 'Nom du projet', en: 'Project name' }, { required: true, placeholder: { fr: 'Ex. : Promptailor', en: 'E.g. Promptailor' } }),
     F.textarea('DESCRIPTION_PROJET', byType({
       adr: { fr: 'La décision à documenter', en: 'The decision to document' },
       default: { fr: 'Ce que fait le projet', en: 'What the project does' }

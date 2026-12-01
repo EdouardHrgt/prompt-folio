@@ -24,9 +24,20 @@ async function goTo (item) {
   target?.querySelector('input, textarea, select, button')?.focus({ preventScroll: true })
 }
 
-useHead(() => ({
-  title: `${l(template.title)} — Promptfolio`,
-  meta: [{ name: 'description', content: l(template.summary) }]
+// SEO : titre et description de la tâche, fil d'Ariane en données structurées.
+useSeo(({ abs }) => ({
+  title: t('prompt.metaTitle', { title: l(template.title) }),
+  description: l(template.summary),
+  path: `/prompt/${template.id}`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: l(domain.label), item: abs(`/#domaine-${domain.id}`) },
+      { '@type': 'ListItem', position: 3, name: l(template.title) }
+    ]
+  }
 }))
 </script>
 
@@ -42,11 +53,12 @@ useHead(() => ({
       <p v-if="template.warning" class="notice small">{{ l(template.warning) }}</p>
     </header>
 
-    <div class="mobile-tabs" role="tablist">
-      <button type="button" class="btn btn-small" role="tab" :aria-selected="mobileTab === 'form'" :aria-pressed="mobileTab === 'form'" @click="mobileTab = 'form'">
+    <!-- Mobile : bascule entre le formulaire et le prompt (boutons à bascule, pas des onglets ARIA). -->
+    <div class="mobile-tabs" role="group" :aria-label="t('preview.tabsLabel')">
+      <button type="button" class="btn btn-small" :aria-pressed="mobileTab === 'form'" @click="mobileTab = 'form'">
         {{ t('preview.tabForm') }}
       </button>
-      <button type="button" class="btn btn-small" role="tab" :aria-selected="mobileTab === 'prompt'" :aria-pressed="mobileTab === 'prompt'" @click="mobileTab = 'prompt'">
+      <button type="button" class="btn btn-small" :aria-pressed="mobileTab === 'prompt'" @click="mobileTab = 'prompt'">
         {{ t('preview.tabPrompt') }}
       </button>
     </div>
@@ -110,7 +122,7 @@ useHead(() => ({
         :stats="form.stats.value"
         :missing="form.missing.value"
         :attach-reminder="form.hasAttachments.value"
-        :filename="`promptfolio-${template.id}`"
+        :filename="`promptailor-${template.id}`"
         @go-to="goTo"
         @reset="form.reset()"
       />

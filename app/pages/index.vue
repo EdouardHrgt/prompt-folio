@@ -51,11 +51,16 @@ const example = computed(() => {
   return { text: shown.join('\n').trim(), hidden: lines.length - (head.length - roleEnd) - 2 }
 })
 
-// Titre : le mot entre crochets dans la traduction (« Des prompts [professionnels]… ») est mis en couleur.
+// Titre : le mot entre crochets dans la traduction (« Des prompts [professionnels]… ») est mis en couleur,
+// et « \n » marque un retour à la ligne sur grand écran (sur mobile, le titre se coupe tout seul :
+// garder une espace avant « \n » pour que les mots restent séparés).
 const titleParts = computed(() => t('home.title')
-  .split(/(\[[^\]]+\])/)
+  .split(/(\[[^\]]+\]|\n)/)
   .filter(Boolean)
-  .map(text => text.startsWith('[') ? { text: text.slice(1, -1), hl: true } : { text, hl: false }))
+  .map(text => {
+    if (text === '\n') return { br: true }
+    return text.startsWith('[') ? { text: text.slice(1, -1), hl: true } : { text, hl: false }
+  }))
 
 // Les 3 étapes de l'accroche, chacune avec son icône (data/prompts/icons.js)
 const STEPS = [
@@ -183,7 +188,29 @@ watch([kind, query], ([type, q]) => {
   router.replace({ query: { ...(type && { type }), ...(q.trim() && { q: q.trim() }) } })
 })
 
-useHead(() => ({ title: `Promptfolio — ${t('app.tagline')}` }))
+// SEO : titre, description, et données structurées (le site et l'application gratuite).
+useSeo(({ abs }) => ({
+  title: t('home.metaTitle'),
+  description: t('home.metaDescription', { tasks: taskCount }),
+  path: '/',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'Promptailor', url: abs('/'), inLanguage: ['fr', 'en'] },
+      {
+        '@type': 'WebApplication',
+        name: 'Promptailor',
+        url: abs('/'),
+        description: t('home.metaDescription', { tasks: taskCount }),
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: ['fr', 'en'],
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        author: { '@type': 'Person', name: 'Edouard Herrengt', url: 'https://edouard-herrengt.com/' }
+      }
+    ]
+  }
+}))
 </script>
 
 <template>
@@ -195,7 +222,7 @@ useHead(() => ({ title: `Promptfolio — ${t('app.tagline')}` }))
           <div class="hero-title-block">
             <p class="hero-eyebrow">{{ t('home.eyebrow', { tasks: taskCount, domains: activeDomains.length }) }}</p>
             <h1 class="hero-title">
-              <template v-for="(part, i) in titleParts" :key="i"><span v-if="part.hl" class="hl">{{ part.text }}</span><template v-else>{{ part.text }}</template></template>
+              <template v-for="(part, i) in titleParts" :key="i"><br v-if="part.br" class="br-desktop"><span v-else-if="part.hl" class="hl">{{ part.text }}</span><template v-else>{{ part.text }}</template></template>
             </h1>
           </div>
           <div class="hero-intro">
@@ -231,7 +258,7 @@ useHead(() => ({ title: `Promptfolio — ${t('app.tagline')}` }))
           <div class="example-arrow" aria-hidden="true">→</div>
           <div class="example-after">
             <span class="example-label">{{ t('home.after') }}</span>
-            <pre class="example-prompt" tabindex="0">{{ example.text }}</pre>
+            <pre class="example-prompt">{{ example.text }}</pre>
             <p class="example-foot">
               <span>{{ t('home.moreLines', { n: example.hidden }) }}</span>
               <NuxtLink :to="`/prompt/${EXAMPLE_ID}`" class="example-link">{{ t('home.tryExample') }} →</NuxtLink>
@@ -242,7 +269,13 @@ useHead(() => ({ title: `Promptfolio — ${t('app.tagline')}` }))
     </section>
 
     <div class="container">
-      <div id="taches" class="home-layout">
+      <!-- Titre de la section des tâches : cible du bouton « Choisir une tâche » -->
+      <header id="taches" class="tasks-head">
+        <h2 class="tasks-title">{{ t('home.tasksTitle') }}</h2>
+        <p class="muted tasks-intro">{{ t('home.tasksIntro', { tasks: taskCount }) }}</p>
+      </header>
+
+      <div class="home-layout">
         <nav ref="navRef" class="domain-nav" :aria-label="t('home.domains')">
           <ul>
             <li v-for="domain in visibleDomains" :key="domain.id">
@@ -296,10 +329,10 @@ useHead(() => ({ title: `Promptfolio — ${t('app.tagline')}` }))
             :class="`dom-${domain.id}`"
           >
             <header class="domain-head">
-              <h2 class="domain-title">
+              <h3 class="domain-title">
                 <DomainIcon :name="domain.icon" />
                 {{ l(domain.label) }}
-              </h2>
+              </h3>
             </header>
             <p v-if="domain.summary" class="muted domain-summary">{{ l(domain.summary) }}</p>
 

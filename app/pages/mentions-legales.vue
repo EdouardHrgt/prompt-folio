@@ -7,9 +7,10 @@ const fill = text => text.replace(/\{(\w+)\}/g, (_, key) => LEGAL_INFO[key] ?? '
 const sections = computed(() => LEGAL_SECTIONS[locale.value] ?? LEGAL_SECTIONS.fr)
 const updated = computed(() => new Date(LEGAL_INFO.updated).toLocaleDateString(locale.value === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))
 
-useHead(() => ({
-  title: `${t('legal.title')} — Promptfolio`,
-  meta: [{ name: 'description', content: t('legal.description') }]
+useSeo(() => ({
+  title: `${t('legal.title')} — Promptailor`,
+  description: t('legal.description'),
+  path: '/mentions-legales'
 }))
 </script>
 
