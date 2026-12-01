@@ -3,11 +3,9 @@
 // Applique le thème (clair / sombre) avant le premier affichage, pour éviter le flash blanc.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('pf-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})()`
 
-// Adresse publique du site, sans « / » final (ex. : https://promptailor.fr).
-// À définir au moment de la mise en ligne : variable d'environnement NUXT_PUBLIC_SITE_URL
-// (sur Netlify : Site settings → Environment variables), ou directement ici.
-// Tant qu'elle est vide : pas d'URL canonique, pas de sitemap ni d'image de partage absolue.
-const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
+// Adresse publique du site, sans « / » final : sert aux URL canoniques, au sitemap et à l'image de partage.
+// La variable d'environnement NUXT_PUBLIC_SITE_URL la remplace si besoin (ex. : un site de préproduction).
+const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || 'https://promptailor.org').replace(/\/$/, '')
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',

@@ -1,0 +1,10 @@
+# Déploiement Netlify : à chaque push sur la branche principale, Netlify installe,
+# lance les tests du moteur de prompts, génère le site statique et le publie.
+# Si un test échoue, le déploiement est annulé et le site en ligne reste inchangé.
+
+[build]
+  command = "npm run test:prompts && npm run test:snapshot && npm run generate"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
