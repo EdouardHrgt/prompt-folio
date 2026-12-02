@@ -352,6 +352,7 @@ label.toggle,
   color: var(--accent);
 }
 .hero-guide-link {
+  margin-block: 1.5rem;
   font-weight: 600;
 }
 .why-link {
@@ -1006,7 +1007,10 @@ label.toggle,
   margin-top: 2rem;
 }
 .hero-cta {
-  padding: 0.75rem 1.6rem;
+  /* Même largeur que la liste des 3 étapes au-dessus */
+  align-self: stretch;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
   font-size: 1.05rem;
 }
 /* Bouton en dégradé, assorti au mot mis en avant du titre */
