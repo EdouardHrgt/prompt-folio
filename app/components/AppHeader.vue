@@ -55,6 +55,7 @@ onBeforeUnmount(() => {
         </button>
 
         <div id="header-tools" class="header-tools" :class="{ 'is-open': menuOpen }">
+          <NuxtLink :to="lp('/comment-bien-prompter')" class="header-link">{{ t('nav.guide') }}</NuxtLink>
           <div class="lang-switch" role="group" :aria-label="t('lang.label')">
             <NuxtLink
               v-for="lang in languages"

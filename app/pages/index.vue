@@ -259,6 +259,7 @@ useSeo(({ abs }) => ({
         </ol>
         <div class="hero-cta-row">
           <button type="button" class="btn btn-gradient hero-cta" @click="goToTasks">{{ t('home.cta') }} ↓</button>
+          <NuxtLink :to="lp('/comment-bien-prompter')" class="hero-guide-link">{{ t('home.guideLink') }} →</NuxtLink>
         </div>
 
         <!-- Ligne 3 : l'exemple avant / après -->

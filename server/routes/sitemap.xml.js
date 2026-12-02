@@ -1,5 +1,5 @@
 /**
- * sitemap.xml : l'accueil, chaque tâche, le prompt sur mesure et les mentions légales,
+ * sitemap.xml : l'accueil, chaque tâche, le prompt sur mesure, le guide et les mentions légales,
  * dans chaque langue (français à la racine, anglais sous /en), avec les correspondances
  * entre versions (xhtml:link hreflang) pour que Google les relie.
  * Pré-rendu à la génération (voir nitro.prerender dans nuxt.config.ts).
@@ -16,6 +16,7 @@ export default defineEventHandler(event => {
     { path: '/', priority: '1.0' },
     ...DOMAINS.flatMap(d => d.templates).map(t => ({ path: `/prompt/${t.id}`, priority: '0.8' })),
     { path: `/prompt/${CUSTOM_TEMPLATE.id}`, priority: '0.8' },
+    { path: '/comment-bien-prompter', priority: '0.7' },
     { path: '/mentions-legales', priority: '0.2' }
   ]
 

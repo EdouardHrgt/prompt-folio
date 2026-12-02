@@ -17,7 +17,10 @@ const { t, lp } = useLocale()
             {{ t('footer.credit') }}
             <a href="https://edouard-herrengt.com/" target="_blank" rel="noopener" class="author"><span class="author-name">Dev Ed</span></a>
           </p>
-          <NuxtLink :to="lp('/mentions-legales')" class="footer-legal">{{ t('legal.title') }}</NuxtLink>
+          <nav class="footer-links" :aria-label="t('nav.footer')">
+            <NuxtLink :to="lp('/comment-bien-prompter')">{{ t('nav.guide') }}</NuxtLink>
+            <NuxtLink :to="lp('/mentions-legales')">{{ t('legal.title') }}</NuxtLink>
+          </nav>
         </div>
         <NuxtLink :to="lp('/')" class="footer-brand">
           <AppLogo />

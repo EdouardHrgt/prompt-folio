@@ -3,7 +3,8 @@
  *
  *   /                      ↔ /en
  *   /prompt/rd-01          ↔ /en/prompt/rd-01
- *   /mentions-legales      ↔ /en/legal            (adresse traduite, voir EN_PATHS)
+ *   /mentions-legales      ↔ /en/legal            (adresses traduites, voir EN_PATHS)
+ *   /comment-bien-prompter ↔ /en/how-to-write-good-prompts
  *
  * Utilisé à la fois par nuxt.config.ts (création des routes /en au build), par useLocale
  * (langue de la page, liens internes), par useSeo (hreflang) et par le sitemap.
@@ -12,7 +13,7 @@ export const LOCALES = ['fr', 'en']
 export const DEFAULT_LOCALE = 'fr'
 
 // Adresses françaises dont la version anglaise est traduite (en plus du préfixe /en).
-const EN_PATHS = { '/mentions-legales': '/legal' }
+const EN_PATHS = { '/mentions-legales': '/legal', '/comment-bien-prompter': '/how-to-write-good-prompts' }
 const FR_PATHS = Object.fromEntries(Object.entries(EN_PATHS).map(([fr, en]) => [en, fr]))
 
 const isEn = path => path === '/en' || path.startsWith('/en/')

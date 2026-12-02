@@ -57,6 +57,7 @@ useSeo(({ abs }) => ({
       <h1>{{ l(template.title) }}</h1>
       <p class="muted">{{ l(template.summary) }}</p>
       <p v-if="template.warning" class="notice small">{{ l(template.warning) }}</p>
+      <p class="small why-link">{{ t('prompt.why') }} <NuxtLink :to="lp('/comment-bien-prompter#structure')">{{ t('prompt.whyLink') }} →</NuxtLink></p>
     </header>
 
     <!-- Mobile : bascule entre le formulaire et le prompt (boutons à bascule, pas des onglets ARIA). -->
