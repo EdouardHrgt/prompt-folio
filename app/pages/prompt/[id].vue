@@ -6,7 +6,7 @@ const found = getTemplate(route.params.id)
 if (!found) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 
 const { template, domain } = found
-const { t, l } = useLocale()
+const { t, l, lp } = useLocale()
 const form = usePromptForm(template)
 
 // Seule la section « contexte » est ouverte au départ.
@@ -50,7 +50,7 @@ useSeo(({ abs }) => ({
 <template>
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <NuxtLink to="/">{{ t('nav.home') }}</NuxtLink> / {{ l(domain.label) }}
+      <NuxtLink :to="lp('/')">{{ t('nav.home') }}</NuxtLink> / {{ l(domain.label) }}
     </nav>
 
     <header class="page-head">

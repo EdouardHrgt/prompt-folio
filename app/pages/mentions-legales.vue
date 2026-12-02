@@ -1,7 +1,7 @@
 <script setup>
 import { LEGAL_INFO, LEGAL_SECTIONS } from '~/data/legal.js'
 
-const { t, locale } = useLocale()
+const { t, locale, lp } = useLocale()
 
 const fill = text => text.replace(/\{(\w+)\}/g, (_, key) => LEGAL_INFO[key] ?? '')
 const sections = computed(() => LEGAL_SECTIONS[locale.value] ?? LEGAL_SECTIONS.fr)
@@ -17,7 +17,7 @@ useSeo(() => ({
 <template>
   <div class="container legal">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <NuxtLink to="/">{{ t('nav.home') }}</NuxtLink> / {{ t('legal.title') }}
+      <NuxtLink :to="lp('/')">{{ t('nav.home') }}</NuxtLink> / {{ t('legal.title') }}
     </nav>
 
     <h1>{{ t('legal.title') }}</h1>

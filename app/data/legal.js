@@ -10,7 +10,7 @@ export const LEGAL_INFO = {
   editor: 'Edouard Herrengt',
   website: 'https://edouard-herrengt.com/',
   host: 'Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, USA (www.netlify.com)',
-  updated: '2026-12-01'
+  updated: '2026-12-02'
 }
 
 /** Sections de la page. `items` = liste à puces, `text` = paragraphes. `{clé}` = valeur de LEGAL_INFO. */
@@ -34,7 +34,7 @@ export const LEGAL_SECTIONS = {
       title: 'Ce qui est enregistré dans votre navigateur',
       text: ['Pour votre confort, quelques informations sont conservées localement, sur votre appareil uniquement :'],
       items: [
-        'Votre langue (cookie « pf-locale », 1 an).',
+        'Le fait que vous ayez fermé le bandeau de choix de langue, pour ne plus l\'afficher (stockage local « pf-lang-banner »). La langue elle-même est donnée par l\'adresse de la page (/en pour l\'anglais).',
         'Votre choix de thème clair ou sombre (stockage local « pf-theme »).',
         'Le brouillon de chaque formulaire, pour le retrouver si vous rechargez la page (stockage local « pf-draft-… »).'
       ],
@@ -85,7 +85,7 @@ export const LEGAL_SECTIONS = {
       title: 'What is stored in your browser',
       text: ['For your convenience, a few pieces of information are kept locally, on your device only:'],
       items: [
-        'Your language (cookie "pf-locale", 1 year).',
+        'Whether you closed the language banner, so it is not shown again (local storage "pf-lang-banner"). The language itself comes from the page address (/en for English).',
         'Your light or dark theme choice (local storage "pf-theme").',
         'The draft of each form, so you get it back if you reload the page (local storage "pf-draft-…").'
       ],

@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { localizePath } from './app/utils/locale-routes.js'
 
 // Applique le thème (clair / sombre) avant le premier affichage, pour éviter le flash blanc.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('pf-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})()`
@@ -17,14 +18,28 @@ export default defineNuxtConfig({
     public: { siteUrl: SITE_URL }
   },
 
+  // Chaque page existe aussi en anglais sous /en (même composant, langue lue dans l'adresse).
+  hooks: {
+    'pages:extend' (pages) {
+      const english = pages.map(page => ({
+        ...page,
+        name: page.name && `${page.name}___en`,
+        path: localizePath(page.path, 'en'),
+        meta: { ...page.meta, locale: 'en' }
+      }))
+      pages.push(...english)
+    }
+  },
+
   // sitemap.xml et robots.txt sont générés à partir de la liste des tâches (server/routes).
+  // /en : point de départ de l'exploration des pages anglaises au moment de la génération.
   nitro: {
-    prerender: { routes: ['/sitemap.xml', '/robots.txt'] }
+    prerender: { routes: ['/', '/en', '/sitemap.xml', '/robots.txt'] }
   },
 
   app: {
     head: {
-      // Langue par défaut des pages pré-rendues ; app.vue la met à jour si l'utilisateur passe en anglais.
+      // Langue par défaut ; app.vue la fixe selon l'adresse de la page (fr, ou en sous /en).
       htmlAttrs: { lang: 'fr' },
       title: 'Promptailor',
       meta: [

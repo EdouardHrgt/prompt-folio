@@ -4,7 +4,7 @@ import { KINDS } from '~/data/prompts/kinds.js'
 import { LLM_LINKS } from '~/locales/ui.js'
 import { buildPrompt, getInitialValues } from '~/utils/prompt-builder.js'
 
-const { t, l, locale } = useLocale()
+const { t, l, locale, lp } = useLocale()
 const route = useRoute()
 const router = useRouter()
 
@@ -182,7 +182,7 @@ function goTo (id) {
 // Prompt sur mesure : la recherche en cours devient l'objectif de départ.
 const customLink = computed(() => {
   const q = query.value.trim()
-  return { path: `/prompt/${CUSTOM_TEMPLATE.id}`, query: q ? { objectif: q } : {} }
+  return { path: lp(`/prompt/${CUSTOM_TEMPLATE.id}`), query: q ? { objectif: q } : {} }
 })
 
 function resetFilters () {
@@ -209,7 +209,7 @@ useSeo(({ abs }) => ({
   jsonLd: {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', name: 'Promptailor', url: abs('/'), inLanguage: ['fr', 'en'] },
+      { '@type': 'WebSite', name: 'Promptailor', url: abs('/'), inLanguage: locale.value },
       {
         '@type': 'WebApplication',
         name: 'Promptailor',
@@ -217,7 +217,7 @@ useSeo(({ abs }) => ({
         description: t('home.metaDescription', { tasks: taskCount }),
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
-        inLanguage: ['fr', 'en'],
+        inLanguage: locale.value,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
         author: { '@type': 'Person', name: 'Edouard Herrengt', url: 'https://edouard-herrengt.com/' }
       }
@@ -274,7 +274,7 @@ useSeo(({ abs }) => ({
             <pre class="example-prompt">{{ example.text }}</pre>
             <p class="example-foot">
               <span>{{ t('home.moreLines', { n: example.hidden }) }}</span>
-              <NuxtLink :to="`/prompt/${EXAMPLE_ID}`" class="example-link">{{ t('home.tryExample') }} →</NuxtLink>
+              <NuxtLink :to="lp(`/prompt/${EXAMPLE_ID}`)" class="example-link">{{ t('home.tryExample') }} →</NuxtLink>
             </p>
           </div>
         </figure>
@@ -360,7 +360,7 @@ useSeo(({ abs }) => ({
 
             <ul class="card-grid">
               <li v-for="tpl in domain.templates" :key="tpl.id">
-                <NuxtLink :to="`/prompt/${tpl.id}`" class="card card-link task-card">
+                <NuxtLink :to="lp(`/prompt/${tpl.id}`)" class="card card-link task-card">
                   <TaskIcon :name="tpl.icon" />
                   <span class="task-card-text">
                     <strong class="task-card-title">{{ l(tpl.title) }}</strong>

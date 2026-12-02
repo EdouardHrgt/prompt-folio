@@ -1,5 +1,9 @@
 <script setup>
-const { t, locale, setLocale } = useLocale()
+const { t, locale, lp } = useLocale()
+const route = useRoute()
+
+// Même page dans l'autre langue (recherche et ancre conservées).
+const switchTo = code => ({ path: localizePath(route.path, code), query: route.query, hash: route.hash })
 const { init, toggle } = useTheme()
 
 // Chaque langue est nommée dans sa propre langue (accessibilité).
@@ -30,7 +34,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="app-header">
     <div class="container app-header-inner">
-      <NuxtLink to="/" class="brand">
+      <NuxtLink :to="lp('/')" class="brand">
         <AppLogo />
         <span class="brand-tagline muted">{{ t('app.tagline') }}</span>
       </NuxtLink>
@@ -52,19 +56,20 @@ onBeforeUnmount(() => {
 
         <div id="header-tools" class="header-tools" :class="{ 'is-open': menuOpen }">
           <div class="lang-switch" role="group" :aria-label="t('lang.label')">
-            <button
+            <NuxtLink
               v-for="lang in languages"
               :key="lang.code"
-              type="button"
+              :to="switchTo(lang.code)"
               class="icon-btn"
               :lang="lang.code"
+              :hreflang="lang.code"
               :aria-label="lang.label"
               :title="lang.label"
-              :aria-pressed="locale === lang.code"
-              @click="setLocale(lang.code)"
+              :aria-current="locale === lang.code ? 'true' : undefined"
+              :data-active="locale === lang.code"
             >
               <component :is="lang.flag" />
-            </button>
+            </NuxtLink>
           </div>
 
           <button

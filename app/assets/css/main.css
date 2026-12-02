@@ -545,14 +545,37 @@ label.toggle,
   border-radius: 2px;
   box-shadow: 0 0 0 1px var(--border);
 }
-.lang-switch .icon-btn[aria-pressed='false'] {
+.lang-switch .icon-btn[data-active='false'] {
   opacity: 0.45;
 }
-.lang-switch .icon-btn[aria-pressed='false']:hover {
+.lang-switch .icon-btn[data-active='false']:hover {
   opacity: 0.8;
 }
-.lang-switch .icon-btn[aria-pressed='true'] {
+.lang-switch .icon-btn[data-active='true'] {
   border-color: var(--accent);
+}
+/* Bandeau « ce site existe aussi en… » : proposé une fois si la langue du navigateur diffère */
+.locale-banner {
+  border-bottom: 1px solid var(--border);
+  background: var(--band-bg);
+}
+.locale-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+}
+.locale-banner p {
+  margin: 0;
+}
+.locale-banner a {
+  font-weight: 600;
+}
+.locale-banner .icon-btn {
+  width: 2rem;
+  height: 2rem;
 }
 /* Thème clair affiché → on propose la lune ; thème sombre → le soleil. */
 .theme-icon-sun {

@@ -32,10 +32,14 @@ export function usePromptForm (template) {
       const saved = JSON.parse(localStorage.getItem(draftKey) || 'null')
       if (saved?.version === template.version) {
         for (const key of Object.keys(values)) if (key in saved.values) values[key] = saved.values[key]
+        // Brouillon commencé dans l'autre langue (/en ↔ /) : la langue de réponse suit l'interface,
+        // sauf si l'utilisateur l'avait choisie. (Anciens brouillons sans langue : on suppose qu'elle suivait.)
+        const followed = saved.locale ? saved.values.LANGUE === saved.locale : LOCALES.includes(saved.values.LANGUE)
+        if (followed && 'LANGUE' in values) values.LANGUE = locale.value
       }
     } catch {}
     watch(values, () => {
-      try { localStorage.setItem(draftKey, JSON.stringify({ version: template.version, values })) } catch {}
+      try { localStorage.setItem(draftKey, JSON.stringify({ version: template.version, locale: locale.value, values })) } catch {}
     }, { deep: true })
   })
 

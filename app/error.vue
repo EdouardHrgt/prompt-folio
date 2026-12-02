@@ -6,14 +6,14 @@
 import { CUSTOM_TEMPLATE, DOMAINS } from '~/data/prompts/index.js'
 
 const props = defineProps({ error: { type: Object, default: null } })
-const { t, l } = useLocale()
+const { t, l, lp } = useLocale()
 
 const notFound = computed(() => props.error?.statusCode === 404)
 const domains = DOMAINS.filter(d => !d.comingSoon)
 const query = ref('')
 
-// Quitte la page d'erreur vers une autre page du site.
-const go = path => clearError({ redirect: path })
+// Quitte la page d'erreur vers une autre page du site, dans la langue de l'adresse demandée.
+const go = path => clearError({ redirect: lp(path) })
 const reload = () => window.location.reload()
 const search = () => go(query.value.trim() ? `/?q=${encodeURIComponent(query.value.trim())}#taches` : '/')
 
@@ -40,14 +40,14 @@ useHead(() => ({
 
         <p class="error-custom">
           {{ t('error.custom') }}
-          <a :href="`/prompt/${CUSTOM_TEMPLATE.id}`" @click.prevent="go(`/prompt/${CUSTOM_TEMPLATE.id}`)">{{ t('home.customCta') }} →</a>
+          <a :href="lp(`/prompt/${CUSTOM_TEMPLATE.id}`)" @click.prevent="go(`/prompt/${CUSTOM_TEMPLATE.id}`)">{{ t('home.customCta') }} →</a>
         </p>
 
         <h2 class="error-subtitle">{{ t('error.browse') }}</h2>
         <ul class="error-domains">
           <li v-for="domain in domains" :key="domain.id">
             <a
-              :href="`/#domaine-${domain.id}`"
+              :href="lp(`/#domaine-${domain.id}`)"
               class="error-domain"
               :class="`dom-${domain.id}`"
               @click.prevent="go(`/#domaine-${domain.id}`)"

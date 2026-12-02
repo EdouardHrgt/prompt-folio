@@ -1,9 +1,11 @@
 /**
- * sitemap.xml : l'accueil, chaque tâche, le prompt sur mesure et les mentions légales.
+ * sitemap.xml : l'accueil, chaque tâche, le prompt sur mesure et les mentions légales,
+ * dans chaque langue (français à la racine, anglais sous /en), avec les correspondances
+ * entre versions (xhtml:link hreflang) pour que Google les relie.
  * Pré-rendu à la génération (voir nitro.prerender dans nuxt.config.ts).
- * Vide tant que l'adresse du site (NUXT_PUBLIC_SITE_URL) n'est pas définie.
  */
 import { CUSTOM_TEMPLATE, DOMAINS } from '~/data/prompts/index.js'
+import { DEFAULT_LOCALE, LOCALES, localizePath } from '~/utils/locale-routes.js'
 
 export default defineEventHandler(event => {
   const { siteUrl } = useRuntimeConfig(event).public
@@ -16,9 +18,22 @@ export default defineEventHandler(event => {
     { path: `/prompt/${CUSTOM_TEMPLATE.id}`, priority: '0.8' },
     { path: '/mentions-legales', priority: '0.2' }
   ]
+
+  const alternates = path => [
+    ...LOCALES.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${localizePath(path, code)}"/>`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${localizePath(path, DEFAULT_LOCALE)}"/>`
+  ].join('\n')
+
   const urls = siteUrl
-    ? pages.map(p => `  <url>\n    <loc>${siteUrl}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`).join('\n')
+    ? pages.flatMap(p => LOCALES.map(code => [
+        '  <url>',
+        `    <loc>${siteUrl}${localizePath(p.path, code)}</loc>`,
+        alternates(p.path),
+        `    <lastmod>${today}</lastmod>`,
+        `    <priority>${p.priority}</priority>`,
+        '  </url>'
+      ].join('\n'))).join('\n')
     : ''
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
 })

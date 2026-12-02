@@ -1,11 +1,12 @@
 <script setup>
-const { t } = useLocale()
+const { t, lp } = useLocale()
 </script>
 
 <template>
   <div class="app">
     <a href="#main" class="skip-link">{{ t('nav.skip') }}</a>
     <AppHeader />
+    <LocaleBanner />
     <main id="main" class="app-main">
       <slot />
     </main>
@@ -16,9 +17,9 @@ const { t } = useLocale()
             {{ t('footer.credit') }}
             <a href="https://edouard-herrengt.com/" target="_blank" rel="noopener" class="author"><span class="author-name">Dev Ed</span></a>
           </p>
-          <NuxtLink to="/mentions-legales" class="footer-legal">{{ t('legal.title') }}</NuxtLink>
+          <NuxtLink :to="lp('/mentions-legales')" class="footer-legal">{{ t('legal.title') }}</NuxtLink>
         </div>
-        <NuxtLink to="/" class="footer-brand">
+        <NuxtLink :to="lp('/')" class="footer-brand">
           <AppLogo />
         </NuxtLink>
       </div>
