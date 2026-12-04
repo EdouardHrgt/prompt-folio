@@ -5,9 +5,11 @@ const props = defineProps({
   stats: { type: Object, required: true },
   missing: { type: Array, default: () => [] },
   filename: { type: String, default: 'prompt' },
-  attachReminder: { type: Boolean, default: false }
+  attachReminder: { type: Boolean, default: false },
+  // Message après un enregistrement ou un chargement de preset : { type: 'ok' | 'error', text }
+  notice: { type: Object, default: null }
 })
-const emit = defineEmits(['go-to', 'reset'])
+const emit = defineEmits(['go-to', 'reset', 'save'])
 const { t } = useLocale()
 
 const copyState = ref('') // '' | 'copied' | 'error'
@@ -104,8 +106,10 @@ function download () {
         {{ copyState === 'copied' ? t('preview.copied') : t('preview.copy') }}
       </button>
       <button type="button" class="btn" @click="download">{{ t('preview.download') }}</button>
+      <button type="button" class="btn" @click="emit('save')">{{ t('preset.save') }}</button>
       <button type="button" class="btn btn-ghost" @click="emit('reset')">{{ t('preview.reset') }}</button>
     </div>
     <p v-if="copyState === 'error'" class="field-error" role="alert">{{ t('preview.copyError') }}</p>
+    <p class="small preset-message" role="status">{{ notice?.text }}</p>
   </aside>
 </template>

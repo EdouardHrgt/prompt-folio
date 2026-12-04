@@ -422,6 +422,233 @@ label.toggle,
   margin: 0 0 0.75rem;
   padding-left: 1.25rem;
 }
+/* ─── Favoris et presets ──────────────────────────────────── */
+/* Étoile : sur les cartes, visible au survol (toujours si favori ou sur écran tactile) */
+.task-item {
+  position: relative;
+}
+.task-item .task-card {
+  height: 100%;
+  padding-right: 2.4rem;
+}
+.fav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.fav-btn:hover {
+  background: var(--band-bg);
+  color: var(--text);
+}
+.fav-btn.is-active {
+  color: #e0a100;
+}
+.fav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.task-item .fav-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  opacity: 0;
+}
+.task-item:hover .fav-btn,
+.task-item .fav-btn:focus-visible,
+.task-item .fav-btn.is-active {
+  opacity: 1;
+}
+@media (hover: none) {
+  .task-item .fav-btn {
+    opacity: 1;
+  }
+}
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.page-title-row h1 {
+  margin-bottom: 0;
+}
+.page-title-row + .muted {
+  margin-top: 0.75rem;
+}
+/* « Mon espace » en tête des tâches de l'accueil */
+.my-space {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  --dom: #e0a100;
+}
+.my-space-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.my-space-head .domain-title {
+  margin: 0;
+  color: var(--text);
+}
+.my-space-head .domain-title svg {
+  color: #e0a100;
+}
+.my-space-tools,
+.preset-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.my-space-sub {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1rem;
+}
+.preset-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.preset-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.card.preset-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.85rem 0.9rem;
+}
+.preset-cards .preset-delete {
+  align-self: flex-end;
+}
+.preset-delete {
+  color: var(--muted);
+}
+.preset-delete:hover {
+  color: #b42318;
+}
+.preset-message {
+  min-height: 1.25em;
+  margin: 0.5rem 0 0;
+  color: var(--success, #15803d);
+}
+/* Menu « Mes presets » de la page de tâche */
+.preset-menu {
+  margin: -1rem 0 1.5rem;
+}
+.preset-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.preset-menu summary:hover {
+  border-color: var(--accent);
+}
+.preset-panel {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface, var(--bg));
+}
+.preset-panel > .muted {
+  margin-top: 0;
+}
+.preset-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.preset-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.preset-list li.is-current .preset-name strong {
+  color: var(--accent);
+}
+.preset-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.preset-name:hover strong {
+  text-decoration: underline;
+}
+.preset-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+.preset-rename {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+.preset-rename input {
+  flex: 1;
+}
+/* Fenêtre « Enregistrer ce formulaire » */
+.save-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+.save-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.save-dialog h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+.save-dialog input {
+  width: 100%;
+}
+.save-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.domain-nav-space svg {
+  color: #e0a100;
+}
+
 /* ─── Guide « Comment bien prompter » ─────────────────────── */
 .guide-head {
   max-width: 48rem;

@@ -179,6 +179,11 @@ function goTo (id) {
   document.getElementById(sectionId(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+// « Mon espace » (favoris, presets) : entrée de navigation quand il y a quelque chose à montrer.
+const { library } = useLibrary()
+const hasSpace = computed(() => library.ready && (library.favorites.length > 0 || library.presets.length > 0))
+const goToSpace = () => document.getElementById('mon-espace')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
 // Prompt sur mesure : la recherche en cours devient l'objectif de départ.
 const customLink = computed(() => {
   const q = query.value.trim()
@@ -292,6 +297,15 @@ useSeo(({ abs }) => ({
       <div class="home-layout">
         <nav ref="navRef" class="domain-nav" :aria-label="t('home.domains')">
           <ul>
+            <template v-if="hasSpace">
+              <li>
+                <a href="#mon-espace" class="domain-nav-link domain-nav-space" @click.prevent="goToSpace">
+                  <DomainIcon name="star" />
+                  <span class="domain-nav-label">{{ t('space.title') }}</span>
+                </a>
+              </li>
+              <li class="domain-nav-sep" aria-hidden="true" />
+            </template>
             <li v-for="domain in visibleDomains" :key="domain.id">
               <a
                 :href="`#${sectionId(domain.id)}`"
@@ -319,6 +333,8 @@ useSeo(({ abs }) => ({
         </nav>
 
         <div class="home-content">
+          <MySpace />
+
           <section class="filters" :aria-label="t('home.filters')">
             <input
               v-model="query"
@@ -360,7 +376,7 @@ useSeo(({ abs }) => ({
             <p v-if="domain.summary" class="muted domain-summary">{{ l(domain.summary) }}</p>
 
             <ul class="card-grid">
-              <li v-for="tpl in domain.templates" :key="tpl.id">
+              <li v-for="tpl in domain.templates" :key="tpl.id" class="task-item">
                 <NuxtLink :to="lp(`/prompt/${tpl.id}`)" class="card card-link task-card">
                   <TaskIcon :name="tpl.icon" />
                   <span class="task-card-text">
@@ -368,6 +384,7 @@ useSeo(({ abs }) => ({
                     <span class="muted small task-card-summary">{{ l(tpl.summary) }}</span>
                   </span>
                 </NuxtLink>
+                <FavoriteButton :id="tpl.id" :title="l(tpl.title)" />
               </li>
             </ul>
           </section>

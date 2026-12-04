@@ -6,17 +6,64 @@ const found = getTemplate(route.params.id)
 if (!found) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 
 const { template, domain } = found
-const { t, l, lp } = useLocale()
+const { t, l, lp, locale } = useLocale()
 const form = usePromptForm(template)
+const lib = useLibrary()
 
 // Seule la section « contexte » est ouverte au départ.
 const open = reactive(Object.fromEntries(form.steps.map(s => [s.id, s.id === 'contexte'])))
 
 // Prompt sur mesure : la recherche sans résultat de l'accueil arrive avec ?objectif=… (lu au montage, site statique).
+// Preset ouvert depuis l'accueil : ?preset=… (après le brouillon, qu'il remplace).
 onMounted(() => {
   const text = String(route.query.objectif || '').trim().slice(0, 500)
   if (template.prefill && text) form.values[template.prefill] = text
+  const preset = lib.getPreset(String(route.query.preset || ''))
+  if (preset?.templateId === template.id) loadPreset(preset)
 })
+
+// ─── Presets : formulaires enregistrés et nommés (useLibrary) ───
+const currentPresetId = ref('')
+const notice = ref(null)
+let noticeTimer
+function say (text, type = 'ok') {
+  notice.value = { type, text }
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => { notice.value = null }, 4000)
+}
+onBeforeUnmount(() => clearTimeout(noticeTimer))
+
+function loadPreset (preset) {
+  form.applyValues(preset.values, preset.locale, { fresh: true })
+  currentPresetId.value = preset.id
+  say(t('preset.loaded', { name: preset.name }))
+}
+function updateCurrent (preset) {
+  lib.updatePreset(preset.id, { values: form.values, version: template.version, locale: locale.value })
+  currentPresetId.value = preset.id
+  say(t('preset.updated', { name: preset.name }))
+}
+
+// Fenêtre « Enregistrer ce formulaire » (élément <dialog> natif : focus et Échap gérés par le navigateur)
+const dialogEl = ref(null)
+const presetName = ref('')
+const nameError = ref(false)
+function openSave () {
+  presetName.value = lib.getPreset(currentPresetId.value)?.name || l(template.title)
+  nameError.value = false
+  dialogEl.value?.showModal()
+  nextTick(() => dialogEl.value?.querySelector('input')?.select())
+}
+function confirmSave () {
+  if (!presetName.value.trim()) {
+    nameError.value = true
+    return
+  }
+  const preset = lib.savePreset({ templateId: template.id, name: presetName.value, values: form.values, version: template.version, locale: locale.value })
+  currentPresetId.value = preset.id
+  dialogEl.value?.close()
+  say(t('preset.saved', { name: preset.name }))
+}
 const mobileTab = ref('form')
 
 /** Amène l'utilisateur sur un champ à compléter (depuis l'aperçu). */
@@ -54,11 +101,16 @@ useSeo(({ abs }) => ({
     </nav>
 
     <header class="page-head">
-      <h1>{{ l(template.title) }}</h1>
+      <div class="page-title-row">
+        <h1>{{ l(template.title) }}</h1>
+        <FavoriteButton :id="template.id" :title="l(template.title)" />
+      </div>
       <p class="muted">{{ l(template.summary) }}</p>
       <p v-if="template.warning" class="notice small">{{ l(template.warning) }}</p>
       <p class="small why-link">{{ t('prompt.why') }} <NuxtLink :to="lp('/comment-bien-prompter#structure')">{{ t('prompt.whyLink') }} →</NuxtLink></p>
     </header>
+
+    <PresetMenu :template-id="template.id" :current-id="currentPresetId" @load="loadPreset" @update="updateCurrent" />
 
     <!-- Mobile : bascule entre le formulaire et le prompt (boutons à bascule, pas des onglets ARIA). -->
     <div class="mobile-tabs" role="group" :aria-label="t('preview.tabsLabel')">
@@ -130,9 +182,34 @@ useSeo(({ abs }) => ({
         :missing="form.missing.value"
         :attach-reminder="form.hasAttachments.value"
         :filename="`promptailor-${template.id}`"
+        :notice="notice"
         @go-to="goTo"
-        @reset="form.reset()"
+        @reset="form.reset(); currentPresetId = ''"
+        @save="openSave"
       />
     </div>
+
+    <dialog ref="dialogEl" class="save-dialog" aria-labelledby="save-title">
+      <form method="dialog" novalidate @submit.prevent="confirmSave">
+        <h2 id="save-title">{{ t('preset.saveTitle') }}</h2>
+        <label for="preset-name" class="field-label">{{ t('preset.nameLabel') }}</label>
+        <input
+          id="preset-name"
+          v-model="presetName"
+          type="text"
+          maxlength="80"
+          :placeholder="t('preset.namePlaceholder')"
+          :aria-invalid="nameError"
+          :aria-describedby="nameError ? 'preset-name-error preset-hint' : 'preset-hint'"
+          @input="nameError = false"
+        >
+        <p v-if="nameError" id="preset-name-error" class="field-error">{{ t('preset.nameRequired') }}</p>
+        <p id="preset-hint" class="small muted">{{ t('preset.saveHint') }}</p>
+        <div class="save-dialog-actions">
+          <button type="button" class="btn btn-ghost" @click="dialogEl.close()">{{ t('preset.cancel') }}</button>
+          <button type="submit" class="btn btn-primary">{{ t('preset.save') }}</button>
+        </div>
+      </form>
+    </dialog>
   </div>
 </template>

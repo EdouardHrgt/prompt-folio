@@ -10,7 +10,7 @@ export const LEGAL_INFO = {
   editor: 'Edouard Herrengt',
   website: 'https://edouard-herrengt.com/',
   host: 'Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, USA (www.netlify.com)',
-  updated: '2026-12-02'
+  updated: '2026-12-03'
 }
 
 /** Sections de la page. `items` = liste à puces, `text` = paragraphes. `{clé}` = valeur de LEGAL_INFO. */
@@ -36,10 +36,11 @@ export const LEGAL_SECTIONS = {
       items: [
         'Le fait que vous ayez fermé le bandeau de choix de langue, pour ne plus l\'afficher (stockage local « pf-lang-banner »). La langue elle-même est donnée par l\'adresse de la page (/en pour l\'anglais).',
         'Votre choix de thème clair ou sombre (stockage local « pf-theme »).',
-        'Le brouillon de chaque formulaire, pour le retrouver si vous rechargez la page (stockage local « pf-draft-… »).'
+        'Le brouillon de chaque formulaire, pour le retrouver si vous rechargez la page (stockage local « pf-draft-… »).',
+        'Vos favoris et vos presets (formulaires enregistrés et nommés), uniquement si vous en créez (stockage local « pf-library »). Ils ne quittent jamais votre navigateur, sauf si vous les exportez vous-même en fichier.'
       ],
       after: [
-        'Ces éléments sont strictement nécessaires aux fonctions que vous utilisez : ils ne nécessitent donc pas de consentement. Le bouton « Réinitialiser » efface le brouillon d\'un formulaire ; vous pouvez tout supprimer à tout moment depuis les réglages de votre navigateur (données du site).'
+        'Ces éléments sont strictement nécessaires aux fonctions que vous utilisez : ils ne nécessitent donc pas de consentement. Le bouton « Réinitialiser » efface le brouillon d\'un formulaire, et chaque preset peut être supprimé depuis « Mes presets » ; vous pouvez tout supprimer à tout moment depuis les réglages de votre navigateur (données du site).'
       ]
     },
     {
@@ -87,10 +88,11 @@ export const LEGAL_SECTIONS = {
       items: [
         'Whether you closed the language banner, so it is not shown again (local storage "pf-lang-banner"). The language itself comes from the page address (/en for English).',
         'Your light or dark theme choice (local storage "pf-theme").',
-        'The draft of each form, so you get it back if you reload the page (local storage "pf-draft-…").'
+        'The draft of each form, so you get it back if you reload the page (local storage "pf-draft-…").',
+        'Your favourites and presets (saved, named forms), only if you create any (local storage "pf-library"). They never leave your browser unless you export them to a file yourself.'
       ],
       after: [
-        'These items are strictly necessary for the features you use, so they do not require consent. The "Reset" button clears a form\'s draft; you can delete everything at any time from your browser settings (site data).'
+        'These items are strictly necessary for the features you use, so they do not require consent. The "Reset" button clears a form\'s draft, and each preset can be deleted from "My presets"; you can delete everything at any time from your browser settings (site data).'
       ]
     },
     {

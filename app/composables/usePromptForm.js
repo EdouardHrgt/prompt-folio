@@ -25,18 +25,27 @@ export function usePromptForm (template) {
   // La langue de réponse suit la langue de l'interface tant que l'utilisateur ne l'a pas changée.
   watch(locale, (next, prev) => { if (values.LANGUE === prev) values.LANGUE = next })
 
+  /**
+   * Recharge des valeurs enregistrées (brouillon ou preset). Seuls les champs qui existent
+   * encore sont repris : un preset reste utilisable après une mise à jour de la tâche.
+   * Valeurs saisies dans l'autre langue (/en ↔ /) : la langue de réponse suit l'interface,
+   * sauf si l'utilisateur l'avait choisie. (Sans langue connue : on suppose qu'elle suivait.)
+   * `fresh` repart des valeurs par défaut (preset) au lieu de compléter l'existant (brouillon).
+   */
+  function applyValues (saved, savedLocale, { fresh = false } = {}) {
+    if (fresh) Object.assign(values, getInitialValues(template, locale.value))
+    for (const key of Object.keys(values)) if (key in saved) values[key] = JSON.parse(JSON.stringify(saved[key]))
+    const followed = savedLocale ? saved.LANGUE === savedLocale : LOCALES.includes(saved.LANGUE)
+    if (followed && 'LANGUE' in values) values.LANGUE = locale.value
+    attempted.value = false
+  }
+
   // ─── Brouillon ───
   const draftKey = `pf-draft-${template.id}`
   onMounted(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(draftKey) || 'null')
-      if (saved?.version === template.version) {
-        for (const key of Object.keys(values)) if (key in saved.values) values[key] = saved.values[key]
-        // Brouillon commencé dans l'autre langue (/en ↔ /) : la langue de réponse suit l'interface,
-        // sauf si l'utilisateur l'avait choisie. (Anciens brouillons sans langue : on suppose qu'elle suivait.)
-        const followed = saved.locale ? saved.values.LANGUE === saved.locale : LOCALES.includes(saved.values.LANGUE)
-        if (followed && 'LANGUE' in values) values.LANGUE = locale.value
-      }
+      if (saved?.version === template.version) applyValues(saved.values, saved.locale)
     } catch {}
     watch(values, () => {
       try { localStorage.setItem(draftKey, JSON.stringify({ version: template.version, locale: locale.value, values })) } catch {}
@@ -127,5 +136,5 @@ export function usePromptForm (template) {
     })
   })
 
-  return { values, steps, blocks, summary, status, errors, fieldErrors, missing, attempted, prompt, stats, hasAttachments, reset }
+  return { values, steps, blocks, summary, status, errors, fieldErrors, missing, attempted, prompt, stats, hasAttachments, reset, applyValues }
 }
