@@ -4,7 +4,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { DOMAINS } from '../app/data/prompts/index.js'
-import { buildPrompt, validatePrompt, getInitialValues, getFormSteps, createItem, promptStats, fieldText } from '../app/utils/prompt-builder.js'
+import { buildPrompt, validatePrompt, getInitialValues, getFormSteps, createItem, promptStats, fieldText, isFieldVisible } from '../app/utils/prompt-builder.js'
 
 const out = new URL('./output/', import.meta.url)
 mkdirSync(out, { recursive: true })
@@ -427,6 +427,15 @@ check(buyer.includes('- Prix : je vise 40 000 € ; je peux céder jusqu\'à 44 
 const seuilField = vt03.fields.find(f => f.key === 'SEUIL')
 check(fieldText(seuilField.label, { POSITION: 'vendeur' }).fr.startsWith('Prix plancher') && fieldText(seuilField.label, { POSITION: 'acheteur' }).fr.startsWith('Budget maximum'), 'négociation : libellé du seuil selon le rôle')
 check(vt03.fields.find(f => f.key === 'POINTS').preset({}, 'fr').length === 4, 'négociation : sujets courants pré-remplis')
+const interV = buildPrompt(vt03, { ...getInitialValues(vt03, 'fr'), ...CASES['vt-03'], POSITION: 'intermediaire', REPRESENTE: 'vendeur', METIER_INTER: 'agent immobilier' }, { locale: 'fr' })
+check(interV.includes('Je suis agent immobilier, intermédiaire') && interV.includes('Je représente le vendeur, mon mandant') && interV.includes('défends la valeur') && !interV.includes('ne révèle jamais ton budget maximum'), 'négociation intermédiaire : métier, mandant vendeur, règle vendeur')
+check(interV.includes('ne révèle jamais le seuil de mon mandant') && interV.includes('commission') && interV.includes('Aucune information confidentielle'), 'négociation intermédiaire : règles propres au rôle')
+const interDeux = buildPrompt(vt03, { ...getInitialValues(vt03, 'fr'), ...CASES['vt-03'], POSITION: 'intermediaire', REPRESENTE: 'deux', METIER_INTER: '' }, { locale: 'fr' })
+check(interDeux.includes('Je suis intermédiaire dans cette affaire') && interDeux.includes('ne représente aucune partie') && interDeux.includes('reste neutre') && !interDeux.includes('- Vendeur :') && !interDeux.includes('- Acheteur :') && interDeux.includes('Parties :'), 'négociation intermédiaire entre les deux parties : neutralité, pas de règle de camp')
+check(fieldText(seuilField.label, { POSITION: 'intermediaire', REPRESENTE: 'acheteur' }).fr.startsWith('Budget maximum de l\'acheteur') && fieldText(vt03.fields.find(f => f.key === 'AUTRE_PARTIE').label, { POSITION: 'intermediaire', REPRESENTE: 'acheteur' }).fr === 'Le vendeur', 'négociation intermédiaire : libellés selon la partie représentée')
+check(!isFieldVisible(vt03.fields.find(f => f.key === 'REPRESENTE'), { POSITION: 'vendeur' }) && isFieldVisible(vt03.fields.find(f => f.key === 'REPRESENTE'), { POSITION: 'intermediaire' }), 'négociation : « Vous représentez » seulement pour un intermédiaire')
+const interEn = buildPrompt(vt03, { ...getInitialValues(vt03, 'en'), ...CASES['vt-03'], POSITION: 'intermediaire', REPRESENTE: 'acheteur', METIER_INTER: 'courtier' }, { locale: 'en' })
+check(interEn.includes('(profession: broker)') && interEn.includes('I represent the buyer') && interEn.includes('never reveal your maximum budget'), 'négociation intermédiaire : prompt anglais')
 const vt04 = vente('vt-04')
 const immo = buildPrompt(vt04, { ...getInitialValues(vt04, 'fr'), ...CASES['vt-04'] }, { locale: 'fr' })
 check(immo.includes('Classe énergie (DPE) : C') && immo.includes('mentions obligatoires'), 'annonce immobilière : DPE et mentions obligatoires')

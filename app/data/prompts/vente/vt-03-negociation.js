@@ -1,13 +1,32 @@
 /**
- * VT-03 — Préparer une négociation, côté acheteur ou vendeur.
+ * VT-03 — Préparer une négociation, côté acheteur, vendeur ou intermédiaire.
  * Le choix « Vous êtes » adapte les libellés (seuil, autre partie) et une règle propre à chaque rôle.
+ * Intermédiaire (agent immobilier, courtier…) : on précise qui il représente (vendeur, acheteur ou
+ * les deux parties) ; les libellés et les règles suivent alors la partie représentée.
  */
 import { F } from '../fields.js'
-import { filled, formatIs, is, missing, modeIs } from '../helpers.js'
+import { all, filled, formatIs, is, isNot, missing, modeIs } from '../helpers.js'
 
 const POSITIONS = [
   { value: 'vendeur', label: { fr: 'Vendeur', en: 'Seller' }, prompt: { fr: 'vendeur', en: 'the seller' } },
-  { value: 'acheteur', label: { fr: 'Acheteur', en: 'Buyer' }, prompt: { fr: 'acheteur', en: 'the buyer' } }
+  { value: 'acheteur', label: { fr: 'Acheteur', en: 'Buyer' }, prompt: { fr: 'acheteur', en: 'the buyer' } },
+  { value: 'intermediaire', label: { fr: 'Intermédiaire', en: 'Intermediary' }, prompt: { fr: 'intermédiaire', en: 'an intermediary' } }
+]
+
+const REPRESENTES = [
+  { value: 'vendeur', label: { fr: 'Le vendeur', en: 'The seller' }, prompt: { fr: 'le vendeur', en: 'the seller' } },
+  { value: 'acheteur', label: { fr: 'L\'acheteur', en: 'The buyer' }, prompt: { fr: 'l\'acheteur', en: 'the buyer' } },
+  { value: 'deux', label: { fr: 'Les deux parties', en: 'Both parties' }, hint: { fr: 'Vous cherchez un accord', en: 'You broker a deal' }, prompt: { fr: 'les deux parties', en: 'both parties' } }
+]
+
+// Suggestions pour « Votre métier » (saisie libre possible)
+const METIERS = [
+  { value: 'agent immobilier', label: { fr: 'Agent immobilier', en: 'Estate agent' }, prompt: { fr: 'agent immobilier', en: 'estate agent' } },
+  { value: 'courtier', label: { fr: 'Courtier (crédit, assurance)', en: 'Broker (loans, insurance)' }, prompt: { fr: 'courtier', en: 'broker' } },
+  { value: 'agent commercial', label: { fr: 'Agent commercial', en: 'Sales agent' }, prompt: { fr: 'agent commercial', en: 'sales agent' } },
+  { value: 'agent artistique', label: { fr: 'Agent artistique ou sportif', en: 'Talent or sports agent' }, prompt: { fr: 'agent artistique ou sportif', en: 'talent or sports agent' } },
+  { value: 'apporteur', label: { fr: 'Apporteur d\'affaires', en: 'Business introducer' }, prompt: { fr: 'apporteur d\'affaires', en: 'business introducer' } },
+  { value: 'conseil', label: { fr: 'Conseil en cession d\'entreprise', en: 'M&A adviser' }, prompt: { fr: 'conseil en cession d\'entreprise', en: 'M&A adviser' } }
 ]
 
 const RELATIONS = [
@@ -17,10 +36,20 @@ const RELATIONS = [
   { value: 'tendue', label: { fr: 'Relation tendue', en: 'Strained relationship' }, prompt: { fr: 'relation tendue', en: 'strained relationship' } }
 ]
 
-const acheteur = is('POSITION', 'acheteur')
-const vendeur = is('POSITION', 'vendeur')
-/** Texte selon le rôle : { vendeur: {…}, acheteur: {…} } → fonction des valeurs. */
-const byPosition = map => v => map[v.POSITION] ?? map.vendeur
+const intermediaire = is('POSITION', 'intermediaire')
+const direct = isNot('POSITION', 'intermediaire')
+const deuxParties = all(intermediaire, is('REPRESENTE', 'deux'))
+/** Côté défendu : celui de l'utilisateur, ou celui qu'il représente s'il est intermédiaire. */
+const side = v => (v.POSITION === 'intermediaire' ? v.REPRESENTE : v.POSITION)
+const acheteur = v => side(v) === 'acheteur'
+const vendeur = v => side(v) === 'vendeur'
+/**
+ * Texte selon le rôle → fonction des valeurs. Clés : vendeur, acheteur, et pour un intermédiaire
+ * inter-vendeur, inter-acheteur, inter-deux (à défaut, le texte du côté représenté).
+ */
+const byPosition = map => v => (v.POSITION === 'intermediaire'
+  ? map[`inter-${v.REPRESENTE}`] ?? map[v.REPRESENTE]
+  : map[v.POSITION]) ?? map.vendeur
 
 export default {
   id: 'vt-03',
@@ -31,11 +60,11 @@ export default {
   slug: { fr: 'preparer-une-negociation', en: 'prepare-a-negotiation' },
   title: { fr: 'Préparer une négociation', en: 'Prepare a negotiation' },
   summary: {
-    fr: 'Côté acheteur ou vendeur : rapport de force, offre d\'ouverture, concessions donnant-donnant et déroulé de la séance.',
-    en: 'Buyer or seller side: balance of power, opening offer, give-and-take concessions and how the meeting will run.'
+    fr: 'Côté acheteur, vendeur ou intermédiaire : rapport de force, offre d\'ouverture, concessions donnant-donnant et déroulé de la séance.',
+    en: 'Buyer, seller or intermediary side: balance of power, opening offer, give-and-take concessions and how the meeting will run.'
   },
 
-  roles: ['negociateur', 'acheteur', 'key-account-manager', 'business-developer'],
+  roles: ['negociateur', 'acheteur', 'key-account-manager', 'business-developer', 'intermediaire'],
   defaultRole: 'negociateur',
   modes: ['FACTUEL', 'MIXTE'],
   formats: ['TABLEAU', 'TEXTE', 'LISTE'],
@@ -44,16 +73,33 @@ export default {
 
   fields: [
     F.choice('segmented', 'POSITION', { fr: 'Vous êtes', en: 'You are' }, POSITIONS),
+    F.choice('segmented', 'REPRESENTE', { fr: 'Vous représentez', en: 'You represent' }, REPRESENTES, { showIf: intermediaire }),
+    F.combobox('METIER_INTER', { fr: 'Votre métier', en: 'Your profession' }, {
+      showIf: intermediaire,
+      options: METIERS,
+      placeholder: { fr: 'Ex. : agent immobilier', en: 'E.g. estate agent' }
+    }),
     F.text('OBJET', { fr: 'Objet de la négociation', en: 'What is being negotiated' }, {
       required: true,
       placeholder: { fr: 'Ex. : renouvellement du contrat de maintenance pour 3 ans', en: 'E.g. 3-year renewal of the maintenance contract' }
     }),
     F.text('AUTRE_PARTIE', byPosition({
       vendeur: { fr: 'Votre client', en: 'Your client' },
-      acheteur: { fr: 'Votre fournisseur', en: 'Your supplier' }
+      acheteur: { fr: 'Votre fournisseur', en: 'Your supplier' },
+      'inter-vendeur': { fr: 'L\'acheteur', en: 'The buyer' },
+      'inter-acheteur': { fr: 'Le vendeur', en: 'The seller' },
+      'inter-deux': { fr: 'Les parties (vendeur et acheteur)', en: 'The parties (seller and buyer)' }
     }), {
-      promptLabel: { fr: 'Autre partie', en: 'Other party' },
-      placeholder: { fr: 'Ex. : Groupe Martin, directrice des achats', en: 'E.g. Martin Group, head of procurement' }
+      promptLabel: byPosition({
+        vendeur: { fr: 'Autre partie', en: 'Other party' },
+        'inter-deux': { fr: 'Parties', en: 'Parties' }
+      }),
+      placeholder: byPosition({
+        vendeur: { fr: 'Ex. : Groupe Martin, directrice des achats', en: 'E.g. Martin Group, head of procurement' },
+        'inter-vendeur': { fr: 'Ex. : M. Durand, primo-accédant', en: 'E.g. Mr Durand, first-time buyer' },
+        'inter-acheteur': { fr: 'Ex. : Mme Leroy, propriétaire', en: 'E.g. Ms Leroy, homeowner' },
+        'inter-deux': { fr: 'Ex. : Mme Leroy (vendeuse) et M. Durand (acheteur)', en: 'E.g. Ms Leroy (seller) and Mr Durand (buyer)' }
+      })
     }),
     F.choice('chips', 'RELATION', { fr: 'Relation', en: 'Relationship' }, RELATIONS, { required: false }),
     F.text('OBJECTIF_NEGO', { fr: 'Objectif visé', en: 'Target outcome' }, {
@@ -61,12 +107,16 @@ export default {
       group: 'marges',
       placeholder: byPosition({
         vendeur: { fr: 'Ex. : 48 000 € sur 3 ans, paiement à 30 jours', en: 'E.g. €48,000 over 3 years, 30-day payment' },
-        acheteur: { fr: 'Ex. : 40 000 € sur 3 ans, interventions sous 4 h incluses', en: 'E.g. €40,000 over 3 years, 4-hour response included' }
+        acheteur: { fr: 'Ex. : 40 000 € sur 3 ans, interventions sous 4 h incluses', en: 'E.g. €40,000 over 3 years, 4-hour response included' },
+        'inter-deux': { fr: 'Ex. : vente signée à 312 000 € avant fin mars', en: 'E.g. sale signed at €312,000 before the end of March' }
       })
     }),
     F.text('SEUIL', byPosition({
       vendeur: { fr: 'Prix plancher (en dessous, vous refusez)', en: 'Floor price (below it, you walk away)' },
-      acheteur: { fr: 'Budget maximum (au-dessus, vous refusez)', en: 'Maximum budget (above it, you walk away)' }
+      acheteur: { fr: 'Budget maximum (au-dessus, vous refusez)', en: 'Maximum budget (above it, you walk away)' },
+      'inter-vendeur': { fr: 'Prix plancher du vendeur (en dessous, il refuse)', en: 'Seller\'s floor price (below it, they walk away)' },
+      'inter-acheteur': { fr: 'Budget maximum de l\'acheteur (au-dessus, il refuse)', en: 'Buyer\'s maximum budget (above it, they walk away)' },
+      'inter-deux': { fr: 'Seuils connus des deux parties', en: 'Known limits of both parties' }
     }), {
       group: 'marges',
       promptLabel: { fr: 'Seuil de rupture', en: 'Walk-away point' },
@@ -99,14 +149,48 @@ export default {
   ],
 
   prompt: {
-    roleFocus: {
-      fr: 'Ta mission : préparer une négociation qui défend mes intérêts sans abîmer la relation, où chaque concession s\'échange contre une contrepartie.',
-      en: 'Your mission: prepare a negotiation that defends my interests without damaging the relationship, where every concession is traded for something in return.'
-    },
+    roleFocus: [
+      {
+        fr: 'Ta mission : préparer une négociation qui défend mes intérêts sans abîmer la relation, où chaque concession s\'échange contre une contrepartie.',
+        en: 'Your mission: prepare a negotiation that defends my interests without damaging the relationship, where every concession is traded for something in return.',
+        when: direct
+      },
+      {
+        fr: 'Ta mission : préparer une négociation qui défend les intérêts de mon mandant sans abîmer la relation avec l\'autre partie, où chaque concession s\'échange contre une contrepartie.',
+        en: 'Your mission: prepare a negotiation that defends my principal\'s interests without damaging the relationship with the other party, where every concession is traded for something in return.',
+        when: all(intermediaire, isNot('REPRESENTE', 'deux'))
+      },
+      {
+        fr: 'Ta mission : préparer une négociation qui amène les deux parties à un accord équilibré et durable, où chaque concession s\'échange contre une contrepartie.',
+        en: 'Your mission: prepare a negotiation that brings both parties to a balanced, lasting agreement, where every concession is traded for something in return.',
+        when: deuxParties
+      }
+    ],
     context: [
       {
         fr: 'Je suis {{POSITION}} et je prépare la négociation décrite dans <negociation>.',
-        en: 'I am {{POSITION}} and I am preparing the negotiation described in <negotiation>.'
+        en: 'I am {{POSITION}} and I am preparing the negotiation described in <negotiation>.',
+        when: direct
+      },
+      {
+        fr: 'Je suis {{METIER_INTER}}, intermédiaire dans cette affaire, et je prépare la négociation décrite dans <negociation>.',
+        en: 'I am acting as an intermediary in this deal (profession: {{METIER_INTER}}) and I am preparing the negotiation described in <negotiation>.',
+        when: all(intermediaire, filled('METIER_INTER'))
+      },
+      {
+        fr: 'Je suis intermédiaire dans cette affaire et je prépare la négociation décrite dans <negociation>.',
+        en: 'I am acting as an intermediary in this deal and I am preparing the negotiation described in <negotiation>.',
+        when: all(intermediaire, missing('METIER_INTER'))
+      },
+      {
+        fr: 'Je représente {{REPRESENTE}}, mon mandant : dans la suite, « mon objectif », « mon seuil » et « ma solution de repli » sont les siens, et l\'autre partie est celle d\'en face.',
+        en: 'I represent {{REPRESENTE}}, my principal: below, "my target", "my walk-away point" and "my fallback" are theirs, and the other party is the one across the table.',
+        when: all(intermediaire, isNot('REPRESENTE', 'deux'))
+      },
+      {
+        fr: 'Je ne représente aucune partie en particulier : mon rôle est d\'amener le vendeur et l\'acheteur à un accord que chacun peut accepter. Dans la suite, « mon seuil » désigne les limites connues des deux parties.',
+        en: 'I do not represent either party: my role is to bring the seller and the buyer to an agreement both can accept. Below, "my walk-away point" means the known limits of both parties.',
+        when: deuxParties
       }
     ],
     data: [
@@ -194,6 +278,26 @@ export default {
         when: vendeur
       },
       {
+        fr: '- Intermédiaire : ne révèle jamais le seuil de mon mandant à l\'autre partie, et préserve la relation avec les deux côtés, car l\'accord dépend des deux.',
+        en: '- Intermediary: never reveal my principal\'s walk-away point to the other party, and keep the relationship with both sides intact, because the deal depends on both.',
+        when: all(intermediaire, isNot('REPRESENTE', 'deux'))
+      },
+      {
+        fr: '- Intermédiaire entre les deux parties : reste neutre, ne révèle le seuil d\'aucune partie à l\'autre et cherche un accord que chacune peut défendre.',
+        en: '- Intermediary between both parties: stay neutral, never reveal one party\'s limit to the other and look for a deal each side can stand behind.',
+        when: deuxParties
+      },
+      {
+        fr: '- Si ma rémunération (commission, honoraires) peut entrer dans la négociation, prévois comment la traiter sans affaiblir l\'accord.',
+        en: '- If my fee (commission, charges) may come into the negotiation, plan how to handle it without weakening the deal.',
+        when: intermediaire
+      },
+      {
+        fr: '- Tiens compte des obligations de ma profession (devoir de conseil, transparence envers les parties) sans inventer de règle juridique précise ; signale ce qui mérite d\'être vérifié.',
+        en: '- Take my profession\'s obligations into account (duty to advise, transparency towards the parties) without inventing specific legal rules; flag what should be checked.',
+        when: intermediaire
+      },
+      {
         fr: '- Mon seuil n\'est pas indiqué : propose une méthode pour le fixer avant la séance.',
         en: '- My walk-away point is not given: suggest a method to set it before the meeting.',
         when: missing('SEUIL')
@@ -202,7 +306,8 @@ export default {
     quality: [
       { fr: '- [ ] Chaque concession est associée à une contrepartie.', en: '- [ ] Every concession is paired with something in return.' },
       { fr: '- [ ] Aucune proposition ne franchit mon seuil.', en: '- [ ] No proposal crosses my walk-away point.', when: filled('SEUIL') },
-      { fr: '- [ ] Les suppositions sur l\'autre partie sont signalées comme telles.', en: '- [ ] Assumptions about the other party are flagged as such.' }
+      { fr: '- [ ] Les suppositions sur l\'autre partie sont signalées comme telles.', en: '- [ ] Assumptions about the other party are flagged as such.' },
+      { fr: '- [ ] Aucune information confidentielle d\'une partie n\'est révélée à l\'autre.', en: '- [ ] No confidential information from one party is disclosed to the other.', when: intermediaire }
     ]
   }
 }

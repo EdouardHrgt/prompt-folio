@@ -89,7 +89,12 @@ const VARIANTS = {
   'gp-01': ['GRANULARITE', ['macro', 'standard', 'fine']],
   'gp-02': ['ESTIMATION', ['simple', 'trois-points']],
   'vt-01': ['CANAL', ['decouverte', 'email', 'ao']],
-  'vt-03': ['POSITION', ['vendeur', 'acheteur']],
+  'vt-03': ['POSITION', [
+    'vendeur', 'acheteur',
+    // Intermédiaire : chaque partie représentée, avec et sans métier
+    ...['vendeur', 'acheteur', 'deux'].map(REPRESENTE => ({ POSITION: 'intermediaire', REPRESENTE, METIER_INTER: 'agent immobilier' })),
+    { POSITION: 'intermediaire', REPRESENTE: 'deux', METIER_INTER: '' }
+  ]],
   'vt-04': ['TYPE_ANNONCE', ['immobilier', 'produit', 'service', 'occasion']],
   'vt-05': ['CANAL_SEQ', ['email', 'linkedin', 'mixte']],
   'rd-01': ['OBJECTIFS_REECRITURE', [['corriger'], ['raccourcir', 'ton'], ['clarifier', 'public', 'traduire']]],
